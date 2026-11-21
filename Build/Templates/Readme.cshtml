@@ -1,0 +1,30 @@
+@using Microsoft.AspNetCore.Html
+@model Build.ReadmeGroup[]
+
+## API
+
+@foreach (var group in Model)
+{
+@:- @(new HtmlString(group.Title))
+    foreach (var scenario in group.Scenarios)
+    {
+<text>  - [@(new HtmlString(scenario.Title))](@(new HtmlString(scenario.Anchor)))
+</text>
+    }
+}
+
+@foreach (var group in Model)
+{
+<text>## @(new HtmlString(group.Title))
+
+</text>
+    foreach (var scenario in group.Scenarios)
+    {
+<text>### @(new HtmlString(scenario.Title))
+@(new HtmlString(scenario.Header))
+``` CSharp
+@(new HtmlString(scenario.Code))```
+@(new HtmlString(scenario.Footer))
+</text>
+    }
+}

@@ -16,6 +16,14 @@ if (!File.Exists(solutionFile))
     return 1;
 }
 
+// Program.cs is also loaded as a script by Program.csx.
+#if BUILD_README
+if (args is ["readme"])
+{
+    return await Build.ReadmeTarget.RunAsync(currentDir);
+}
+#endif
+
 const string defaultNuGetSource = "https://api.nuget.org/v3/index.json";
 Environment.SetEnvironmentVariable("DOTNET_NUGET_SIGNATURE_VERIFICATION", "false");
 var configuration = GetProperty("configuration", "Release");
