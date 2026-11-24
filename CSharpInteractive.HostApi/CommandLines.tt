@@ -1,4 +1,4 @@
-﻿// ReSharper disable InconsistentNaming
+// ReSharper disable InconsistentNaming
 namespace HostApi;
 
 <#
@@ -89,7 +89,44 @@ namespace HostApi;
 
         // Docker
         "DockerCustom",
-        "DockerRun"
+        "DockerRun",
+        "DockerCreate",
+        "DockerExec",
+        "DockerPs",
+        "DockerLogs",
+        "DockerBuild",
+        "DockerPull",
+        "DockerPush",
+        "DockerImages",
+        "DockerRemoveContainer",
+        "DockerRemoveImage",
+        "DockerStart",
+        "DockerStop",
+        "DockerRestart",
+        "DockerKill",
+        "DockerTag",
+        "DockerInspect",
+        "DockerCopy",
+        "DockerLogin",
+        "DockerLogout",
+        "DockerSave",
+        "DockerLoad",
+        "DockerAttach",
+        "DockerWait",
+        "DockerPause",
+        "DockerUnpause",
+        "DockerTop",
+        "DockerDiff",
+        "DockerRename",
+        "DockerUpdate",
+        "DockerPort",
+        "DockerHistory",
+        "DockerVersion",
+        "DockerInfo",
+        "DockerSearch",
+        "DockerSystemDf",
+        "DockerSystemPrune",
+        "DockerSystemEvents"
     };
 #>
 <#

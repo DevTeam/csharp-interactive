@@ -152,6 +152,8 @@ Use the .NET 11 SDK selected in [global.json](global.json). The repository build
 - Docker CLI
   - [Building a project in a docker container](#building-a-project-in-a-docker-container)
   - [Running in docker](#running-in-docker)
+  - [Building an image](#building-an-image)
+  - [Managing a container](#managing-a-container)
 - .NET CLI
   - [Adding a NuGet package](#adding-a-nuget-package)
   - [Adding a NuGet source](#adding-a-nuget-source)
@@ -551,6 +553,52 @@ var cmd = new CommandLine("whoami");
 // Runs the command line in a docker container
 var result = new DockerRun(cmd, "mcr.microsoft.com/dotnet/sdk")
     .WithAutoRemove(true)
+    .Run().EnsureSuccess();
+```
+
+### Building an image
+
+``` CSharp
+using HostApi;
+
+// Creates a Dockerfile in the current directory
+File.WriteAllText("Dockerfile", "FROM mcr.microsoft.com/dotnet/sdk\nRUN dotnet --version\n");
+
+// Builds the image from the Dockerfile
+var result = new DockerBuild()
+    .WithPath(".")
+    .WithTags("my-image:1.0")
+    .Run().EnsureSuccess();
+```
+
+### Managing a container
+
+``` CSharp
+using HostApi;
+
+// Creates and starts a container
+new DockerRun("mcr.microsoft.com/dotnet/sdk")
+    .WithName("my-container")
+    .WithAutoRemove(true)
+    .AddArgs("sleep", "30")
+    .Run().EnsureSuccess();
+
+// Runs a command inside the running container
+new DockerExec()
+    .WithContainer("my-container")
+    .WithCommandLine(new CommandLine("dotnet", "--version"))
+    .Run().EnsureSuccess();
+
+// Lists the running containers by the name filter
+new DockerPs()
+    .WithFilters("name=my-container")
+    .WithFormat("{{.Names}}")
+    .Run().EnsureSuccess();
+
+// Stops the container
+new DockerStop()
+    .WithContainers("my-container")
+    .WithTimeout(5)
     .Run().EnsureSuccess();
 ```
 

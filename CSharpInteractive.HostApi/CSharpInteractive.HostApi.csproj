@@ -47,6 +47,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>DotNetCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="DockerCommands.tt">
+            <LastGenOutput>DockerCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="DockerCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>DockerCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

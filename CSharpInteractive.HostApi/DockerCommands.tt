@@ -1,0 +1,1070 @@
+﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Docker;
+using Internal;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+    const string exampleStart = "<example>";
+    const string exampleFinish = "</example>";
+    const string codeStart = "<code>";
+    const string codeFinish = "</code>";
+
+    string CreateCliRef(string command) =>
+        $"<br/><a href=\"https://docs.docker.com/reference/cli/docker/{command}\">Docker CLI command</a><br/>";
+
+    // Shared arguments
+    var detachKeysArg = new Arg("DetachKeys", "--detach-keys", "string", "Override the key sequence for detaching a container.");
+    var envFileArg = new Arg("EnvFiles", "--env-file", "IEnumerable<string>", "Read in a file of environment variables.") { IsCollection = true };
+    var userArg = new Arg("User", "--user", "string", "Username or UID (format: &lt;name|uid&gt;[:&lt;group|gid&gt;]).");
+    var containerWorkingDirectoryArg = new Arg("ContainerWorkingDirectory", "--workdir", "string", "Working directory inside the container.");
+    var signalArg = new Arg("Signal", "--signal", "string", "Signal to send to the container.");
+    var timeoutArg = new Arg("Timeout", "--timeout", "int?", "Seconds to wait before killing the container.");
+    var noTruncArg = new Arg("NoTrunc", "--no-trunc", "bool?", "Don't truncate the output.");
+    var forceArg = new Arg("Force", "--force", "bool?", "Do not prompt for confirmation and force the operation.");
+    var allTagsArg = new Arg("AllTags", "--all-tags", "bool?", "Apply the operation to all tagged images in the repository.");
+    var platformArg = new Arg("Platform", "--platform", "string", "Set the platform if the server is multi-platform capable, for example <c>linux/amd64</c>.");
+    var quietArg = new Arg("Quiet", "--quiet", "bool?", "Suppress the output.");
+    var filterArg = new Arg("Filters", "--filter", "IEnumerable<string>", "Filter the output based on the conditions provided.") { IsCollection = true };
+    var formatArg = new Arg("Format", "--format", "string", "Format the output using a custom template: <c>table</c> (the default), <c>json</c>, <c>TEMPLATE</c> or <c>table TEMPLATE</c>. Refer to <a href=\"https://docs.docker.com/go/formatting/\">formatting the output</a> for details.");
+    var sinceArg = new Arg("Since", "--since", "string", "Show results since a timestamp (for example <c>2013-01-02T13:23:37Z</c>) or a relative time (for example <c>42m</c>).");
+    var untilArg = new Arg("Until", "--until", "string", "Show results until a timestamp (for example <c>2013-01-02T13:23:37Z</c>) or a relative time (for example <c>42m</c>).");
+    var platformsArg = new Arg("Platforms", "--platform", "IEnumerable<string>", "Apply the operation to the given platforms, formatted as <c>os[/arch[/variant]]</c>.") { IsCollection = true };
+    var containersArg = new Arg("Containers", "", "IEnumerable<string>", "The container IDs or names.") { IsProject = true, IsCollection = true };
+    var imagesArg = new Arg("Images", "", "IEnumerable<string>", "The images.") { IsProject = true, IsCollection = true };
+
+    // The options of the <c>docker create</c> command, which are also the options of the <c>docker run</c> command
+    var containerArgs = new[]
+    {
+        new Arg("Image", "", "string", "The image to create the container from.") { IsProject = true },
+        new Arg("AddHosts", "--add-host", "IEnumerable<string>", "Add a custom host-to-IP mapping in the format <c>host:ip</c>.") { IsCollection = true },
+        new Arg("Annotations", "--annotation", "IEnumerable<string>", "Add an annotation to the container, passed through to the OCI runtime.") { IsCollection = true },
+        new Arg("Attach", "--attach", "IEnumerable<string>", "Attach to STDIN, STDOUT or STDERR.") { IsCollection = true },
+        new Arg("BlkioWeight", "--blkio-weight", "int?", "Block IO relative weight, between 10 and 1000, or 0 to disable."),
+        new Arg("BlkioWeightDevices", "--blkio-weight-device", "IEnumerable<string>", "Block IO weight relative to the device, in the format <c>/dev/sda:100</c>.") { IsCollection = true },
+        new Arg("CapAdd", "--cap-add", "IEnumerable<string>", "Add Linux capabilities.") { IsCollection = true },
+        new Arg("CapDrop", "--cap-drop", "IEnumerable<string>", "Drop Linux capabilities.") { IsCollection = true },
+        new Arg("CgroupParent", "--cgroup-parent", "string", "An optional parent cgroup for the container."),
+        new Arg("CgroupNs", "--cgroupns", "string", "The cgroup namespace to use: <c>host</c> or <c>private</c>."),
+        new Arg("CidFile", "--cidfile", "string", "Write the container ID to the file."),
+        new Arg("CpuPeriod", "--cpu-period", "int?", "Limit the CPU CFS (Completely Fair Scheduler) period."),
+        new Arg("CpuQuota", "--cpu-quota", "int?", "Limit the CPU CFS (Completely Fair Scheduler) quota."),
+        new Arg("CpuRtPeriod", "--cpu-rt-period", "int?", "Limit the CPU real-time period in microseconds."),
+        new Arg("CpuRtRuntime", "--cpu-rt-runtime", "int?", "Limit the CPU real-time runtime in microseconds."),
+        new Arg("CpuShares", "--cpu-shares", "int?", "CPU shares, a relative weight."),
+        new Arg("Cpus", "--cpus", "string", "The number of CPUs."),
+        new Arg("CpuSetCpus", "--cpuset-cpus", "string", "The CPUs in which execution is allowed, for example <c>0-3</c> or <c>0,1</c>."),
+        new Arg("CpuSetMems", "--cpuset-mems", "string", "The memory nodes in which execution is allowed, for example <c>0-3</c> or <c>0,1</c>."),
+        new Arg("Devices", "--device", "IEnumerable<string>", "Add a host device to the container.") { IsCollection = true },
+        new Arg("DeviceCgroupRules", "--device-cgroup-rule", "IEnumerable<string>", "Add a rule to the cgroup allowed devices list.") { IsCollection = true },
+        new Arg("DeviceReadBps", "--device-read-bps", "IEnumerable<string>", "Limit the read rate in bytes per second from a device.") { IsCollection = true },
+        new Arg("DeviceReadIops", "--device-read-iops", "IEnumerable<string>", "Limit the read rate in I/O operations per second from a device.") { IsCollection = true },
+        new Arg("DeviceWriteBps", "--device-write-bps", "IEnumerable<string>", "Limit the write rate in bytes per second to a device.") { IsCollection = true },
+        new Arg("DeviceWriteIops", "--device-write-iops", "IEnumerable<string>", "Limit the write rate in I/O operations per second to a device.") { IsCollection = true },
+        new Arg("Dns", "--dns", "IEnumerable<string>", "Set custom DNS servers.") { IsCollection = true },
+        new Arg("DnsOptions", "--dns-option", "IEnumerable<string>", "Set DNS options.") { IsCollection = true },
+        new Arg("DnsSearch", "--dns-search", "IEnumerable<string>", "Set custom DNS search domains.") { IsCollection = true },
+        new Arg("DomainName", "--domainname", "string", "The container NIS domain name."),
+        new Arg("EntryPoint", "--entrypoint", "string", "Overwrite the default <c>ENTRYPOINT</c> of the image."),
+        new Arg("Env", "--env", "IEnumerable<string>", "Set environment variables in the container.") { IsCollection = true },
+        envFileArg,
+        new Arg("ExposedPorts", "--expose", "IEnumerable<string>", "Expose a port or a range of ports.") { IsCollection = true },
+        new Arg("Gpus", "--gpus", "string", "GPU devices to add to the container, for example <c>all</c> to pass all the GPUs."),
+        new Arg("GroupAdd", "--group-add", "IEnumerable<string>", "Add additional groups to join.") { IsCollection = true },
+        new Arg("HealthCmd", "--health-cmd", "string", "The command to run to check the container health."),
+        new Arg("HealthInterval", "--health-interval", "string", "The time between running the health check, in <c>ms</c>, <c>s</c>, <c>m</c> or <c>h</c>."),
+        new Arg("HealthRetries", "--health-retries", "int?", "The number of consecutive failures needed to report the container unhealthy."),
+        new Arg("HealthStartInterval", "--health-start-interval", "string", "The time between running the health check during the start period, in <c>ms</c>, <c>s</c>, <c>m</c> or <c>h</c>."),
+        new Arg("HealthStartPeriod", "--health-start-period", "string", "The start period for the container to initialize before the health retries countdown starts, in <c>ms</c>, <c>s</c>, <c>m</c> or <c>h</c>."),
+        new Arg("HealthTimeout", "--health-timeout", "string", "The maximum time to allow one health check to run, in <c>ms</c>, <c>s</c>, <c>m</c> or <c>h</c>."),
+        new Arg("HostName", "--hostname", "string", "The container host name."),
+        new Arg("Init", "--init", "bool?", "Run an init inside the container that forwards signals and reaps processes."),
+        new Arg("Interactive", "--interactive", "bool?", "Keep STDIN open even if not attached."),
+        new Arg("Ip", "--ip", "string", "The container IPv4 address, for example <c>172.30.100.104</c>."),
+        new Arg("Ip6", "--ip6", "string", "The container IPv6 address, for example <c>2001:db8::33</c>."),
+        new Arg("Ipc", "--ipc", "string", "The IPC mode to use."),
+        new Arg("Isolation", "--isolation", "string", "The container isolation technology."),
+        new Arg("Labels", "--label", "IEnumerable<string>", "Set metadata on the container.") { IsCollection = true },
+        new Arg("LabelFiles", "--label-file", "IEnumerable<string>", "Read in a line delimited file of labels.") { IsCollection = true },
+        new Arg("Links", "--link", "IEnumerable<string>", "Add a link to another container.") { IsCollection = true },
+        new Arg("LinkLocalIps", "--link-local-ip", "IEnumerable<string>", "The container IPv4 or IPv6 link-local addresses.") { IsCollection = true },
+        new Arg("LogDriver", "--log-driver", "string", "The logging driver for the container."),
+        new Arg("LogOptions", "--log-opt", "IEnumerable<string>", "The logging driver options.") { IsCollection = true },
+        new Arg("MacAddress", "--mac-address", "string", "The container MAC address, for example <c>92:d0:c6:0a:29:33</c>."),
+        new Arg("Memory", "--memory", "string", "The memory limit, for example <c>512m</c>."),
+        new Arg("MemoryReservation", "--memory-reservation", "string", "The memory soft limit."),
+        new Arg("MemorySwap", "--memory-swap", "string", "The swap limit equal to memory plus swap. Use <c>-1</c> to enable unlimited swap."),
+        new Arg("MemorySwappiness", "--memory-swappiness", "int?", "Tune the container memory swappiness, from 0 to 100."),
+        new Arg("Mounts", "--mount", "IEnumerable<string>", "Attach a filesystem mount to the container.") { IsCollection = true },
+        new Arg("Name", "--name", "string", "Assign a name to the container."),
+        new Arg("Network", "--network", "string", "Connect the container to a network."),
+        new Arg("NetworkAliases", "--network-alias", "IEnumerable<string>", "Add a network-scoped alias for the container.") { IsCollection = true },
+        new Arg("NoHealthCheck", "--no-healthcheck", "bool?", "Disable any container-specified <c>HEALTHCHECK</c>."),
+        new Arg("OomKillDisable", "--oom-kill-disable", "bool?", "Disable the OOM killer for the container."),
+        new Arg("OomScoreAdj", "--oom-score-adj", "int?", "Tune the host OOM preferences, from -1000 to 1000."),
+        new Arg("Pid", "--pid", "string", "The PID namespace to use."),
+        new Arg("PidsLimit", "--pids-limit", "int?", "Tune the container pids limit. Set <c>-1</c> for unlimited."),
+        platformArg,
+        new Arg("Privileged", "--privileged", "bool?", "Give extended privileges to the container."),
+        new Arg("PublishedPorts", "--publish", "IEnumerable<string>", "Publish a container port or a range of ports to the host.") { IsCollection = true },
+        new Arg("PublishAll", "--publish-all", "bool?", "Publish all the exposed ports to random ports."),
+        new Arg("Pull", "--pull", "DockerPullType?", "Pull the image before creating the container: <c>always</c>, <c>missing</c> (the default) or <c>never</c>."),
+        quietArg with { Comments = "Suppress the pull output." },
+        new Arg("ReadOnly", "--read-only", "bool?", "Mount the container root filesystem as read only."),
+        new Arg("Restart", "--restart", "string", "The restart policy to apply when the container exits. The default is <c>no</c>."),
+        new Arg("AutoRemove", "--rm", "bool?", "Automatically remove the container and its associated anonymous volumes when it exits."),
+        new Arg("Runtime", "--runtime", "string", "The runtime to use for the container."),
+        new Arg("SecurityOptions", "--security-opt", "IEnumerable<string>", "The security options.") { IsCollection = true },
+        new Arg("ShmSize", "--shm-size", "string", "The size of <c>/dev/shm</c>."),
+        new Arg("StopSignal", "--stop-signal", "string", "The signal to stop the container."),
+        new Arg("StopTimeout", "--stop-timeout", "int?", "The timeout in seconds to stop the container."),
+        new Arg("StorageOptions", "--storage-opt", "IEnumerable<string>", "The storage driver options for the container.") { IsCollection = true },
+        new Arg("Sysctls", "--sysctl", "IEnumerable<string>", "The sysctl options, in the format <c>name=value</c>.") { IsCollection = true },
+        new Arg("Tmpfs", "--tmpfs", "IEnumerable<string>", "Mount a tmpfs directory.") { IsCollection = true },
+        new Arg("Tty", "--tty", "bool?", "Allocate a pseudo-TTY."),
+        new Arg("Ulimits", "--ulimit", "IEnumerable<string>", "The ulimit options.") { IsCollection = true },
+        new Arg("Umask", "--umask", "string", "Set the umask for the container."),
+        new Arg("UseApiSocket", "--use-api-socket", "bool?", "Bind mount the Docker API socket and the required authentication."),
+        userArg,
+        new Arg("UserNs", "--userns", "string", "The user namespace to use."),
+        new Arg("Uts", "--uts", "string", "The UTS namespace to use."),
+        new Arg("Volumes", "--volume", "IEnumerable<string>", "Bind mount a volume.") { IsCollection = true },
+        new Arg("VolumeDriver", "--volume-driver", "string", "An optional volume driver for the container."),
+        new Arg("VolumesFrom", "--volumes-from", "IEnumerable<string>", "Mount volumes from the specified containers.") { IsCollection = true },
+        containerWorkingDirectoryArg
+    };
+
+    var commands = new Command[]
+    {
+        new(
+            "DockerCreate",
+            "Creates a new container.",
+            [
+                paraStart,
+                "The <c>docker create</c> command creates a new container from the specified image without starting it. Its options are the same as the options of the <c>docker run</c> command. Use <see cref=\"DockerStart\"/> to start the container.",
+                paraFinish,
+                CreateCliRef("container/create")
+            ],
+            ["create"],
+            containerArgs
+        ),
+        new(
+            "DockerExec",
+            "Executes a command in a running container.",
+            [
+                paraStart,
+                "The <c>docker exec</c> command runs a new command in a running container.",
+                paraFinish,
+                CreateCliRef("container/exec")
+            ],
+            ["exec"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                new Arg("CommandLine", "", "ICommandLine?", "The command to run in the container.") { IsProject = true, AddArgOverride = "if (commandToRun is not null)\n        {\n            cmd = cmd.AddNotEmptyArgs(commandToRun.ExecutablePath);\n            cmd = cmd.AddArgs(commandToRun.Args.ToArray());\n        }" },
+                new Arg("Detach", "--detach", "bool?", "Detached mode: run the command in the background."),
+                detachKeysArg,
+                new Arg("Env", "--env", "IEnumerable<string>", "Set environment variables in the container.") { IsCollection = true },
+                envFileArg,
+                new Arg("Interactive", "--interactive", "bool?", "Keep STDIN open even if not attached."),
+                new Arg("Privileged", "--privileged", "bool?", "Give extended privileges to the command."),
+                new Arg("Tty", "--tty", "bool?", "Allocate a pseudo-TTY."),
+                userArg,
+                containerWorkingDirectoryArg
+            ],
+            [
+                "var commandToRun = CommandLine?.GetStartInfo(host);"
+            ]
+        ),
+        new(
+            "DockerPs",
+            "Lists containers.",
+            [
+                paraStart,
+                "The <c>docker ps</c> command lists containers. Only running containers are listed by default.",
+                paraFinish,
+                CreateCliRef("container/ls")
+            ],
+            ["ps"],
+            [
+                new Arg("All", "--all", "bool?", "Show all containers. Only running containers are shown by default."),
+                filterArg,
+                formatArg,
+                new Arg("Last", "--last", "int?", "Show the n last created containers, including all states."),
+                new Arg("Latest", "--latest", "bool?", "Show the latest created container, including all states."),
+                noTruncArg,
+                quietArg with { Comments = "Only display container IDs." },
+                new Arg("Size", "--size", "bool?", "Display the total file sizes.")
+            ]
+        ),
+        new(
+            "DockerLogs",
+            "Fetches the logs of a container.",
+            [
+                paraStart,
+                "The <c>docker logs</c> command shows the logs of a container.",
+                paraFinish,
+                CreateCliRef("container/logs")
+            ],
+            ["logs"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                new Arg("Details", "--details", "bool?", "Show extra details provided to the logs."),
+                new Arg("Follow", "--follow", "bool?", "Follow the log output."),
+                sinceArg,
+                new Arg("Tail", "--tail", "string", "The number of lines to show from the end of the logs. The default is <c>all</c>."),
+                new Arg("Timestamps", "--timestamps", "bool?", "Show timestamps."),
+                untilArg
+            ]
+        ),
+        new(
+            "DockerBuild",
+            "Builds an image from a Dockerfile.",
+            [
+                paraStart,
+                "The <c>docker build</c> command builds an image from a Dockerfile and a build context. The build context is the set of files at the specified path, URL or standard input that the build can refer to.",
+                paraFinish,
+                CreateCliRef("build")
+            ],
+            ["build"],
+            [
+                new Arg("Path", "", "string", "The build context: a path, a URL, or <c>-</c> for the standard input.") { IsProject = true },
+                new Arg("AddHosts", "--add-host", "IEnumerable<string>", "Add a custom host-to-IP mapping in the format <c>host:ip</c>.") { IsCollection = true },
+                new Arg("Allow", "--allow", "IEnumerable<string>", "Allow an extra privileged entitlement, for example <c>network.host</c>, <c>security.insecure</c> or <c>device</c>.") { IsCollection = true },
+                new Arg("Annotations", "--annotation", "IEnumerable<string>", "Add annotations to the image.") { IsCollection = true },
+                new Arg("Attest", "--attest", "IEnumerable<string>", "The attestation parameters in the format <c>type=sbom,generator=image</c>.") { IsCollection = true },
+                new Arg("BuildArgs", "--build-arg", "IEnumerable<string>", "Set the build-time variables.") { IsCollection = true },
+                new Arg("BuildContexts", "--build-context", "IEnumerable<string>", "Additional build contexts, for example <c>name=path</c>.") { IsCollection = true },
+                new Arg("Builder", "--builder", "string", "Override the configured builder instance."),
+                new Arg("CacheFrom", "--cache-from", "IEnumerable<string>", "The external cache sources, for example <c>user/app:cache</c> or <c>type=local,src=path/to/dir</c>.") { IsCollection = true },
+                new Arg("CacheTo", "--cache-to", "IEnumerable<string>", "The cache export destinations, for example <c>user/app:cache</c> or <c>type=local,dest=path/to/dir</c>.") { IsCollection = true },
+                new Arg("Call", "--call", "string", "Set the method for evaluating the build: <c>check</c>, <c>outline</c>, <c>targets</c> or <c>build</c> (the default)."),
+                new Arg("CgroupParent", "--cgroup-parent", "string", "Set the parent cgroup for the <c>RUN</c> instructions during the build."),
+                new Arg("Check", "--check", "bool?", "A shorthand for <c>--call=check</c>."),
+                new Arg("Debug", "--debug", "bool?", "Enable debug logging."),
+                new Arg("Dockerfile", "--file", "string", "The name of the Dockerfile. The default is <c>PATH/Dockerfile</c>."),
+                new Arg("ImageIdFile", "--iidfile", "string", "Write the image ID to the file."),
+                new Arg("Labels", "--label", "IEnumerable<string>", "Set metadata for an image.") { IsCollection = true },
+                new Arg("Load", "--load", "bool?", "A shorthand for <c>--output=type=docker</c>."),
+                new Arg("MetadataFile", "--metadata-file", "string", "Write the build result metadata to the file."),
+                new Arg("Network", "--network", "string", "Set the networking mode for the <c>RUN</c> instructions during the build. The default is <c>default</c>."),
+                new Arg("NoCache", "--no-cache", "bool?", "Do not use the cache when building the image."),
+                new Arg("NoCacheFilters", "--no-cache-filter", "IEnumerable<string>", "Do not cache the specified stages.") { IsCollection = true },
+                new Arg("Output", "--output", "IEnumerable<string>", "The output destination in the format <c>type=local,dest=path</c>.") { IsCollection = true },
+                platformsArg,
+                new Arg("Policies", "--policy", "IEnumerable<string>", "The policy configuration in the format <c>filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]</c>.") { IsCollection = true },
+                new Arg("Progress", "--progress", "string", "Set the type of the progress output: <c>auto</c> (the default), <c>none</c>, <c>plain</c>, <c>quiet</c>, <c>rawjson</c> or <c>tty</c>. Use <c>plain</c> to show the container output."),
+                new Arg("Provenance", "--provenance", "string", "A shorthand for <c>--attest=type=provenance</c>."),
+                new Arg("Pull", "--pull", "bool?", "Always attempt to pull all the referenced images."),
+                new Arg("Push", "--push", "bool?", "A shorthand for <c>--output=type=registry,unpack=false</c>."),
+                quietArg with { Comments = "Suppress the build output and print the image ID on success." },
+                new Arg("Resources", "--resource", "IEnumerable<string>", "The resource limits for the build containers in the format <c>memory=2g</c> or <c>cpu-quota=50000</c>.") { IsCollection = true },
+                new Arg("Sbom", "--sbom", "string", "A shorthand for <c>--attest=type=sbom</c>."),
+                new Arg("Secrets", "--secret", "IEnumerable<string>", "A secret to expose to the build in the format <c>id=mysecret[,src=/local/secret]</c>.") { IsCollection = true },
+                new Arg("ShmSize", "--shm-size", "string", "The shared memory size for the build containers."),
+                new Arg("Ssh", "--ssh", "IEnumerable<string>", "The SSH agent socket or keys to expose to the build in the format <c>default|&lt;id&gt;[=&lt;socket&gt;|&lt;key&gt;[,&lt;key&gt;]]</c>.") { IsCollection = true },
+                new Arg("Tags", "--tag", "IEnumerable<string>", "The image identifier in the format <c>[registry/]repository[:tag]</c>.") { IsCollection = true },
+                new Arg("Target", "--target", "string", "Set the target build stage to build."),
+                new Arg("Ulimits", "--ulimit", "IEnumerable<string>", "The ulimit options.") { IsCollection = true }
+            ]
+        ),
+        new(
+            "DockerPull",
+            "Downloads an image from a registry.",
+            [
+                paraStart,
+                "The <c>docker pull</c> command downloads an image from a registry.",
+                paraFinish,
+                CreateCliRef("image/pull")
+            ],
+            ["pull"],
+            [
+                new Arg("Image", "", "string", "The image name in the format <c>NAME[:TAG|@DIGEST]</c>.") { IsProject = true },
+                allTagsArg,
+                platformArg,
+                quietArg with { Comments = "Suppress the verbose output." }
+            ]
+        ),
+        new(
+            "DockerPush",
+            "Uploads an image to a registry.",
+            [
+                paraStart,
+                "The <c>docker push</c> command uploads an image or a repository to a registry.",
+                paraFinish,
+                CreateCliRef("image/push")
+            ],
+            ["push"],
+            [
+                new Arg("Image", "", "string", "The image name in the format <c>NAME[:TAG]</c>.") { IsProject = true },
+                allTagsArg with { Comments = "Push all the image tags to the repository." },
+                new Arg("Platform", "--platform", "string", "Push a platform-specific manifest as a single-platform image to the registry. The image index is not pushed, so the other manifests, including attestations, are not preserved."),
+                quietArg with { Comments = "Suppress the verbose output." }
+            ]
+        ),
+        new(
+            "DockerImages",
+            "Lists images.",
+            [
+                paraStart,
+                "The <c>docker images</c> command lists images. Intermediate and dangling images are hidden by default.",
+                paraFinish,
+                CreateCliRef("image/ls")
+            ],
+            ["images"],
+            [
+                new Arg("Repository", "", "string", "The repository in the format <c>REPOSITORY[:TAG]</c> to list.") { IsProject = true },
+                new Arg("All", "--all", "bool?", "Show all images, including intermediate and dangling images."),
+                new Arg("Digests", "--digests", "bool?", "Show the digests."),
+                filterArg,
+                formatArg,
+                noTruncArg,
+                quietArg with { Comments = "Only show the image IDs." },
+                new Arg("Tree", "--tree", "bool?", "List multi-platform images as a tree. Experimental.")
+            ]
+        ),
+        new(
+            "DockerRemoveContainer",
+            "Removes one or more containers.",
+            [
+                paraStart,
+                "The <c>docker rm</c> command removes one or more containers.",
+                paraFinish,
+                CreateCliRef("container/rm")
+            ],
+            ["rm"],
+            [
+                containersArg,
+                forceArg with { Comments = "Force the removal of a running container, using <c>SIGKILL</c>." },
+                new Arg("Link", "--link", "bool?", "Remove the specified link."),
+                new Arg("Volumes", "--volumes", "bool?", "Remove the anonymous volumes associated with the container.")
+            ]
+        ),
+        new(
+            "DockerRemoveImage",
+            "Removes one or more images.",
+            [
+                paraStart,
+                "The <c>docker rmi</c> command removes one or more images. If an image has multiple tags, using this command with the tag as a parameter only removes the tag.",
+                paraFinish,
+                CreateCliRef("image/rm")
+            ],
+            ["rmi"],
+            [
+                imagesArg,
+                forceArg with { Comments = "Force the removal of the image." },
+                new Arg("NoPrune", "--no-prune", "bool?", "Do not delete the untagged parent images."),
+                platformsArg with { Comments = "Remove only the given platform variant, formatted as <c>os[/arch[/variant]]</c>. The option can be specified several times." }
+            ]
+        ),
+        new(
+            "DockerStart",
+            "Starts one or more stopped containers.",
+            [
+                paraStart,
+                "The <c>docker start</c> command starts one or more stopped containers.",
+                paraFinish,
+                CreateCliRef("container/start")
+            ],
+            ["start"],
+            [
+                containersArg,
+                new Arg("Attach", "--attach", "bool?", "Attach STDOUT and STDERR and forward the signals."),
+                detachKeysArg,
+                new Arg("Interactive", "--interactive", "bool?", "Attach the container's STDIN.")
+            ]
+        ),
+        new(
+            "DockerStop",
+            "Stops one or more running containers.",
+            [
+                paraStart,
+                "The <c>docker stop</c> command stops one or more running containers.",
+                paraFinish,
+                CreateCliRef("container/stop")
+            ],
+            ["stop"],
+            [
+                containersArg,
+                signalArg,
+                timeoutArg
+            ]
+        ),
+        new(
+            "DockerRestart",
+            "Restarts one or more containers.",
+            [
+                paraStart,
+                "The <c>docker restart</c> command restarts one or more containers.",
+                paraFinish,
+                CreateCliRef("container/restart")
+            ],
+            ["restart"],
+            [
+                containersArg,
+                signalArg,
+                timeoutArg
+            ]
+        ),
+        new(
+            "DockerKill",
+            "Kills one or more running containers.",
+            [
+                paraStart,
+                "The <c>docker kill</c> command kills one or more running containers. The main process inside each container is sent <c>SIGKILL</c> by default, or the signal specified by the <c>--signal</c> option.",
+                paraFinish,
+                CreateCliRef("container/kill")
+            ],
+            ["kill"],
+            [
+                containersArg,
+                signalArg
+            ]
+        ),
+        new(
+            "DockerTag",
+            "Creates a tag that refers to a source image.",
+            [
+                paraStart,
+                "The <c>docker tag</c> command creates a tag <c>TARGET_IMAGE</c> that refers to <c>SOURCE_IMAGE</c>.",
+                paraFinish,
+                CreateCliRef("image/tag")
+            ],
+            ["tag"],
+            [
+                new Arg("SourceImage", "", "string", "The source image in the format <c>SOURCE_IMAGE[:TAG]</c>.") { IsProject = true },
+                new Arg("TargetImage", "", "string", "The target image in the format <c>TARGET_IMAGE[:TAG]</c>.") { IsProject = true }
+            ]
+        ),
+        new(
+            "DockerInspect",
+            "Returns lower-level information on Docker objects.",
+            [
+                paraStart,
+                "The <c>docker inspect</c> command returns lower-level information on Docker objects, such as containers, images, networks and volumes.",
+                paraFinish,
+                CreateCliRef("inspect")
+            ],
+            ["inspect"],
+            [
+                new Arg("Objects", "", "IEnumerable<string>", "The names or IDs of the objects to inspect.") { IsProject = true, IsCollection = true },
+                formatArg,
+                new Arg("Size", "--size", "bool?", "Display the total file sizes if the object is a container."),
+                new Arg("Type", "--type", "string", "Only inspect objects of the given type, for example <c>container</c>, <c>image</c>, <c>network</c> or <c>volume</c>.")
+            ]
+        ),
+        new(
+            "DockerCopy",
+            "Copies files and folders between a container and the local filesystem.",
+            [
+                paraStart,
+                "The <c>docker cp</c> command copies files and folders between a container and the local filesystem. Use <c>CONTAINER:SRC_PATH</c> as the source to copy from a container and as the destination to copy into a container. Use <c>-</c> to stream a tar archive through the standard input or output.",
+                paraFinish,
+                CreateCliRef("container/cp")
+            ],
+            ["cp"],
+            [
+                new Arg("Source", "", "string", "The source path, either a local path, <c>CONTAINER:SRC_PATH</c>, or <c>-</c> to read a tar archive from the standard input.") { IsProject = true },
+                new Arg("Destination", "", "string", "The destination path, either a local path, <c>CONTAINER:DEST_PATH</c>, or <c>-</c> to write a tar archive to the standard output.") { IsProject = true },
+                new Arg("Archive", "--archive", "bool?", "Archive mode, copies all the uid and gid information."),
+                new Arg("FollowLink", "--follow-link", "bool?", "Always follow the symlinks in the source path."),
+                quietArg with { Comments = "Suppress the progress output during the copy." }
+            ]
+        ),
+        new(
+            "DockerLogin",
+            "Authenticates to a registry.",
+            [
+                paraStart,
+                "The <c>docker login</c> command authenticates to a registry. It defaults to Docker Hub if no server is specified.",
+                paraFinish,
+                CreateCliRef("login")
+            ],
+            ["login"],
+            [
+                new Arg("Server", "", "string", "The registry server to log in to. The default is Docker Hub.") { IsProject = true },
+                new Arg("Password", "--password", "string", "The password or personal access token, or <c>-</c> to read it from the standard input."),
+                new Arg("PasswordStdin", "--password-stdin", "bool?", "Take the password or personal access token from the standard input."),
+                new Arg("Username", "--username", "string", "The user name.")
+            ]
+        ),
+        new(
+            "DockerLogout",
+            "Logs out from a registry.",
+            [
+                paraStart,
+                "The <c>docker logout</c> command logs out from a registry. If no server is specified, the default is defined by the daemon.",
+                paraFinish,
+                CreateCliRef("logout")
+            ],
+            ["logout"],
+            [
+                new Arg("Server", "", "string", "The registry server to log out from.") { IsProject = true }
+            ]
+        ),
+        new(
+            "DockerSave",
+            "Saves one or more images to a tar archive.",
+            [
+                paraStart,
+                "The <c>docker save</c> command saves one or more images to a tar archive, streamed to the standard output by default.",
+                paraFinish,
+                CreateCliRef("image/save")
+            ],
+            ["save"],
+            [
+                imagesArg,
+                new Arg("Output", "--output", "string", "Write to the file instead of the standard output."),
+                platformsArg with { Comments = "Save only the given platforms, formatted as a comma-separated list of <c>os[/arch[/variant]]</c>." }
+            ]
+        ),
+        new(
+            "DockerLoad",
+            "Loads an image from a tar archive or the standard input.",
+            [
+                paraStart,
+                "The <c>docker load</c> command loads an image or a repository from a tar archive or the standard input.",
+                paraFinish,
+                CreateCliRef("image/load")
+            ],
+            ["load"],
+            [
+                new Arg("Input", "--input", "string", "Read from the tar archive file instead of the standard input."),
+                platformsArg with { Comments = "Load only the given platforms, formatted as a comma-separated list of <c>os[/arch[/variant]]</c>." },
+                quietArg with { Comments = "Suppress the load output." }
+            ]
+        ),
+        new(
+            "DockerAttach",
+            "Attaches the local standard input, output and error streams to a running container.",
+            [
+                paraStart,
+                "The <c>docker attach</c> command attaches the local standard input, output and error streams to a running container.",
+                paraFinish,
+                CreateCliRef("container/attach")
+            ],
+            ["attach"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                detachKeysArg,
+                new Arg("NoStdin", "--no-stdin", "bool?", "Do not attach STDIN."),
+                new Arg("SigProxy", "--sig-proxy", "bool?", "Proxy all the received signals to the process. The default is <c>true</c>.")
+            ]
+        ),
+        new(
+            "DockerWait",
+            "Blocks until one or more containers stop.",
+            [
+                paraStart,
+                "The <c>docker wait</c> command blocks until one or more containers stop, then prints their exit codes.",
+                paraFinish,
+                CreateCliRef("container/wait")
+            ],
+            ["wait"],
+            [
+                containersArg
+            ]
+        ),
+        new(
+            "DockerPause",
+            "Pauses all processes within one or more containers.",
+            [
+                paraStart,
+                "The <c>docker pause</c> command suspends all processes in the specified containers.",
+                paraFinish,
+                CreateCliRef("container/pause")
+            ],
+            ["pause"],
+            [
+                containersArg
+            ]
+        ),
+        new(
+            "DockerUnpause",
+            "Unpauses all processes within one or more containers.",
+            [
+                paraStart,
+                "The <c>docker unpause</c> command resumes all the processes in the specified containers.",
+                paraFinish,
+                CreateCliRef("container/unpause")
+            ],
+            ["unpause"],
+            [
+                containersArg
+            ]
+        ),
+        new(
+            "DockerTop",
+            "Displays the running processes of a container.",
+            [
+                paraStart,
+                "The <c>docker top</c> command displays the running processes of a container.",
+                paraFinish,
+                CreateCliRef("container/top")
+            ],
+            ["top"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                new Arg("PsOptions", "", "IEnumerable<string>", "The options to pass to the <c>ps</c> command that lists the processes.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "DockerDiff",
+            "Inspects the changes to files and directories on a container filesystem.",
+            [
+                paraStart,
+                "The <c>docker diff</c> command lists the changed files and directories in a container filesystem relative to its image. <c>A</c> means added, <c>D</c> means deleted and <c>C</c> means changed.",
+                paraFinish,
+                CreateCliRef("container/diff")
+            ],
+            ["diff"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "DockerRename",
+            "Renames a container.",
+            [
+                paraStart,
+                "The <c>docker rename</c> command renames a container.",
+                paraFinish,
+                CreateCliRef("container/rename")
+            ],
+            ["rename"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                new Arg("NewName", "", "string", "The new name of the container.") { IsProject = true }
+            ]
+        ),
+        new(
+            "DockerUpdate",
+            "Updates the configuration of one or more containers.",
+            [
+                paraStart,
+                "The <c>docker update</c> command updates the configuration of one or more containers, for example its resource limits and the restart policy.",
+                paraFinish,
+                CreateCliRef("container/update")
+            ],
+            ["update"],
+            [
+                containersArg,
+                new Arg("BlkioWeight", "--blkio-weight", "int?", "Block IO relative weight, between 10 and 1000, or 0 to disable."),
+                new Arg("CpuPeriod", "--cpu-period", "int?", "Limit the CPU CFS (Completely Fair Scheduler) period."),
+                new Arg("CpuQuota", "--cpu-quota", "int?", "Limit the CPU CFS (Completely Fair Scheduler) quota."),
+                new Arg("CpuRtPeriod", "--cpu-rt-period", "int?", "Limit the CPU real-time period in microseconds."),
+                new Arg("CpuRtRuntime", "--cpu-rt-runtime", "int?", "Limit the CPU real-time runtime in microseconds."),
+                new Arg("CpuShares", "--cpu-shares", "int?", "CPU shares, a relative weight."),
+                new Arg("Cpus", "--cpus", "string", "The number of CPUs."),
+                new Arg("CpuSetCpus", "--cpuset-cpus", "string", "The CPUs in which execution is allowed, for example <c>0-3</c> or <c>0,1</c>."),
+                new Arg("CpuSetMems", "--cpuset-mems", "string", "The memory nodes in which execution is allowed, for example <c>0-3</c> or <c>0,1</c>."),
+                new Arg("Memory", "--memory", "string", "The memory limit, for example <c>512m</c>."),
+                new Arg("MemoryReservation", "--memory-reservation", "string", "The memory soft limit."),
+                new Arg("MemorySwap", "--memory-swap", "string", "The swap limit equal to memory plus swap. Use <c>-1</c> to enable unlimited swap."),
+                new Arg("PidsLimit", "--pids-limit", "int?", "Tune the container pids limit. Set <c>-1</c> for unlimited."),
+                new Arg("Restart", "--restart", "string", "The restart policy to apply when the container exits.")
+            ]
+        ),
+        new(
+            "DockerPort",
+            "Lists the port mappings or a specific mapping for a container.",
+            [
+                paraStart,
+                "The <c>docker port</c> command lists the port mappings or a specific mapping for a container.",
+                paraFinish,
+                CreateCliRef("container/port")
+            ],
+            ["port"],
+            [
+                new Arg("Container", "", "string", "The container ID or name.") { IsProject = true },
+                new Arg("PrivatePort", "", "string", "The private port, optionally with the protocol, for example <c>80/tcp</c>.") { IsProject = true }
+            ]
+        ),
+        new(
+            "DockerHistory",
+            "Shows the history of an image.",
+            [
+                paraStart,
+                "The <c>docker history</c> command shows the history of an image, that is, the commands that created its layers.",
+                paraFinish,
+                CreateCliRef("image/history")
+            ],
+            ["history"],
+            [
+                new Arg("Image", "", "string", "The image name.") { IsProject = true },
+                formatArg,
+                new Arg("Human", "--human", "bool?", "Print the sizes and dates in a human readable format. The default is <c>true</c>."),
+                noTruncArg,
+                new Arg("Platform", "--platform", "string", "Show the history of the given platform, formatted as <c>os[/arch[/variant]]</c>."),
+                quietArg with { Comments = "Only show the image IDs." }
+            ]
+        ),
+        new(
+            "DockerVersion",
+            "Shows the Docker version information.",
+            [
+                paraStart,
+                "The <c>docker version</c> command shows the version information of the Docker client and the daemon.",
+                paraFinish,
+                CreateCliRef("version")
+            ],
+            ["version"],
+            [
+                formatArg
+            ]
+        ),
+        new(
+            "DockerInfo",
+            "Displays the system-wide information.",
+            [
+                paraStart,
+                "The <c>docker info</c> command displays the system-wide information, including the numbers of containers and images, the storage driver and the operating system type.",
+                paraFinish,
+                CreateCliRef("system/info")
+            ],
+            ["info"],
+            [
+                formatArg
+            ]
+        ),
+        new(
+            "DockerSearch",
+            "Searches Docker Hub for images.",
+            [
+                paraStart,
+                "The <c>docker search</c> command searches Docker Hub for images.",
+                paraFinish,
+                CreateCliRef("search")
+            ],
+            ["search"],
+            [
+                new Arg("Term", "", "string", "The term to search for.") { IsProject = true },
+                filterArg,
+                new Arg("Format", "--format", "string", "Pretty-print the search results using a Go template."),
+                new Arg("Limit", "--limit", "int?", "The maximum number of search results."),
+                noTruncArg
+            ]
+        ),
+        new(
+            "DockerSystemDf",
+            "Shows the Docker disk usage.",
+            [
+                paraStart,
+                "The <c>docker system df</c> command shows the amount of disk space used by images, containers and volumes.",
+                paraFinish,
+                CreateCliRef("system/df")
+            ],
+            ["system", "df"],
+            [
+                formatArg,
+                new Arg("Verbose", "--verbose", "bool?", "Show detailed information on the space usage.")
+            ]
+        ),
+        new(
+            "DockerSystemPrune",
+            "Removes the unused data.",
+            [
+                paraStart,
+                "The <c>docker system prune</c> command removes the stopped containers, unused networks, dangling images and unused build cache.",
+                paraFinish,
+                CreateCliRef("system/prune")
+            ],
+            ["system", "prune"],
+            [
+                new Arg("All", "--all", "bool?", "Remove all the unused images, not just the dangling ones."),
+                filterArg with { Comments = "Provide the filter values, for example <c>label=&lt;key&gt;=&lt;value&gt;</c>." },
+                forceArg with { Comments = "Do not prompt for confirmation." },
+                new Arg("Volumes", "--volumes", "bool?", "Prune the anonymous volumes.")
+            ]
+        ),
+        new(
+            "DockerSystemEvents",
+            "Gets the real-time events from the Docker server.",
+            [
+                paraStart,
+                "The <c>docker system events</c> command streams the events reported by the Docker server.",
+                paraFinish,
+                CreateCliRef("system/events")
+            ],
+            ["system", "events"],
+            [
+                filterArg with { Comments = "Filter the events based on the conditions provided." },
+                formatArg,
+                sinceArg with { Comments = "Show all the events created since a timestamp." },
+                untilArg with { Comments = "Stream the events until a timestamp." }
+            ]
+        )
+    };
+
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var strings = command.CommandArgs;
+        var args = command.Args;
+        var prelude = command.Prelude;
+        var commandArgs = new List<string>();
+        foreach (var arg in strings)
+        {
+            commandArgs.Add($"\"{arg}\"");
+        }
+
+        foreach (var arg in args.Where(i => i.IsProject))
+        {
+            if (!string.IsNullOrWhiteSpace(arg.AddArgOverride))
+            {
+                continue;
+            }
+
+            commandArgs.Add(arg.IsCollection ? $"string.Join(\" \", {arg.PropertyName})" : $"{arg.PropertyName}.ToArg()");
+        }
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+
+        var exampleFile = Path.Combine("..", "CSharpInteractive.Tests", "UsageScenarios", "Comments", $"{name}Scenario.txt");
+        if (File.Exists(exampleFile))
+        {
+            var exampleLines = File.ReadAllLines(exampleFile);
+            if (exampleLines.Length > 0)
+            {
+#>
+/// <#= exampleStart #>
+///<#= codeStart #>
+<#
+                var doc = new XmlDocument();
+                foreach (var exampleLine in exampleLines.Select(i => i.TrimEnd()))
+                {
+                    var node = doc.CreateElement("root");
+                    node.InnerText = exampleLine;
+                    var line = node.InnerXml;
+#>
+/// <#= line #>
+<#
+                }
+#>
+///<#= codeFinish #>
+/// <#= exampleFinish #>
+<#
+            }
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] {"args", "[]"}.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] {"[]", "[]"}.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = "";
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else
+            {
+                if (type == "string")
+                {
+                    defaultValue = " = \"\"";
+                }
+                else
+                {
+                    if (!arg.IsCollection)
+                    {
+                        defaultValue = " = null";
+                    }
+                }
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath)
+<#
+        var commandWords = string.Join(", ", strings.Select(i => $"\"{i}\"").ToArray());
+#>
+            .AddNotEmptyArgs(<#= commandWords #>);
+<#
+        foreach (var preludeLine in prelude)
+        {
+#>
+        <#= preludeLine #>
+<#
+        }
+
+        var boolArgs = args.Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var valueArgs = args.Where(i => !i.IsProject).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool") && !i.IsCollection).ToArray();
+        var collectionArgs = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var positionalArgs = args.Where(i => i.IsProject).ToArray();
+
+        foreach (var arg in collectionArgs)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in valueArgs)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (boolArgs.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < boolArgs.Length; i++)
+            {
+                var arg = boolArgs[i];
+#>
+            ("<#= arg.ArgName #>", <#= arg.PropertyName #>)<#= i < boolArgs.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        foreach (var arg in positionalArgs)
+        {
+            if (string.IsNullOrWhiteSpace(arg.AddArgOverride))
+            {
+                if (arg.IsCollection)
+                {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+                }
+                else
+                {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+                }
+            }
+            else
+            {
+#>
+        <#= arg.AddArgOverride #>
+<#
+            }
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray())
+            .AddArgs(Args.ToArray());
+    }
+
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName, <#= string.Join(", ", commandArgs) #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string AddArgOverride { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args,
+        string[] Prelude = null,
+        params string[] AdditionalArgs)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public string[] Prelude { get; } = Prelude ?? [];
+        public string[] AdditionalArgs { get; } = AdditionalArgs;
+    }
+#>

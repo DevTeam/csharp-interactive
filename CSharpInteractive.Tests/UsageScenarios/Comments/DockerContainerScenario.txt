@@ -1,0 +1,26 @@
+using HostApi;
+
+// Creates and starts a container
+new DockerRun("mcr.microsoft.com/dotnet/sdk")
+    .WithName("my-container")
+    .WithAutoRemove(true)
+    .AddArgs("sleep", "30")
+    .Run().EnsureSuccess();
+
+// Runs a command inside the running container
+new DockerExec()
+    .WithContainer("my-container")
+    .WithCommandLine(new CommandLine("dotnet", "--version"))
+    .Run().EnsureSuccess();
+
+// Lists the running containers by the name filter
+new DockerPs()
+    .WithFilters("name=my-container")
+    .WithFormat("{{.Names}}")
+    .Run().EnsureSuccess();
+
+// Stops the container
+new DockerStop()
+    .WithContainers("my-container")
+    .WithTimeout(5)
+    .Run().EnsureSuccess();
