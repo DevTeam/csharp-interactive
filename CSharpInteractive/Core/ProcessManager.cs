@@ -17,6 +17,7 @@ internal class ProcessManager : IProcessManager
     private readonly IStartInfoDescription _startInfoDescription;
     private readonly Process _process;
     private int _disposed;
+    private volatile bool _stopRequested;
     private IStartInfo? _startInfo;
     private string _description = "The";
 
@@ -99,7 +100,14 @@ internal class ProcessManager : IProcessManager
         try
         {
             _log.Trace(() => [new Text($"{_description} is terminating.")], _description);
-            _process.Kill();
+            _stopRequested = true;
+            _process.Kill(entireProcessTree: true);
+            if (!_process.WaitForExit(milliseconds: 5_000))
+            {
+                _log.Warning($"{_description} did not exit within 5 seconds after being forcibly stopped.");
+                return false;
+            }
+
             _log.Trace(() => [new Text($"{_description} was terminated.")], _description);
             if (_exitTracker.IsTerminating)
             {
@@ -121,7 +129,12 @@ internal class ProcessManager : IProcessManager
 
     private void ProcessOnExited(object? sender, EventArgs e)
     {
-        _process.WaitForExit();
+        // Descendants can keep the redirected streams open during forced termination.
+        if (!_stopRequested)
+        {
+            _process.WaitForExit();
+        }
+
         OnExit?.Invoke();
     }
 

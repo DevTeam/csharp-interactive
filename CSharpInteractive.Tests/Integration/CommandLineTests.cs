@@ -47,25 +47,8 @@ public class CommandLineTests
     }
 
     [Fact]
-    public void ShouldRunUsingTimeout()
-    {
-        // Given
-        var stopwatch = new Stopwatch();
-
-        // When
-        stopwatch.Start();
-        var result = GetService<ICommandLineRunner>().Run(
-            DotNetScript.Create("System.Threading.Thread.Sleep(TimeSpan.FromSeconds(15));"),
-            _ => { },
-            TimeSpan.FromMilliseconds(100));
-        stopwatch.Stop();
-
-        // Then
-        var exitCode = result.ExitCode;
-        exitCode.HasValue.ShouldBeFalse();
-        stopwatch.ElapsedMilliseconds.ShouldBeLessThanOrEqualTo(10000);
-        stopwatch.ElapsedMilliseconds.ShouldBeGreaterThanOrEqualTo(100);
-    }
+    public Task ShouldRunUsingTimeout() =>
+        ShouldStopChildProcess(cancel: false);
 
     [Fact]
     public async Task ShouldRunAsync()
@@ -85,26 +68,79 @@ public class CommandLineTests
     }
 
     [Fact]
-    public void ShouldRunAsyncUsingCancellationToken()
+    public Task ShouldRunAsyncUsingCancellationToken() =>
+        ShouldStopChildProcess(cancel: true);
+
+    private static async Task ShouldStopChildProcess(bool cancel)
     {
-        // Given
+        const string childPidPrefix = "CHILD_PID=";
+        var commandTimeout = TimeSpan.FromSeconds(10);
+        var command = OperatingSystem.IsWindows()
+            ? new CommandLine(
+                Path.Combine(System.Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe"),
+                "-NoProfile", "-NonInteractive", "-Command", $$"""
+                $child = Start-Process "$env:SystemRoot\System32\PING.EXE" -ArgumentList '-n', '121', '127.0.0.1' -NoNewWindow -PassThru
+                [Console]::WriteLine('{{childPidPrefix}}' + $child.Id)
+                $child.WaitForExit()
+                """)
+            : new CommandLine("/bin/sh", "-c", $$"""
+                sleep 120 &
+                child=$!
+                printf '{{childPidPrefix}}%s\n' "$child"
+                wait "$child"
+                """);
         using var cancellationTokenSource = new CancellationTokenSource();
-        var stopwatch = new Stopwatch();
+        var childStarted = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var runner = GetService<ICommandLineRunner>();
+        var run = cancel
+            ? runner.RunAsync(command, OnOutput, cancellationTokenSource.Token)
+            : Task.Run(() => runner.Run(command, OnOutput, commandTimeout));
 
-        // When
-        stopwatch.Start();
-        GetService<ICommandLineRunner>().RunAsync(
-            DotNetScript.Create("System.Threading.Thread.Sleep(TimeSpan.FromSeconds(15));"),
-            _ => { },
-            cancellationTokenSource.Token);
+        Process? child = null;
+        try
+        {
+            await Task.WhenAny(run, childStarted.Task).WaitAsync(TimeSpan.FromSeconds(30));
+            childStarted.Task.IsCompletedSuccessfully.ShouldBeTrue("the child must start before the command ends");
+            child = Process.GetProcessById(await childStarted.Task);
+            child.HasExited.ShouldBeFalse();
 
-        Thread.Sleep(100);
-        cancellationTokenSource.Cancel();
-        stopwatch.Stop();
+            if (cancel)
+            {
+                cancellationTokenSource.Cancel();
+            }
 
-        // Then
-        stopwatch.ElapsedMilliseconds.ShouldBeLessThanOrEqualTo(10000);
-        stopwatch.ElapsedMilliseconds.ShouldBeGreaterThanOrEqualTo(100);
+            var result = await run.WaitAsync(TimeSpan.FromSeconds(30));
+            result.State.ShouldBe(ProcessState.Canceled);
+            result.ExitCode.ShouldBeNull();
+            if (!cancel)
+            {
+                result.ElapsedMilliseconds.ShouldBeGreaterThanOrEqualTo((long)commandTimeout.TotalMilliseconds);
+            }
+
+            using var exitDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+            await child.WaitForExitAsync(exitDeadline.Token);
+            child.HasExited.ShouldBeTrue($"child process {child.Id} should exit after the command is canceled");
+        }
+        finally
+        {
+            cancellationTokenSource.Cancel();
+            using (child)
+            {
+                if (child is { HasExited: false })
+                {
+                    child.Kill();
+                }
+            }
+        }
+
+        void OnOutput(Output output)
+        {
+            if (!output.IsError && output.Line.StartsWith(childPidPrefix, StringComparison.Ordinal)
+                && int.TryParse(output.Line.AsSpan(childPidPrefix.Length), out var pid))
+            {
+                childStarted.TrySetResult(pid);
+            }
+        }
     }
 
     private static T GetService<T>() => Composition.Shared.Root.GetService<T>()!;
