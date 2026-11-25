@@ -5,12 +5,14 @@ namespace HostApi.Internal;
 using Cmd;
 using Docker;
 using DotNet;
+using Gh;
 using Git;
 
 internal record HostComponents(
     // Settings
     IDockerSettings DockerSettings,
     IDotNetSettings DotNetSettings,
+    IGhSettings GhSettings,
     IGitSettings GitSettings,
     // Command line context to register paths resolver
     IPathResolverContext PathResolverContext,

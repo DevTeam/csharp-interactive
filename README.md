@@ -228,6 +228,8 @@ Use the .NET 11 SDK selected in [global.json](global.json). The repository build
 - Git CLI
   - [Committing the changes](#committing-the-changes)
   - [Getting the version and running a custom command](#getting-the-version-and-running-a-custom-command)
+- GitHub CLI
+  - [Checking the GitHub CLI state and requesting the API](#checking-the-github-cli-state-and-requesting-the-api)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -1599,6 +1601,30 @@ new GitCustom("rev-parse", "--abbrev-ref", "HEAD")
     .Run(o => branch = o.Line.Trim())
     .EnsureSuccess();
 Info($"The current branch is {branch}");
+```
+
+## GitHub CLI
+
+### Checking the GitHub CLI state and requesting the API
+
+``` CSharp
+using HostApi;
+
+// Prints the authentication state of every known GitHub host
+new GhAuthStatus()
+    .Run().EnsureSuccess();
+
+// Requests any GitHub API endpoint and selects a value with jq
+var repository = "";
+new GhApi("repos/cli/cli")
+    .WithJq(".full_name")
+    .Run(o => repository = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The repository is {repository}");
+
+// Shows the status of the issues of the current repository
+new GhStatus()
+    .Run().EnsureSuccess();
 ```
 
 ## TeamCity API

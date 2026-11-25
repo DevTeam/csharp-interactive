@@ -69,6 +69,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>GitCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="GhCommands.tt">
+            <LastGenOutput>GhCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="GhCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>GhCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

@@ -1,0 +1,17 @@
+using HostApi;
+
+// Prints the authentication state of every known GitHub host
+new GhAuthStatus()
+    .Run().EnsureSuccess();
+
+// Requests any GitHub API endpoint and selects a value with jq
+var repository = "";
+new GhApi("repos/cli/cli")
+    .WithJq(".full_name")
+    .Run(o => repository = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The repository is {repository}");
+
+// Shows the status of the issues of the current repository
+new GhStatus()
+    .Run().EnsureSuccess();

@@ -1,0 +1,3372 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Gh;
+using Internal;
+<#
+
+    string CreateCliRef(string command) =>
+        $"<br/><a href=\"https://cli.github.com/manual/{command}\">GitHub CLI manual</a><br/>";
+
+    // The arguments shared by several commands.
+    var acceptVisibilityChangeConsequencesFlagArg = new Arg("AcceptVisibilityChangeConsequences", "--accept-visibility-change-consequences", "bool?", "Accept the consequences of changing the repository visibility");
+    var actionsFlagArg = new Arg("Actions", "--actions", "bool?", "Open repository actions");
+    var activeFlagArg = new Arg("Active", "--active", "bool?", "Display the active account only");
+    var addArg = new Arg("Add", "--add", "string", "Add a new file to the gist");
+    var addAssigneeArg = new Arg("AddAssignee", "--add-assignee", "string", "Add assigned users by their login. Use \"@me\" to assign yourself, or \"@copilot\" to assign Copilot.");
+    var addBlockedByNumberArg = new Arg("AddBlockedBy", "--add-blocked-by", "int?", "Add 'blocked by' relationships by issue number or URL");
+    var addBlockingNumberArg = new Arg("AddBlocking", "--add-blocking", "int?", "Add 'blocking' relationships by issue number or URL");
+    var addLabelArg = new Arg("AddLabel", "--add-label", "string", "Add labels by name");
+    var addProjectArg = new Arg("AddProject", "--add-project", "string", "Add the issue to projects by title");
+    var addReadmeFlagArg = new Arg("AddReadme", "--add-readme", "bool?", "Add a README file to the new repository");
+    var addReviewerArg = new Arg("AddReviewer", "--add-reviewer", "string", "Add or re-request reviewers by their login. Use \"@copilot\" to request review from Copilot.");
+    var addSubIssueNumberArg = new Arg("AddSubIssue", "--add-sub-issue", "int?", "Add sub-issues by number or URL");
+    var addTopicValuesArg = new Arg("AddTopic", "--add-topic", "IEnumerable<string>", "Add repository topic") { IsCollection = true };
+    var adminFlagArg = new Arg("Admin", "--admin", "bool?", "Use administrator privileges to merge a pull request that does not meet requirements");
+    var afterArg = new Arg("After", "--after", "string", "Cursor for the next page");
+    var agentArg = new Arg("Agent", "--agent", "string", "Target agent (see supported values above)");
+    var allFlagArg = new Arg("All", "--all", "bool?", "Include disabled workflows");
+    var allowEscapeSequencesFlagArg = new Arg("AllowEscapeSequences", "--allow-escape-sequences", "bool?", "Allow printing terminal escape sequences");
+    var allowForkingFlagArg = new Arg("AllowForking", "--allow-forking", "bool?", "Allow forking of an organization repository");
+    var allowHiddenDirsFlagArg = new Arg("AllowHiddenDirs", "--allow-hidden-dirs", "bool?", "Include skills in hidden directories (e.g. .claude/skills/, .agents/skills/)");
+    var allowUpdateBranchFlagArg = new Arg("AllowUpdateBranch", "--allow-update-branch", "bool?", "Allow a pull request head branch that is behind its base branch to be updated");
+    var allowWriteFlagArg = new Arg("AllowWrite", "--allow-write", "bool?", "Allow write access for the key");
+    var answeredFlagArg = new Arg("Answered", "--answered", "bool?", "Filter by answered state");
+    var appArg = new Arg("App", "--app", "string", "Filter by GitHub App author");
+    var approveFlagArg = new Arg("Approve", "--approve", "bool?", "Approve pull request");
+    var archiveArg = new Arg("Archive", "--archive", "string", "Download the source code archive in the specified format (zip or tar.gz)");
+    var archivedFlagArg = new Arg("Archived", "--archived", "bool?", "Filter based on the repository archived state {true|false}");
+    var assigneeArg = new Arg("Assignee", "--assignee", "string", "Filter by assignee");
+    var attemptNumberArg = new Arg("Attempt", "--attempt", "int?", "The attempt number of the workflow run");
+    var authorArg = new Arg("Author", "--author", "string", "Filter by author (use --app to filter by a GitHub App)");
+    var authorDateArg = new Arg("AuthorDate", "--author-date", "string", "Filter based on authored date");
+    var authorEmailArg = new Arg("AuthorEmail", "--author-email", "string", "Filter on author email");
+    var authorNameArg = new Arg("AuthorName", "--author-name", "string", "Filter on author name");
+    var autoFlagArg = new Arg("Auto", "--auto", "bool?", "Automatically merge only after necessary requirements are met");
+    var baseArg = new Arg("Base", "--base", "string", "Filter by base branch");
+    var blameFlagArg = new Arg("Blame", "--blame", "bool?", "Open blame view for a file");
+    var blockedByValuesArg = new Arg("BlockedBy", "--blocked-by", "IEnumerable<string>", "Mark the new issue as blocked by these issue numbers or URLs") { IsCollection = true };
+    var blockingValuesArg = new Arg("Blocking", "--blocking", "IEnumerable<string>", "Mark the new issue as blocking these issue numbers or URLs") { IsCollection = true };
+    var bodyArg = new Arg("Body", "--body", "string", "Set the new body.");
+    var bodyFileArg = new Arg("BodyFile", "--body-file", "string", "Read body text from file (use \"-\" to read from standard input)");
+    var branchArg = new Arg("Branch", "--branch", "string", "Repository branch");
+    var branchRepoArg = new Arg("BranchRepo", "--branch-repo", "string", "Name or URL of the repository where you want to create your new branch");
+    var bundleArg = new Arg("Bundle", "--bundle", "string", "Path to bundle on disk, either a single bundle in a JSON file or a JSON lines file with multiple bundles");
+    var bundleFromOciFlagArg = new Arg("BundleFromOci", "--bundle-from-oci", "bool?", "When verifying an OCI image, fetch the attestation bundle from the OCI registry instead of from GitHub");
+    var cacheArg = new Arg("Cache", "--cache", "string", "Cache the response, e.g. \"3600s\", \"60m\", \"1h\"");
+    var categoryArg = new Arg("Category", "--category", "string", "Filter by category name or slug");
+    var certIdentityArg = new Arg("CertIdentity", "--cert-identity", "string", "Enforce that the certificate's SubjectAlternativeName matches the provided value exactly");
+    var certIdentityRegexArg = new Arg("CertIdentityRegex", "--cert-identity-regex", "string", "Enforce that the certificate's SubjectAlternativeName matches the provided regex");
+    var certOidcIssuerArg = new Arg("CertOidcIssuer", "--cert-oidc-issuer", "string", "Enforce that the issuer of the OIDC token matches the provided value (default \"https://token.actions.githubusercontent.com\")");
+    var checkoutFlagArg = new Arg("Checkout", "--checkout", "bool?", "Checkout the branch after creating it");
+    var checksArg = new Arg("Checks", "--checks", "string", "Filter based on status of the checks: {pending|success|failure}");
+    var cleanupTagFlagArg = new Arg("CleanupTag", "--cleanup-tag", "bool?", "Delete the specified tag in addition to its release");
+    var clearFlagArg = new Arg("Clear", "--clear", "bool?", "Remove field value");
+    var clipboardFlagArg = new Arg("Clipboard", "--clipboard", "bool?", "Copy one-time OAuth device code to clipboard");
+    var clobberFlagArg = new Arg("Clobber", "--clobber", "bool?", "Overwrite existing aliases of the same name");
+    var cloneFlagArg = new Arg("CloneFork", "--clone", "bool?", "Clone the fork");
+    var closedFlagArg = new Arg("Closed", "--closed", "bool?", "Include closed projects");
+    var closedArg = new Arg("Closed", "--closed", "string", "Filter on closed at date");
+    var codespaceArg = new Arg("Codespace", "--codespace", "string", "Name of the codespace");
+    var colorArg = new Arg("Color", "--color", "string", "Color of the label");
+    var commentFlagArg = new Arg("Comment", "--comment", "bool?", "Comment on a pull request");
+    var commentArg = new Arg("Comment", "--comment", "string", "Leave a closing comment");
+    var commenterArg = new Arg("Commenter", "--commenter", "string", "Filter based on comments by user");
+    var commentsFlagArg = new Arg("Comments", "--comments", "bool?", "View issue comments");
+    var commentsNumberArg = new Arg("Comments", "--comments", "int?", "Filter on number of comments");
+    var commitArg = new Arg("Commit", "--commit", "string", "Filter runs by the SHA of the commit");
+    var committerArg = new Arg("Committer", "--committer", "string", "Filter by committer");
+    var committerDateArg = new Arg("CommitterDate", "--committer-date", "string", "Filter based on committed date");
+    var committerEmailArg = new Arg("CommitterEmail", "--committer-email", "string", "Filter on committer email");
+    var committerNameArg = new Arg("CommitterName", "--committer-name", "string", "Filter on committer name");
+    var compactFlagArg = new Arg("Compact", "--compact", "bool?", "Show only relevant/failed steps");
+    var conflictStatusFlagArg = new Arg("ConflictStatus", "--conflict-status", "bool?", "Display the merge conflict status of each pull request");
+    var createIfNoneFlagArg = new Arg("CreateIfNone", "--create-if-none", "bool?", "Create a new comment if no comments are found. Can be used only with --edit-last");
+    var createdArg = new Arg("Created", "--created", "string", "Filter based on created at date");
+    var customAgentArg = new Arg("CustomAgent", "--custom-agent", "string", "Use a custom agent for the task. e.g., use 'my-agent' for the 'my-agent.md' agent");
+    var customTrustedRootArg = new Arg("CustomTrustedRoot", "--custom-trusted-root", "string", "Path to a trusted_root.jsonl file; likely for offline verification");
+    var dataTypeArg = new Arg("DataType", "--data-type", "string", "DataType of the new field.: {TEXT|SINGLE_SELECT|DATE|NUMBER}");
+    var dateArg = new Arg("Date", "--date", "string", "Date value for the field (YYYY-MM-DD)");
+    var daysNumberArg = new Arg("Days", "--days", "int?", "Delete codespaces older than N days");
+    var debugFlagArg = new Arg("Debug", "--debug", "bool?", "Log to /tmp/extBrowse-*");
+    var defaultFlagArg = new Arg("Default", "--default", "bool?", "Check rules on default branch");
+    var defaultBranchArg = new Arg("DefaultBranch", "--default-branch", "string", "Set the default branch name for the repository");
+    var defaultBranchOnlyFlagArg = new Arg("DefaultBranchOnly", "--default-branch-only", "bool?", "Only include the default branch in the fork");
+    var defaultPermissionsFlagArg = new Arg("DefaultPermissions", "--default-permissions", "bool?", "Do not prompt to accept additional permissions requested by the codespace");
+    var deleteFlagArg = new Arg("Delete", "--delete", "bool?", "Delete the specified comment");
+    var deleteBranchFlagArg = new Arg("DeleteBranch", "--delete-branch", "bool?", "Delete the local and remote branch after close");
+    var deleteBranchOnMergeFlagArg = new Arg("DeleteBranchOnMerge", "--delete-branch-on-merge", "bool?", "Delete head branch when pull requests are merged");
+    var deleteLastFlagArg = new Arg("DeleteLast", "--delete-last", "bool?", "Delete the last comment of the current user");
+    var denySelfHostedRunnersFlagArg = new Arg("DenySelfHostedRunners", "--deny-self-hosted-runners", "bool?", "Fail verification for attestations generated on self-hosted runners");
+    var descArg = new Arg("Desc", "--desc", "string", "A description for this gist");
+    var descriptionArg = new Arg("Description", "--description", "string", "Description of the label");
+    var detachFlagArg = new Arg("Detach", "--detach", "bool?", "Checkout PR with a detached HEAD");
+    var devcontainerPathArg = new Arg("DevcontainerPath", "--devcontainer-path", "string", "Path to the devcontainer.json file to use when creating codespace");
+    var digestAlgArg = new Arg("DigestAlg", "--digest-alg", "string", "The algorithm used to compute a digest of the artifact: {sha256|sha512} (default \"sha256\")");
+    var dirArg = new Arg("Dir", "--dir", "string", "Scan a custom directory for installed skills");
+    var disableAutoFlagArg = new Arg("DisableAuto", "--disable-auto", "bool?", "Disable auto-merge for this pull request");
+    var disableIssuesFlagArg = new Arg("DisableIssues", "--disable-issues", "bool?", "Disable issues in the new repository");
+    var disableWikiFlagArg = new Arg("DisableWiki", "--disable-wiki", "bool?", "Disable wiki in the new repository");
+    var discussionCategoryArg = new Arg("DiscussionCategory", "--discussion-category", "string", "Start a discussion in the specified category");
+    var displayNameArg = new Arg("DisplayName", "--display-name", "string", "Set the display name");
+    var draftFlagArg = new Arg("Draft", "--draft", "bool?", "Save the release as a draft instead of publishing it");
+    var draftsFlagArg = new Arg("Drafts", "--drafts", "bool?", "Include draft issues when copying");
+    var dryRunFlagArg = new Arg("DryRun", "--dry-run", "bool?", "Only display upgrades");
+    var duplicateOfArg = new Arg("DuplicateOf", "--duplicate-of", "string", "Mark as duplicate of another issue by number or URL");
+    var editFlagArg = new Arg("Edit", "--edit", "bool?", "Edit the specified comment");
+    var editLastFlagArg = new Arg("EditLast", "--edit-last", "bool?", "Edit the last comment of the current user");
+    var editorFlagArg = new Arg("Editor", "--editor", "bool?", "Skip prompts and open the text editor to write the body in");
+    var enableAdvancedSecurityFlagArg = new Arg("EnableAdvancedSecurity", "--enable-advanced-security", "bool?", "Enable advanced security in the repository");
+    var enableAutoMergeFlagArg = new Arg("EnableAutoMerge", "--enable-auto-merge", "bool?", "Enable auto-merge functionality");
+    var enableDiscussionsFlagArg = new Arg("EnableDiscussions", "--enable-discussions", "bool?", "Enable discussions in the repository");
+    var enableIssuesFlagArg = new Arg("EnableIssues", "--enable-issues", "bool?", "Enable issues in the repository");
+    var enableMergeCommitFlagArg = new Arg("EnableMergeCommit", "--enable-merge-commit", "bool?", "Enable merging pull requests via merge commit");
+    var enableProjectsFlagArg = new Arg("EnableProjects", "--enable-projects", "bool?", "Enable projects in the repository");
+    var enableRebaseMergeFlagArg = new Arg("EnableRebaseMerge", "--enable-rebase-merge", "bool?", "Enable merging pull requests via rebase");
+    var enableSecretScanningFlagArg = new Arg("EnableSecretScanning", "--enable-secret-scanning", "bool?", "Enable secret scanning in the repository");
+    var enableSecretScanningPushProtectionFlagArg = new Arg("EnableSecretScanningPushProtection", "--enable-secret-scanning-push-protection", "bool?", "Enable secret scanning push protection in the repository. Secret scanning must be enabled first");
+    var enableSquashMergeFlagArg = new Arg("EnableSquashMerge", "--enable-squash-merge", "bool?", "Enable merging pull requests via squashed commit");
+    var enableWikiFlagArg = new Arg("EnableWiki", "--enable-wiki", "bool?", "Enable wiki in the repository");
+    var envArg = new Arg("Env", "--env", "string", "List secrets for an environment");
+    var envFileArg = new Arg("EnvFile", "--env-file", "string", "Load secret names and values from a dotenv-formatted file");
+    var eventArg = new Arg("Event", "--event", "string", "Filter runs by which event triggered the run");
+    var excludeValuesArg = new Arg("Exclude", "--exclude", "IEnumerable<string>", "Exclude files matching glob patterns from the diff") { IsCollection = true };
+    var excludeDraftsFlagArg = new Arg("ExcludeDrafts", "--exclude-drafts", "bool?", "Exclude draft releases");
+    var excludePreReleasesFlagArg = new Arg("ExcludePreReleases", "--exclude-pre-releases", "bool?", "Exclude pre-releases");
+    var exitStatusFlagArg = new Arg("ExitStatus", "--exit-status", "bool?", "Exit with non-zero status if run fails");
+    var expandFlagArg = new Arg("Expand", "--expand", "bool?", "Expand remote file names on remote shell");
+    var extensionArg = new Arg("Extension", "--extension", "string", "Filter on file extension");
+    var failFastFlagArg = new Arg("FailFast", "--fail-fast", "bool?", "Exit watch mode on first check failure");
+    var failOnNoCommitsFlagArg = new Arg("FailOnNoCommits", "--fail-on-no-commits", "bool?", "Fail if there are no commits since the last release (no impact on the first release)");
+    var failedFlagArg = new Arg("Failed", "--failed", "bool?", "Rerun only failed jobs, including dependencies");
+    var fieldValuesArg = new Arg("Field", "--field", "IEnumerable<string>", "Name of a field to show as an extra column") { IsCollection = true };
+    var fieldArg = new Arg("Field", "--field", "string", "Name of the field to update");
+    var fieldIdValuesArg = new Arg("FieldId", "--field-id", "IEnumerable<string>", "ID of a field to show as an extra column") { IsCollection = true };
+    var fieldIdArg = new Arg("FieldId", "--field-id", "string", "ID of the field to update");
+    var filenameArg = new Arg("Filename", "--filename", "string", "Filter on filename");
+    var filesFlagArg = new Arg("Files", "--files", "bool?", "List file names from the gist");
+    var fillFlagArg = new Arg("Fill", "--fill", "bool?", "Use commit info for title and body");
+    var fillFirstFlagArg = new Arg("FillFirst", "--fill-first", "bool?", "Use first commit info for title and body");
+    var fillVerboseFlagArg = new Arg("FillVerbose", "--fill-verbose", "bool?", "Use commits msg+body for description");
+    var filterArg = new Arg("Filter", "--filter", "string", "Filter gists using a regular expression");
+    var fixFlagArg = new Arg("Fix", "--fix", "bool?", "Auto-fix issues where possible without publishing (e.g. strip install metadata)");
+    var followFlagArg = new Arg("Follow", "--follow", "bool?", "Follow agent session logs");
+    var followersNumberArg = new Arg("Followers", "--followers", "int?", "Filter based on number of followers");
+    var forceFlagArg = new Arg("Force", "--force", "bool?", "Force upgrade extension");
+    var forkFlagArg = new Arg("Fork", "--fork", "bool?", "Show only forks");
+    var forkNameArg = new Arg("ForkName", "--fork-name", "string", "Rename the forked repository");
+    var forksNumberArg = new Arg("Forks", "--forks", "int?", "Filter on number of forks");
+    var formatArg = new Arg("Format", "--format", "string", "Output format: {json}");
+    var fromFileArg = new Arg("FromFile", "--from-file", "string", "Read task description from file (use \"-\" to read from standard input)");
+    var fromLocalFlagArg = new Arg("FromLocal", "--from-local", "bool?", "Treat the argument as a local directory path instead of a repository");
+    var fullFlagArg = new Arg("Full", "--full", "bool?", "Perform a full rebuild");
+    var generateNotesFlagArg = new Arg("GenerateNotes", "--generate-notes", "bool?", "Automatically generate title and notes for the release via GitHub Release Notes API");
+    var gitProtocolArg = new Arg("GitProtocol", "--git-protocol", "string", "The protocol to use for git operations on this host: {ssh|https}");
+    var gitignoreArg = new Arg("Gitignore", "--gitignore", "string", "Specify a gitignore template for the repository");
+    var goodFirstIssuesNumberArg = new Arg("GoodFirstIssues", "--good-first-issues", "int?", "Filter on number of issues with the 'good first issue' label");
+    var hashArg = new Arg("Hash", "--hash", "string", "Filter by commit hash");
+    var headArg = new Arg("Head", "--head", "string", "Filter on head branch name");
+    var headerArg = new Arg("Header", "--header", "string", "Add a HTTP request header in key:value format");
+    var helpWantedIssuesNumberArg = new Arg("HelpWantedIssues", "--help-wanted-issues", "int?", "Filter on number of issues with the 'help wanted' label");
+    var homepageArg = new Arg("Homepage", "--homepage", "string", "Repository home page URL");
+    var hostArg = new Arg("Host", "--host", "string", "Get per-host setting");
+    var hostnameArg = new Arg("Hostname", "--hostname", "string", "Configure host to use");
+    var idArg = new Arg("Id", "--id", "string", "ID of the item to edit");
+    var idleTimeoutArg = new Arg("IdleTimeout", "--idle-timeout", "string", "Allowed inactivity before codespace is stopped, e.g. \"10m\", \"1h\"");
+    var includeFlagArg = new Arg("Include", "--include", "bool?", "Include HTTP response status line and headers in the output");
+    var includeAllBranchesFlagArg = new Arg("IncludeAllBranches", "--include-all-branches", "bool?", "Include all branches from template repository");
+    var includeContentFlagArg = new Arg("IncludeContent", "--include-content", "bool?", "Include gists' file content when filtering");
+    var includeForksArg = new Arg("IncludeForks", "--include-forks", "string", "Include forks in fetched repositories: {false|true|only}");
+    var includePrsFlagArg = new Arg("IncludePrs", "--include-prs", "bool?", "Include pull requests in results");
+    var inputArg = new Arg("Input", "--input", "string", "The file to use as body for the HTTP request (use \"-\" to read from standard input)");
+    var insecureStorageFlagArg = new Arg("InsecureStorage", "--insecure-storage", "bool?", "Save authentication credentials in plain text instead of credential store");
+    var insidersFlagArg = new Arg("Insiders", "--insiders", "bool?", "Use the insiders version of Visual Studio Code");
+    var interactionsNumberArg = new Arg("Interactions", "--interactions", "int?", "Filter on number of reactions and comments");
+    var internalFlagArg = new Arg("Internal", "--internal", "bool?", "Make the new repository internal");
+    var intervalNumberArg = new Arg("Interval", "--interval", "int?", "Refresh interval in seconds (default 3)");
+    var involvesArg = new Arg("Involves", "--involves", "string", "Filter based on involvement of user");
+    var iterationIdArg = new Arg("IterationId", "--iteration-id", "string", "ID of the iteration value to set on the field");
+    var jobArg = new Arg("Job", "--job", "string", "View a specific job ID from a run");
+    var jqArg = new Arg("Jq", "--jq", "string", "Filter JSON output using a jq expression");
+    var jsonFlagArg = new Arg("Json", "--json", "bool?", "Read workflow inputs as JSON via STDIN");
+    var jsonArg = new Arg("Json", "--json", "string", "Output JSON with the specified fields");
+    var keyArg = new Arg("Key", "--key", "string", "Filter by cache key prefix");
+    var labelValuesArg = new Arg("Label", "--label", "IEnumerable<string>", "Filter by label") { IsCollection = true };
+    var languageArg = new Arg("Language", "--language", "string", "Filter based on the coding language");
+    var latestFlagArg = new Arg("Latest", "--latest", "bool?", "Explicitly mark the release as \"Latest\"");
+    var licenseValuesArg = new Arg("License", "--license", "IEnumerable<string>", "Filter based on license type") { IsCollection = true };
+    var licenseArg = new Arg("License", "--license", "string", "Specify an Open Source License for the repository");
+    var limitNumberArg = new Arg("Limit", "--limit", "int?", "Maximum number of items to fetch (default 30)");
+    var listFlagArg = new Arg("List", "--list", "bool?", "List linked branches for the issue");
+    var locationArg = new Arg("Location", "--location", "string", "Location: {EastUs|SouthEastAsia|WestEurope|WestUs2} (determined automatically if not provided)");
+    var lockedFlagArg = new Arg("Locked", "--locked", "bool?", "Filter on locked conversation status");
+    var logFlagArg = new Arg("Log", "--log", "bool?", "Show agent session logs");
+    var logFailedFlagArg = new Arg("LogFailed", "--log-failed", "bool?", "View the log for any failed steps in a run or specific job");
+    var machineArg = new Arg("Machine", "--machine", "string", "Hardware specifications for the VM");
+    var matchValuesArg = new Arg("Match", "--match", "IEnumerable<string>", "Restrict search to specific field of issue: {title|body|comments}") { IsCollection = true };
+    var matchHeadCommitArg = new Arg("MatchHeadCommit", "--match-head-commit", "string", "Commit SHA that the pull request head must match to allow merge");
+    var mentionArg = new Arg("Mention", "--mention", "string", "Filter by mention");
+    var mentionsArg = new Arg("Mentions", "--mentions", "string", "Filter based on user mentions");
+    var mergeFlagArg = new Arg("Merge", "--merge", "bool?", "Filter on merge commits");
+    var mergedFlagArg = new Arg("Merged", "--merged", "bool?", "Filter based on merged state");
+    var mergedAtArg = new Arg("MergedAt", "--merged-at", "string", "Filter on merged at date");
+    var methodArg = new Arg("Method", "--method", "string", "The HTTP method for the request (default \"GET\")");
+    var milestoneArg = new Arg("Milestone", "--milestone", "string", "Filter by milestone title");
+    var nameValuesArg = new Arg("Name", "--name", "IEnumerable<string>", "Download artifacts that match any of the given names") { IsCollection = true };
+    var nameArg = new Arg("Name", "--name", "string", "New name of the label");
+    var nameOnlyFlagArg = new Arg("NameOnly", "--name-only", "bool?", "Display only names of changed files");
+    var noArchivedFlagArg = new Arg("NoArchived", "--no-archived", "bool?", "Omit archived repositories");
+    var noAssigneeFlagArg = new Arg("NoAssignee", "--no-assignee", "bool?", "Filter on missing assignee");
+    var noBrowserFlagArg = new Arg("NoBrowser", "--no-browser", "bool?", "Print destination URL instead of opening the browser");
+    var noLabelFlagArg = new Arg("NoLabel", "--no-label", "bool?", "Filter on missing label");
+    var noMaintainerEditFlagArg = new Arg("NoMaintainerEdit", "--no-maintainer-edit", "bool?", "Disable maintainer's ability to modify pull request");
+    var noMilestoneFlagArg = new Arg("NoMilestone", "--no-milestone", "bool?", "Filter on missing milestone");
+    var noProjectFlagArg = new Arg("NoProject", "--no-project", "bool?", "Filter on missing project");
+    var noPublicGoodFlagArg = new Arg("NoPublicGood", "--no-public-good", "bool?", "Do not verify attestations signed with Sigstore public good instance");
+    var noReposSelectedFlagArg = new Arg("NoReposSelected", "--no-repos-selected", "bool?", "No repositories can access the organization secret");
+    var noStoreFlagArg = new Arg("NoStore", "--no-store", "bool?", "Print the encrypted, base64-encoded value instead of storing it on GitHub");
+    var noUpstreamFlagArg = new Arg("NoUpstream", "--no-upstream", "bool?", "Do not add an upstream remote when cloning a fork");
+    var notesArg = new Arg("Notes", "--notes", "string", "Release notes");
+    var notesFileArg = new Arg("NotesFile", "--notes-file", "string", "Read release notes from file (use \"-\" to read from standard input)");
+    var notesFromTagFlagArg = new Arg("NotesFromTag", "--notes-from-tag", "bool?", "Fetch notes from the tag annotation or message of commit associated with tag");
+    var notesStartTagArg = new Arg("NotesStartTag", "--notes-start-tag", "string", "Tag to use as the starting point for generating release notes");
+    var numberFloatArg = new Arg("Number", "--number", "double?", "Number value for the field");
+    var numberTopicsNumberArg = new Arg("NumberTopics", "--number-topics", "int?", "Filter on number of topics");
+    var numericFlagArg = new Arg("Numeric", "--numeric", "bool?", "Mark autolink as numeric");
+    var orderArg = new Arg("Order", "--order", "string", "Order of results returned, ignored unless '--sort' flag is specified: {asc|desc} (default \"desc\")");
+    var orgArg = new Arg("Org", "--org", "string", "The login handle of the organization (admin-only)");
+    var outputArg = new Arg("Output", "--output", "string", "Write the file to a path instead of stdout");
+    var ownerValuesArg = new Arg("Owner", "--owner", "IEnumerable<string>", "Filter on owner") { IsCollection = true };
+    var ownerArg = new Arg("Owner", "--owner", "string", "Login of the owner. Use \"@me\" for the current user.");
+    var pageNumberArg = new Arg("Page", "--page", "int?", "Page number of results to fetch (default 1)");
+    var paginateFlagArg = new Arg("Paginate", "--paginate", "bool?", "Make additional HTTP requests to fetch all pages of results");
+    var parentNumberArg = new Arg("Parent", "--parent", "int?", "Set the parent issue by number or URL");
+    var parentArg = new Arg("Parent", "--parent", "string", "Filter by parent hash");
+    var parentsFlagArg = new Arg("Parents", "--parents", "bool?", "Whether to include rulesets configured at higher levels that also apply (default true)");
+    var patchFlagArg = new Arg("Patch", "--patch", "bool?", "Display diff in patch format");
+    var patternValuesArg = new Arg("Pattern", "--pattern", "IEnumerable<string>", "Download artifacts that match a glob pattern") { IsCollection = true };
+    var pinArg = new Arg("Pin", "--pin", "string", "Pin to a specific git tag or commit SHA");
+    var precompiledArg = new Arg("Precompiled", "--precompiled", "string", "Create a precompiled extension. Possible values: go, other");
+    var predicateTypeArg = new Arg("PredicateType", "--predicate-type", "string", "Filter attestations by provided predicate type");
+    var prereleaseFlagArg = new Arg("Prerelease", "--prerelease", "bool?", "Mark the release as a prerelease");
+    var previewValuesArg = new Arg("Preview", "--preview", "IEnumerable<string>", "Opt into GitHub API previews (names should omit '-preview')") { IsCollection = true };
+    var privateFlagArg = new Arg("Private", "--private", "bool?", "Make the new repository private");
+    var profileArg = new Arg("Profile", "--profile", "string", "Name of the SSH profile to use");
+    var projectArg = new Arg("Project", "--project", "string", "Filter on project board owner/number");
+    var projectIdArg = new Arg("ProjectId", "--project-id", "string", "ID of the project to which the field belongs to");
+    var projectsFlagArg = new Arg("Projects", "--projects", "bool?", "Open repository projects");
+    var publicFlagArg = new Arg("Public", "--public", "bool?", "Show only public gists");
+    var pushFlagArg = new Arg("Push", "--push", "bool?", "Push local commits to the new repository");
+    var queryArg = new Arg("Query", "--query", "string", "Filter items using the Projects filter syntax, e.g. \"assignee:octocat -status:Done\"");
+    var rawFlagArg = new Arg("Raw", "--raw", "bool?", "Print raw instead of rendered gist contents");
+    var rawFieldArg = new Arg("RawField", "--raw-field", "string", "Add a string parameter in key=value format");
+    var reactionsNumberArg = new Arg("Reactions", "--reactions", "int?", "Filter on number of reactions");
+    var readmeArg = new Arg("Readme", "--readme", "string", "New readme for the project");
+    var reasonArg = new Arg("Reason", "--reason", "string", "Optional reason for locking conversation (off_topic, resolved, spam, too_heated).");
+    var rebaseFlagArg = new Arg("Rebase", "--rebase", "bool?", "Rebase the commits onto the base branch");
+    var recoverArg = new Arg("Recover", "--recover", "string", "Recover input from a failed run of create");
+    var recurseSubmodulesFlagArg = new Arg("RecurseSubmodules", "--recurse-submodules", "bool?", "Update all submodules after checkout");
+    var recursiveFlagArg = new Arg("Recursive", "--recursive", "bool?", "Recursively copy directories");
+    var refArg = new Arg("Ref", "--ref", "string", "The branch, tag, or commit to list from");
+    var releasesFlagArg = new Arg("Releases", "--releases", "bool?", "Open repository releases");
+    var remoteFlagArg = new Arg("Remote", "--remote", "bool?", "Add a git remote for the fork");
+    var remoteArg = new Arg("Remote", "--remote", "string", "Specify remote name for the new repository");
+    var remoteNameArg = new Arg("RemoteName", "--remote-name", "string", "Specify the name for the new remote (default \"origin\")");
+    var removeFlagArg = new Arg("Remove", "--remove", "bool?", "Remove the downloaded Copilot CLI");
+    var removeArg = new Arg("Remove", "--remove", "string", "Remove a file from the gist");
+    var removeAssigneeArg = new Arg("RemoveAssignee", "--remove-assignee", "string", "Remove assigned users by their login. Use \"@me\" to unassign yourself, or \"@copilot\" to unassign Copilot.");
+    var removeBlockedByNumberArg = new Arg("RemoveBlockedBy", "--remove-blocked-by", "int?", "Remove 'blocked by' relationships by issue number or URL");
+    var removeBlockingNumberArg = new Arg("RemoveBlocking", "--remove-blocking", "int?", "Remove 'blocking' relationships by issue number or URL");
+    var removeLabelArg = new Arg("RemoveLabel", "--remove-label", "string", "Remove labels by name");
+    var removeMilestoneFlagArg = new Arg("RemoveMilestone", "--remove-milestone", "bool?", "Remove the milestone association from the issue");
+    var removeParentFlagArg = new Arg("RemoveParent", "--remove-parent", "bool?", "Remove the parent issue");
+    var removeProjectArg = new Arg("RemoveProject", "--remove-project", "string", "Remove the issue from projects by title");
+    var removeReviewerArg = new Arg("RemoveReviewer", "--remove-reviewer", "string", "Remove reviewers by their login. Use \"@copilot\" to remove review request from Copilot.");
+    var removeScopesValuesArg = new Arg("RemoveScopes", "--remove-scopes", "IEnumerable<string>", "Authentication scopes to remove from gh") { IsCollection = true };
+    var removeSubIssueNumberArg = new Arg("RemoveSubIssue", "--remove-sub-issue", "int?", "Remove sub-issues by number or URL");
+    var removeTopicValuesArg = new Arg("RemoveTopic", "--remove-topic", "IEnumerable<string>", "Remove repository topic") { IsCollection = true };
+    var removeTypeFlagArg = new Arg("RemoveType", "--remove-type", "bool?", "Remove the issue type from the issue");
+    var repoArg = new Arg("Repo", "--repo", "string", "Select another repository using the [HOST/]OWNER/REPO format");
+    var repoOwnerArg = new Arg("RepoOwner", "--repo-owner", "string", "Filter codespace selection by repository owner (username or org)");
+    var reposValuesArg = new Arg("Repos", "--repos", "IEnumerable<string>", "List of repositories that can access an organization variable") { IsCollection = true };
+    var requestChangesFlagArg = new Arg("RequestChanges", "--request-changes", "bool?", "Request changes on a pull request");
+    var requiredFlagArg = new Arg("Required", "--required", "bool?", "Only show checks that are required");
+    var resetScopesFlagArg = new Arg("ResetScopes", "--reset-scopes", "bool?", "Reset authentication scopes to the default minimum set of scopes");
+    var retentionPeriodArg = new Arg("RetentionPeriod", "--retention-period", "string", "Allowed time after shutting down before the codespace is automatically deleted (maximum 30 days), e.g. \"1h\", \"72h\"");
+    var reviewArg = new Arg("Review", "--review", "string", "Filter based on review status: {none|required|approved|changes_requested}");
+    var reviewRequestedArg = new Arg("ReviewRequested", "--review-requested", "string", "Filter on user or team requested to review");
+    var reviewedByArg = new Arg("ReviewedBy", "--reviewed-by", "string", "Filter on user who reviewed");
+    var reviewerValuesArg = new Arg("Reviewer", "--reviewer", "IEnumerable<string>", "Request reviews from people or teams by their handle") { IsCollection = true };
+    var scopeArg = new Arg("Scope", "--scope", "string", "Filter by installation scope: {project|user}");
+    var scopesValuesArg = new Arg("Scopes", "--scopes", "IEnumerable<string>", "Additional authentication scopes to request") { IsCollection = true };
+    var searchArg = new Arg("Search", "--search", "string", "Search issues with query");
+    var secretFlagArg = new Arg("Secret", "--secret", "bool?", "Show only secret gists");
+    var settingsFlagArg = new Arg("Settings", "--settings", "bool?", "Open repository settings");
+    var shellFlagArg = new Arg("Shell", "--shell", "bool?", "Declare an alias to be passed through a shell interpreter");
+    var shellArg = new Arg("Shell", "--shell", "string", "Shell type: {bash|zsh|fish|powershell}");
+    var showTokenFlagArg = new Arg("ShowToken", "--show-token", "bool?", "Display the auth token");
+    var signerDigestArg = new Arg("SignerDigest", "--signer-digest", "string", "Enforce that the digest associated with the signer workflow matches the provided value");
+    var signerRepoArg = new Arg("SignerRepo", "--signer-repo", "string", "Enforce that the workflow that signed the attestation's repository matches the provided value (&lt;owner&gt;/&lt;repo&gt;)");
+    var signerWorkflowArg = new Arg("SignerWorkflow", "--signer-workflow", "string", "Enforce that the workflow that signed the attestation matches the provided value ([host/]&lt;owner&gt;/&lt;repo&gt;/&lt;path&gt;/&lt;to&gt;/&lt;workflow&gt;)");
+    var silentFlagArg = new Arg("Silent", "--silent", "bool?", "Do not print the response body");
+    var singleColumnFlagArg = new Arg("SingleColumn", "--single-column", "bool?", "Render TUI with only one column of text");
+    var singleSelectOptionIdArg = new Arg("SingleSelectOptionId", "--single-select-option-id", "string", "ID of the single select option value to set on the field");
+    var singleSelectOptionsValuesArg = new Arg("SingleSelectOptions", "--single-select-options", "IEnumerable<string>", "Options for SINGLE_SELECT data type") { IsCollection = true };
+    var sizeArg = new Arg("Size", "--size", "string", "Filter on size range, in kilobytes");
+    var skipExistingFlagArg = new Arg("SkipExisting", "--skip-existing", "bool?", "Skip downloading when files of the same name exist");
+    var skipSshKeyFlagArg = new Arg("SkipSshKey", "--skip-ssh-key", "bool?", "Skip generate/upload SSH key prompt");
+    var slurpFlagArg = new Arg("Slurp", "--slurp", "bool?", "Use with \"--paginate\" to return an array of all pages of either JSON arrays or objects");
+    var sortArg = new Arg("Sort", "--sort", "string", "Sort fetched repositories: {forks|help-wanted-issues|stars|updated} (default \"best-match\")");
+    var sourceFlagArg = new Arg("Source", "--source", "bool?", "Show only non-forks");
+    var sourceArg = new Arg("Source", "--source", "string", "Source repository");
+    var sourceDigestArg = new Arg("SourceDigest", "--source-digest", "string", "Enforce that the digest associated with the source repository matches the provided value");
+    var sourceOwnerArg = new Arg("SourceOwner", "--source-owner", "string", "Login of the source owner. Use \"@me\" for the current user.");
+    var sourceRefArg = new Arg("SourceRef", "--source-ref", "string", "Enforce that the git ref associated with the source repository matches the provided value");
+    var squashFlagArg = new Arg("Squash", "--squash", "bool?", "Squash the commits into one commit and merge it into the base branch");
+    var squashMergeCommitMessageArg = new Arg("SquashMergeCommitMessage", "--squash-merge-commit-message", "string", "The default value for a squash merge commit message: {default|pr-title|pr-title-commits|pr-title-description}");
+    var starsNumberArg = new Arg("Stars", "--stars", "int?", "Filter on number of stars");
+    var stateArg = new Arg("State", "--state", "string", "Filter based on state: {open|closed}");
+    var statusFlagArg = new Arg("Status", "--status", "bool?", "Show status of post-create command and dotfiles");
+    var statusArg = new Arg("Status", "--status", "string", "Filter runs by status: {queued|completed|in_progress|requested|waiting|pending|action_required|cancelled|failure|neutral|skipped|stale|startup_failure|success|timed_out}");
+    var subjectArg = new Arg("Subject", "--subject", "string", "Subject text for the merge commit");
+    var succeedOnNoCachesFlagArg = new Arg("SucceedOnNoCaches", "--succeed-on-no-caches", "bool?", "Return exit code 0 if no caches found. Must be used in conjunction with --all");
+    var tagArg = new Arg("Tag", "--tag", "string", "The name of the tag");
+    var targetArg = new Arg("Target", "--target", "string", "Target branch or full commit SHA (default [main branch])");
+    var targetOwnerArg = new Arg("TargetOwner", "--target-owner", "string", "Login of the target owner. Use \"@me\" for the current user.");
+    var teamArg = new Arg("Team", "--team", "string", "The team to be linked to this project");
+    var teamMentionsArg = new Arg("TeamMentions", "--team-mentions", "string", "Filter based on team mentions");
+    var templateFlagArg = new Arg("Template", "--template", "bool?", "Make the repository available as a template repository");
+    var templateArg = new Arg("Template", "--template", "string", "Format JSON output using a Go template; see \"gh help formatting\"");
+    var textArg = new Arg("Text", "--text", "string", "Text value for the field");
+    var titleArg = new Arg("Title", "--title", "string", "Release title");
+    var topicValuesArg = new Arg("Topic", "--topic", "IEnumerable<string>", "Filter by topic") { IsCollection = true };
+    var treeArg = new Arg("Tree", "--tree", "string", "Filter by tree hash");
+    var tufRootArg = new Arg("TufRoot", "--tuf-root", "string", "Path to the TUF root.json file on disk");
+    var tufUrlArg = new Arg("TufUrl", "--tuf-url", "string", "URL to the TUF repository mirror");
+    var typeArg = new Arg("Type", "--type", "string", "Set the issue type by name");
+    var undoFlagArg = new Arg("Undo", "--undo", "bool?", "Unarchive an item");
+    var unpinFlagArg = new Arg("Unpin", "--unpin", "bool?", "Clear pinned version and include pinned skills in update");
+    var unsetFlagArg = new Arg("Unset", "--unset", "bool?", "Unset the current default repository");
+    var updatedArg = new Arg("Updated", "--updated", "string", "Filter on last updated at date");
+    var upstreamFlagArg = new Arg("Upstream", "--upstream", "bool?", "Install from the upstream source when a re-published skill is detected");
+    var upstreamRemoteNameArg = new Arg("UpstreamRemoteName", "--upstream-remote-name", "string", "Upstream remote name when cloning a fork (default \"upstream\")");
+    var urlArg = new Arg("Url", "--url", "string", "URL of the issue or pull request to add to the project");
+    var userFlagArg = new Arg("User", "--user", "bool?", "Set a secret for your user");
+    var userArg = new Arg("User", "--user", "string", "The account to switch to");
+    var valueFlagArg = new Arg("Value", "--value", "bool?", "Value to set on the field named by --field");
+    var verboseFlagArg = new Arg("Verbose", "--verbose", "bool?", "Show job steps");
+    var verifyOnlyFlagArg = new Arg("VerifyOnly", "--verify-only", "bool?", "Don't output trusted_root.jsonl contents");
+    var verifyTagFlagArg = new Arg("VerifyTag", "--verify-tag", "bool?", "Abort in case the git tag doesn't already exist in the remote repository");
+    var viewFlagArg = new Arg("View", "--view", "bool?", "View the current default repository");
+    var visibilityValuesArg = new Arg("Visibility", "--visibility", "IEnumerable<string>", "Filter based on repository visibility: {public|private|internal}") { IsCollection = true };
+    var visibilityArg = new Arg("Visibility", "--visibility", "string", "Change project visibility: {PUBLIC|PRIVATE}");
+    var watchFlagArg = new Arg("Watch", "--watch", "bool?", "Watch checks until they finish");
+    var webFlagArg = new Arg("Web", "--web", "bool?", "Open the search query in the web browser");
+    var wikiFlagArg = new Arg("Wiki", "--wiki", "bool?", "Open repository wiki");
+    var withTokenFlagArg = new Arg("WithToken", "--with-token", "bool?", "Read token from standard input");
+    var workflowArg = new Arg("Workflow", "--workflow", "string", "Filter runs by workflow");
+    var yamlFlagArg = new Arg("Yaml", "--yaml", "bool?", "View the workflow yaml file");
+    var yesFlagArg = new Arg("Yes", "--yes", "bool?", "Skip the confirmation prompt");
+
+    var commands = new Command[]
+    {
+        new(
+            "GhAgentTaskCreate",
+            "Create an agent task (preview).",
+            [CreateCliRef("gh_agent_task_create")],
+            ["agent-task", "create"],
+            [
+                baseArg with { Comments = "Base branch for the pull request (use default branch if not provided)" },
+                customAgentArg,
+                followFlagArg,
+                fromFileArg,
+                repoArg,
+                new Arg("TaskDescription", "", "string", "The description of the task.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAgentTaskList",
+            "List agent tasks (preview).",
+            [CreateCliRef("gh_agent_task_list")],
+            ["agent-task", "list"],
+            [
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of agent tasks to fetch (default 30)" },
+                templateArg,
+                webFlagArg with { Comments = "Open agent tasks in the browser" }
+            ]
+        ),
+        new(
+            "GhAgentTaskView",
+            "View an agent task session.",
+            [CreateCliRef("gh_agent_task_view")],
+            ["agent-task", "view"],
+            [
+                followFlagArg,
+                jqArg,
+                jsonArg,
+                logFlagArg,
+                repoArg,
+                templateArg,
+                webFlagArg with { Comments = "Open agent task in the browser" },
+                new Arg("SessionId", "", "string", "The session ID, the pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAliasDelete",
+            "Delete set aliases.",
+            [CreateCliRef("gh_alias_delete")],
+            ["alias", "delete"],
+            [
+                allFlagArg with { Comments = "Delete all aliases" },
+                new Arg("Alias", "", "string", "The alias to delete.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAliasImport",
+            "Import aliases from the contents of a YAML file.",
+            [CreateCliRef("gh_alias_import")],
+            ["alias", "import"],
+            [
+                clobberFlagArg,
+                new Arg("Filename", "", "string", "The file to import the aliases from.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAliasList",
+            "This command prints out all of the aliases gh is configured to use.",
+            [CreateCliRef("gh_alias_list")],
+            ["alias", "list"],
+            []
+        ),
+        new(
+            "GhAliasSet",
+            "Define a word that will expand to a full gh command when invoked.",
+            [CreateCliRef("gh_alias_set")],
+            ["alias", "set"],
+            [
+                clobberFlagArg,
+                shellFlagArg,
+                new Arg("Alias", "", "string", "The alias name.") { IsProject = true },
+                new Arg("Expansion", "", "string", "The command the alias expands to.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhApi",
+            "Makes an authenticated HTTP request to the GitHub API and prints the response.",
+            [CreateCliRef("gh_api")],
+            ["api"],
+            [
+                allowEscapeSequencesFlagArg,
+                cacheArg,
+                fieldArg with { Comments = "Add a typed parameter in key=value format (use \"@&lt;path&gt;\" or \"@-\" to read value from file or stdin)" },
+                headerArg,
+                hostnameArg with { Comments = "The GitHub hostname for the request (default \"github.com\")" },
+                includeFlagArg,
+                inputArg,
+                jqArg with { Comments = "Query to select values from the response using jq syntax" },
+                methodArg,
+                paginateFlagArg,
+                previewValuesArg,
+                rawFieldArg,
+                silentFlagArg,
+                slurpFlagArg,
+                templateArg,
+                verboseFlagArg with { Comments = "Include full HTTP request and response in the output" },
+                new Arg("Endpoint", "", "string", "The API endpoint to request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAttestationDownload",
+            "Download an artifact's attestations for offline use.",
+            [CreateCliRef("gh_attestation_download")],
+            ["attestation", "download"],
+            [
+                digestAlgArg,
+                hostnameArg,
+                limitNumberArg with { Comments = "Maximum number of attestations to fetch (default 30)" },
+                ownerArg with { Comments = "GitHub organization to scope attestation lookup by" },
+                predicateTypeArg,
+                repoArg with { Comments = "Repository name in the format &lt;owner&gt;/&lt;repo&gt;" },
+                new Arg("FilePath", "", "string", "The local file path or the OCI image URI.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAttestationTrustedRoot",
+            "Output the contents of a trusted_root.jsonl file, likely for offline verification.",
+            [CreateCliRef("gh_attestation_trusted_root")],
+            ["attestation", "trusted-root"],
+            [
+                hostnameArg,
+                tufRootArg,
+                tufUrlArg,
+                verifyOnlyFlagArg
+            ]
+        ),
+        new(
+            "GhAttestationVerify",
+            "Verify the integrity and provenance of an artifact using its cryptographically signed attestations.",
+            [CreateCliRef("gh_attestation_verify")],
+            ["attestation", "verify"],
+            [
+                bundleArg,
+                bundleFromOciFlagArg,
+                certIdentityArg,
+                certIdentityRegexArg,
+                certOidcIssuerArg,
+                customTrustedRootArg,
+                denySelfHostedRunnersFlagArg,
+                digestAlgArg,
+                formatArg,
+                hostnameArg,
+                jqArg,
+                limitNumberArg with { Comments = "Maximum number of attestations to fetch (default 30)" },
+                noPublicGoodFlagArg,
+                ownerArg with { Comments = "GitHub organization to scope attestation lookup by" },
+                predicateTypeArg with { Comments = "Enforce that verified attestations' predicate type matches the provided value (default \"https://slsa.dev/provenance/v1\")" },
+                repoArg with { Comments = "Repository name in the format &lt;owner&gt;/&lt;repo&gt;" },
+                signerDigestArg,
+                signerRepoArg,
+                signerWorkflowArg,
+                sourceDigestArg,
+                sourceRefArg,
+                templateArg,
+                new Arg("FilePath", "", "string", "The local file path or the OCI image URI.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhAuthLogin",
+            "Authenticate with a GitHub host.",
+            [CreateCliRef("gh_auth_login")],
+            ["auth", "login"],
+            [
+                clipboardFlagArg,
+                gitProtocolArg,
+                hostnameArg with { Comments = "The hostname of the GitHub instance to authenticate with" },
+                insecureStorageFlagArg,
+                scopesValuesArg,
+                skipSshKeyFlagArg,
+                webFlagArg with { Comments = "Open a browser to authenticate" },
+                withTokenFlagArg
+            ]
+        ),
+        new(
+            "GhAuthLogout",
+            "Remove authentication for a GitHub account.",
+            [CreateCliRef("gh_auth_logout")],
+            ["auth", "logout"],
+            [
+                hostnameArg with { Comments = "The hostname of the GitHub instance to log out of" },
+                userArg with { Comments = "The account to log out of" }
+            ]
+        ),
+        new(
+            "GhAuthRefresh",
+            "Expand or fix the permission scopes for stored credentials for active account.",
+            [CreateCliRef("gh_auth_refresh")],
+            ["auth", "refresh"],
+            [
+                clipboardFlagArg,
+                hostnameArg with { Comments = "The GitHub host to use for authentication" },
+                insecureStorageFlagArg,
+                removeScopesValuesArg,
+                resetScopesFlagArg,
+                scopesValuesArg with { Comments = "Additional authentication scopes for gh to have" }
+            ]
+        ),
+        new(
+            "GhAuthSetupGit",
+            "This command configures `git` to use GitHub CLI as a credential helper.",
+            [CreateCliRef("gh_auth_setup_git")],
+            ["auth", "setup-git"],
+            [
+                forceFlagArg with { Comments = "Force setup even if the host is not known. Must be used in conjunction with --hostname" },
+                hostnameArg with { Comments = "The hostname to configure git for" }
+            ]
+        ),
+        new(
+            "GhAuthStatus",
+            "Display active account and authentication state on each known GitHub host.",
+            [CreateCliRef("gh_auth_status")],
+            ["auth", "status"],
+            [
+                activeFlagArg,
+                hostnameArg with { Comments = "Check only a specific hostname's auth status" },
+                jqArg,
+                jsonArg,
+                showTokenFlagArg,
+                templateArg
+            ]
+        ),
+        new(
+            "GhAuthSwitch",
+            "Switch the active account for a GitHub host.",
+            [CreateCliRef("gh_auth_switch")],
+            ["auth", "switch"],
+            [
+                hostnameArg with { Comments = "The hostname of the GitHub instance to switch account for" },
+                userArg
+            ]
+        ),
+        new(
+            "GhAuthToken",
+            "This command outputs the authentication token for an account on a given GitHub host.",
+            [CreateCliRef("gh_auth_token")],
+            ["auth", "token"],
+            [
+                hostnameArg with { Comments = "The hostname of the GitHub instance authenticated with" },
+                userArg with { Comments = "The account to output the token for" }
+            ]
+        ),
+        new(
+            "GhBrowse",
+            "Transition from the terminal to the web browser to view and interact with:.",
+            [CreateCliRef("gh_browse")],
+            ["browse"],
+            [
+                actionsFlagArg,
+                blameFlagArg,
+                branchArg with { Comments = "Select another branch by passing in the branch name" },
+                commitArg with { Comments = "Select another commit by passing in the commit SHA, default is the last commit" },
+                noBrowserFlagArg,
+                projectsFlagArg,
+                releasesFlagArg,
+                repoArg,
+                settingsFlagArg,
+                wikiFlagArg,
+                new Arg("Target", "", "string", "The issue or pull request number, the file path or the commit SHA.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhCacheDelete",
+            "Delete GitHub Actions caches.",
+            [CreateCliRef("gh_cache_delete")],
+            ["cache", "delete"],
+            [
+                allFlagArg with { Comments = "Delete all caches, can be used with --ref to delete all caches for a specific ref" },
+                refArg with { Comments = "Delete by cache key and ref, formatted as refs/heads/&lt;branch name&gt; or refs/pull/&lt;number&gt;/merge" },
+                succeedOnNoCachesFlagArg,
+                repoArg,
+                new Arg("CacheId", "", "string", "The cache ID or the cache key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhCacheList",
+            "List GitHub Actions caches.",
+            [CreateCliRef("gh_cache_list")],
+            ["cache", "list"],
+            [
+                jqArg,
+                jsonArg,
+                keyArg,
+                limitNumberArg with { Comments = "Maximum number of caches to fetch (default 30)" },
+                orderArg with { Comments = "Order of caches returned: {asc|desc} (default \"desc\")" },
+                refArg with { Comments = "Filter by ref, formatted as refs/heads/&lt;branch name&gt; or refs/pull/&lt;number&gt;/merge" },
+                sortArg with { Comments = "Sort fetched caches: {created_at|last_accessed_at|size_in_bytes} (default \"last_accessed_at\")" },
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhCodespaceCode",
+            "Open a codespace in Visual Studio Code.",
+            [CreateCliRef("gh_codespace_code")],
+            ["codespace", "code"],
+            [
+                codespaceArg,
+                insidersFlagArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                webFlagArg with { Comments = "Use the web version of Visual Studio Code" }
+            ]
+        ),
+        new(
+            "GhCodespaceCp",
+            "The `cp` command copies files between the local and remote file systems.",
+            [CreateCliRef("gh_codespace_cp")],
+            ["codespace", "cp"],
+            [
+                codespaceArg,
+                expandFlagArg,
+                profileArg,
+                recursiveFlagArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                new Arg("Sources", "", "IEnumerable<string>", "The local or the remote paths to copy.") { IsProject = true, IsCollection = true },
+                new Arg("Dest", "", "string", "The destination path of the copy.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhCodespaceCreate",
+            "Create a codespace.",
+            [CreateCliRef("gh_codespace_create")],
+            ["codespace", "create"],
+            [
+                branchArg,
+                defaultPermissionsFlagArg,
+                devcontainerPathArg,
+                displayNameArg with { Comments = "Display name for the codespace (48 characters or less)" },
+                idleTimeoutArg,
+                locationArg,
+                machineArg,
+                repoArg with { Comments = "Repository name with owner: user/repo" },
+                retentionPeriodArg,
+                statusFlagArg,
+                webFlagArg with { Comments = "Create codespace from browser, cannot be used with --display-name, --idle-timeout, or --retention-period" }
+            ]
+        ),
+        new(
+            "GhCodespaceDelete",
+            "Delete codespaces based on selection criteria.",
+            [CreateCliRef("gh_codespace_delete")],
+            ["codespace", "delete"],
+            [
+                allFlagArg with { Comments = "Delete all codespaces" },
+                codespaceArg,
+                daysNumberArg,
+                forceFlagArg with { Comments = "Skip confirmation for codespaces that contain unsaved changes" },
+                orgArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                userArg with { Comments = "The username to delete codespaces for (used with --org)" }
+            ]
+        ),
+        new(
+            "GhCodespaceEdit",
+            "Edit a codespace.",
+            [CreateCliRef("gh_codespace_edit")],
+            ["codespace", "edit"],
+            [
+                codespaceArg,
+                displayNameArg,
+                machineArg with { Comments = "Set hardware specifications for the VM" },
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg
+            ]
+        ),
+        new(
+            "GhCodespaceJupyter",
+            "Open a codespace in JupyterLab.",
+            [CreateCliRef("gh_codespace_jupyter")],
+            ["codespace", "jupyter"],
+            [
+                codespaceArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg
+            ]
+        ),
+        new(
+            "GhCodespaceList",
+            "List codespaces of the authenticated user.",
+            [CreateCliRef("gh_codespace_list")],
+            ["codespace", "list"],
+            [
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of codespaces to list (default 30)" },
+                orgArg with { Comments = "The login handle of the organization to list codespaces for (admin-only)" },
+                repoArg with { Comments = "Repository name with owner: user/repo" },
+                templateArg,
+                userArg with { Comments = "The username to list codespaces for (used with --org)" },
+                webFlagArg with { Comments = "List codespaces in the web browser, cannot be used with --user or --org" }
+            ]
+        ),
+        new(
+            "GhCodespaceLogs",
+            "Access codespace logs.",
+            [CreateCliRef("gh_codespace_logs")],
+            ["codespace", "logs"],
+            [
+                codespaceArg,
+                followFlagArg with { Comments = "Tail and follow the logs" },
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg
+            ]
+        ),
+        new(
+            "GhCodespacePortsForward",
+            "Forward ports.",
+            [CreateCliRef("gh_codespace_ports_forward")],
+            ["codespace", "ports", "forward"],
+            [
+                codespaceArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                new Arg("Ports", "", "IEnumerable<string>", "The port pairs to forward, in the &lt;c&gt;remote-port:local-port&lt;/c&gt; format.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhCodespacePortsVisibility",
+            "Change the visibility of the forwarded port.",
+            [CreateCliRef("gh_codespace_ports_visibility")],
+            ["codespace", "ports", "visibility"],
+            [
+                codespaceArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                new Arg("Ports", "", "IEnumerable<string>", "The ports and their visibility, in the &lt;c&gt;port:visibility&lt;/c&gt; format.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhCodespaceRebuild",
+            "Rebuilding recreates your codespace.",
+            [CreateCliRef("gh_codespace_rebuild")],
+            ["codespace", "rebuild"],
+            [
+                codespaceArg,
+                fullFlagArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg
+            ]
+        ),
+        new(
+            "GhCodespaceStop",
+            "Stop a running codespace.",
+            [CreateCliRef("gh_codespace_stop")],
+            ["codespace", "stop"],
+            [
+                codespaceArg,
+                orgArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                userArg with { Comments = "The username to stop codespace for (used with --org)" }
+            ]
+        ),
+        new(
+            "GhCodespaceView",
+            "View details about a codespace.",
+            [CreateCliRef("gh_codespace_view")],
+            ["codespace", "view"],
+            [
+                codespaceArg,
+                jqArg,
+                jsonArg,
+                repoArg with { Comments = "Filter codespace selection by repository name (user/repo)" },
+                repoOwnerArg,
+                templateArg
+            ]
+        ),
+        new(
+            "GhCompletion",
+            "Generate shell completion scripts for GitHub CLI commands.",
+            [CreateCliRef("gh_completion")],
+            ["completion"],
+            [
+                shellArg
+            ]
+        ),
+        new(
+            "GhConfigClearCache",
+            "Clear the cli cache.",
+            [CreateCliRef("gh_config_clear_cache")],
+            ["config", "clear-cache"],
+            []
+        ),
+        new(
+            "GhConfigGet",
+            "Print the value of a given configuration key.",
+            [CreateCliRef("gh_config_get")],
+            ["config", "get"],
+            [
+                hostArg,
+                new Arg("Key", "", "string", "The configuration key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhConfigList",
+            "Print a list of configuration keys and values.",
+            [CreateCliRef("gh_config_list")],
+            ["config", "list"],
+            [
+                hostArg with { Comments = "Get per-host configuration" }
+            ]
+        ),
+        new(
+            "GhConfigSet",
+            "Update configuration with a value for the given key.",
+            [CreateCliRef("gh_config_set")],
+            ["config", "set"],
+            [
+                hostArg with { Comments = "Set per-host setting" },
+                new Arg("Key", "", "string", "The configuration key.") { IsProject = true },
+                new Arg("Value", "", "string", "The new value of the configuration key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhCopilot",
+            "Runs the GitHub Copilot CLI.",
+            [CreateCliRef("gh_copilot")],
+            ["copilot"],
+            [
+                removeFlagArg,
+                new Arg("Arguments", "", "IEnumerable<string>", "The arguments to pass.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhDiscussionComment",
+            "Manage comments or replies on a GitHub discussion.",
+            [CreateCliRef("gh_discussion_comment")],
+            ["discussion", "comment"],
+            [
+                bodyArg with { Comments = "Comment body text" },
+                bodyFileArg,
+                deleteFlagArg,
+                editFlagArg,
+                repoArg,
+                yesFlagArg with { Comments = "Skip the delete confirmation prompt" },
+                new Arg("Number", "", "string", "The discussion number or URL, or the comment ID or URL.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhDiscussionCreate",
+            "Create a new GitHub Discussion in a repository.",
+            [CreateCliRef("gh_discussion_create")],
+            ["discussion", "create"],
+            [
+                bodyArg with { Comments = "Body for the discussion" },
+                bodyFileArg with { Comments = "Read body text from file (use \"-\" to read from stdin)" },
+                categoryArg with { Comments = "Category name or slug for the discussion" },
+                labelValuesArg with { Comments = "Labels to apply to the discussion" },
+                repoArg,
+                titleArg with { Comments = "Title for the discussion" }
+            ]
+        ),
+        new(
+            "GhDiscussionEdit",
+            "Edit a GitHub Discussion.",
+            [CreateCliRef("gh_discussion_edit")],
+            ["discussion", "edit"],
+            [
+                addLabelArg,
+                bodyArg with { Comments = "New body for the discussion" },
+                bodyFileArg,
+                categoryArg with { Comments = "New category name or slug for the discussion" },
+                removeLabelArg,
+                repoArg,
+                titleArg with { Comments = "New title for the discussion" },
+                new Arg("Number", "", "string", "The discussion number or URL.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhDiscussionList",
+            "List discussions in a GitHub repository. By default, only open discussions are shown.",
+            [CreateCliRef("gh_discussion_list")],
+            ["discussion", "list"],
+            [
+                afterArg with { Comments = "Cursor for the next page of results" },
+                answeredFlagArg,
+                authorArg with { Comments = "Filter by author" },
+                categoryArg,
+                jqArg,
+                jsonArg,
+                labelValuesArg,
+                limitNumberArg with { Comments = "Maximum number of discussions to fetch (default 30)" },
+                orderArg with { Comments = "Order of results: {asc|desc} (default \"desc\")" },
+                repoArg,
+                searchArg with { Comments = "Search discussions with query" },
+                sortArg with { Comments = "Sort by field: {created|updated} (default \"updated\")" },
+                stateArg with { Comments = "Filter by state: {open|closed|all} (default \"open\")" },
+                templateArg,
+                webFlagArg with { Comments = "List discussions in the web browser" }
+            ]
+        ),
+        new(
+            "GhDiscussionView",
+            "Display the title, body, and other information about a discussion.",
+            [CreateCliRef("gh_discussion_view")],
+            ["discussion", "view"],
+            [
+                afterArg,
+                commentsFlagArg with { Comments = "View discussion comments" },
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of comments or replies to fetch (default 30)" },
+                orderArg with { Comments = "Order of comments or replies: {oldest|newest} (default \"newest\")" },
+                repoArg,
+                templateArg,
+                webFlagArg with { Comments = "Open a discussion in the browser" },
+                new Arg("Number", "", "string", "The discussion number or URL, or the comment ID or URL.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhExtensionBrowse",
+            "This command will take over your terminal and run a fully interactive interface for browsing, adding, and removing gh extensions. A terminal width greater than 100 columns is recommended.",
+            [CreateCliRef("gh_extension_browse")],
+            ["extension", "browse"],
+            [
+                debugFlagArg,
+                singleColumnFlagArg
+            ]
+        ),
+        new(
+            "GhExtensionCreate",
+            "Create a new extension.",
+            [CreateCliRef("gh_extension_create")],
+            ["extension", "create"],
+            [
+                precompiledArg,
+                new Arg("Name", "", "string", "The name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhExtensionInstall",
+            "Install a GitHub CLI extension from a GitHub or local repository.",
+            [CreateCliRef("gh_extension_install")],
+            ["extension", "install"],
+            [
+                forceFlagArg with { Comments = "Force upgrade extension, or ignore if latest already installed" },
+                pinArg with { Comments = "Pin extension to a release tag or commit ref" },
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhExtensionList",
+            "List installed extension commands.",
+            [CreateCliRef("gh_extension_list")],
+            ["extension", "list"],
+            []
+        ),
+        new(
+            "GhExtensionRemove",
+            "Remove an installed extension.",
+            [CreateCliRef("gh_extension_remove")],
+            ["extension", "remove"],
+            [
+                new Arg("Name", "", "string", "The name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhExtensionSearch",
+            "Search for gh extensions.",
+            [CreateCliRef("gh_extension_search")],
+            ["extension", "search"],
+            [
+                jqArg,
+                jsonArg,
+                licenseValuesArg,
+                limitNumberArg with { Comments = "Maximum number of extensions to fetch (default 30)" },
+                orderArg with { Comments = "Order of repositories returned, ignored unless '--sort' flag is specified: {asc|desc} (default \"desc\")" },
+                ownerValuesArg,
+                sortArg,
+                templateArg,
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhExtensionUpgrade",
+            "Upgrade installed extensions.",
+            [CreateCliRef("gh_extension_upgrade")],
+            ["extension", "upgrade"],
+            [
+                allFlagArg with { Comments = "Upgrade all extensions" },
+                dryRunFlagArg,
+                forceFlagArg,
+                new Arg("Name", "", "string", "The name of the extension to upgrade.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGistClone",
+            "Clone a GitHub gist locally.",
+            [CreateCliRef("gh_gist_clone")],
+            ["gist", "clone"],
+            [
+                new Arg("Gist", "", "string", "The gist ID or URL to clone.") { IsProject = true },
+                new Arg("Directory", "", "string", "The directory to clone into.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGistCreate",
+            "Create a new GitHub gist with given contents.",
+            [CreateCliRef("gh_gist_create")],
+            ["gist", "create"],
+            [
+                descArg,
+                filenameArg with { Comments = "Provide a filename to be used when reading from standard input" },
+                publicFlagArg with { Comments = "List the gist publicly (default \"secret\")" },
+                webFlagArg with { Comments = "Open the web browser with created gist" },
+                new Arg("Filenames", "", "IEnumerable<string>", "The files, the patterns or the &lt;c&gt;-&lt;/c&gt; to read the content from the standard input.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhGistDelete",
+            "Delete a GitHub gist.",
+            [CreateCliRef("gh_gist_delete")],
+            ["gist", "delete"],
+            [
+                yesFlagArg with { Comments = "Confirm deletion without prompting" },
+                new Arg("Id", "", "string", "The gist ID or URL.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGistEdit",
+            "Edit one of your gists.",
+            [CreateCliRef("gh_gist_edit")],
+            ["gist", "edit"],
+            [
+                addArg,
+                descArg with { Comments = "New description for the gist" },
+                filenameArg with { Comments = "Select a file to edit" },
+                removeArg,
+                new Arg("Id", "", "string", "The gist ID or URL.") { IsProject = true },
+                new Arg("FileName", "", "string", "The file in the gist to edit.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGistList",
+            "List gists from your user account.",
+            [CreateCliRef("gh_gist_list")],
+            ["gist", "list"],
+            [
+                filterArg,
+                includeContentFlagArg,
+                limitNumberArg with { Comments = "Maximum number of gists to fetch (default 10)" },
+                publicFlagArg,
+                secretFlagArg
+            ]
+        ),
+        new(
+            "GhGistRename",
+            "Rename a file in the given gist ID / URL.",
+            [CreateCliRef("gh_gist_rename")],
+            ["gist", "rename"],
+            [
+                new Arg("Id", "", "string", "The gist ID or URL.") { IsProject = true },
+                new Arg("OldFilename", "", "string", "The current file name.") { IsProject = true },
+                new Arg("NewFilename", "", "string", "The new file name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGistView",
+            "View the given gist or select from recent gists.",
+            [CreateCliRef("gh_gist_view")],
+            ["gist", "view"],
+            [
+                allowEscapeSequencesFlagArg,
+                filenameArg with { Comments = "Display a single file from the gist" },
+                filesFlagArg,
+                rawFlagArg,
+                webFlagArg with { Comments = "Open gist in the browser" },
+                new Arg("Id", "", "string", "The gist ID or URL.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGpgKeyAdd",
+            "Add a GPG key to your GitHub account.",
+            [CreateCliRef("gh_gpg_key_add")],
+            ["gpg-key", "add"],
+            [
+                titleArg with { Comments = "Title for the new key" },
+                new Arg("KeyFile", "", "string", "The file with the key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGpgKeyDelete",
+            "Delete a GPG key from your GitHub account.",
+            [CreateCliRef("gh_gpg_key_delete")],
+            ["gpg-key", "delete"],
+            [
+                yesFlagArg,
+                new Arg("KeyId", "", "string", "The ID of the key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhGpgKeyList",
+            "Lists GPG keys in your GitHub account.",
+            [CreateCliRef("gh_gpg_key_list")],
+            ["gpg-key", "list"],
+            []
+        ),
+        new(
+            "GhIssueClose",
+            "Close issue.",
+            [CreateCliRef("gh_issue_close")],
+            ["issue", "close"],
+            [
+                commentArg,
+                duplicateOfArg,
+                reasonArg with { Comments = "Reason for closing: {completed|not planned|duplicate}" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueComment",
+            "Add a comment to a GitHub issue.",
+            [CreateCliRef("gh_issue_comment")],
+            ["issue", "comment"],
+            [
+                bodyArg with { Comments = "The comment body text" },
+                bodyFileArg,
+                createIfNoneFlagArg,
+                deleteLastFlagArg,
+                editLastFlagArg,
+                editorFlagArg,
+                webFlagArg with { Comments = "Open the web browser to write the comment" },
+                yesFlagArg with { Comments = "Skip the delete confirmation prompt when --delete-last is provided" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueCreate",
+            "Create an issue on GitHub.",
+            [CreateCliRef("gh_issue_create")],
+            ["issue", "create"],
+            [
+                assigneeArg with { Comments = "Assign people by their login. Use \"@me\" to self-assign." },
+                blockedByValuesArg,
+                blockingValuesArg,
+                bodyArg with { Comments = "Supply a body. Will prompt for one otherwise." },
+                bodyFileArg,
+                editorFlagArg with { Comments = "Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body." },
+                labelValuesArg with { Comments = "Add labels by name" },
+                milestoneArg with { Comments = "Add the issue to a milestone by name" },
+                parentNumberArg with { Comments = "Add the new issue as a sub-issue of the specified parent number or URL" },
+                projectArg with { Comments = "Add the issue to projects by title" },
+                recoverArg,
+                templateArg with { Comments = "Template name to use as starting body text" },
+                titleArg with { Comments = "Supply a title. Will prompt for one otherwise." },
+                typeArg,
+                webFlagArg with { Comments = "Open the browser to create an issue" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhIssueDelete",
+            "Delete issue.",
+            [CreateCliRef("gh_issue_delete")],
+            ["issue", "delete"],
+            [
+                yesFlagArg with { Comments = "Confirm deletion without prompting" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueDevelop",
+            "Manage linked branches for an issue.",
+            [CreateCliRef("gh_issue_develop")],
+            ["issue", "develop"],
+            [
+                baseArg with { Comments = "Name of the remote branch you want to make your new branch from" },
+                branchRepoArg,
+                checkoutFlagArg,
+                listFlagArg,
+                nameArg with { Comments = "Name of the branch to create" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueEdit",
+            "Edit one or more issues within the same repository.",
+            [CreateCliRef("gh_issue_edit")],
+            ["issue", "edit"],
+            [
+                addAssigneeArg,
+                addBlockedByNumberArg,
+                addBlockingNumberArg,
+                addLabelArg,
+                addProjectArg,
+                addSubIssueNumberArg,
+                bodyArg,
+                bodyFileArg,
+                milestoneArg with { Comments = "Edit the milestone the issue belongs to by name" },
+                parentNumberArg,
+                removeAssigneeArg,
+                removeBlockedByNumberArg,
+                removeBlockingNumberArg,
+                removeLabelArg,
+                removeMilestoneFlagArg,
+                removeParentFlagArg,
+                removeProjectArg,
+                removeSubIssueNumberArg,
+                removeTypeFlagArg,
+                titleArg with { Comments = "Set the new title." },
+                typeArg,
+                repoArg,
+                new Arg("Numbers", "", "IEnumerable<string>", "The numbers or the URLs of the issues.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhIssueList",
+            "List issues in a GitHub repository. By default, this only lists open issues.",
+            [CreateCliRef("gh_issue_list")],
+            ["issue", "list"],
+            [
+                appArg,
+                assigneeArg,
+                authorArg,
+                jqArg,
+                jsonArg,
+                labelValuesArg,
+                limitNumberArg with { Comments = "Maximum number of issues to fetch (default 30)" },
+                mentionArg,
+                milestoneArg with { Comments = "Filter by milestone number or title" },
+                searchArg,
+                stateArg with { Comments = "Filter by state: {open|closed|all} (default \"open\")" },
+                templateArg,
+                typeArg with { Comments = "Filter by issue type name" },
+                webFlagArg with { Comments = "List issues in the web browser" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhIssueLock",
+            "Lock issue conversation.",
+            [CreateCliRef("gh_issue_lock")],
+            ["issue", "lock"],
+            [
+                reasonArg,
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssuePin",
+            "Pin an issue to a repository.",
+            [CreateCliRef("gh_issue_pin")],
+            ["issue", "pin"],
+            [
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueReopen",
+            "Reopen issue.",
+            [CreateCliRef("gh_issue_reopen")],
+            ["issue", "reopen"],
+            [
+                commentArg with { Comments = "Add a reopening comment" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueStatus",
+            "Show status of relevant issues.",
+            [CreateCliRef("gh_issue_status")],
+            ["issue", "status"],
+            [
+                jqArg,
+                jsonArg,
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhIssueTransfer",
+            "Transfer issue to another repository.",
+            [CreateCliRef("gh_issue_transfer")],
+            ["issue", "transfer"],
+            [
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue.") { IsProject = true },
+                new Arg("DestinationRepo", "", "string", "The destination repository.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueUnlock",
+            "Unlock issue conversation.",
+            [CreateCliRef("gh_issue_unlock")],
+            ["issue", "unlock"],
+            [
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueUnpin",
+            "Unpin an issue from a repository.",
+            [CreateCliRef("gh_issue_unpin")],
+            ["issue", "unpin"],
+            [
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhIssueView",
+            "Display the title, body, and other information about an issue.",
+            [CreateCliRef("gh_issue_view")],
+            ["issue", "view"],
+            [
+                commentsFlagArg,
+                jqArg,
+                jsonArg,
+                templateArg,
+                webFlagArg with { Comments = "Open an issue in the browser" },
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhLabelClone",
+            "Clones labels from a source repository to a destination repository on GitHub. By default, the destination repository is the current repository.",
+            [CreateCliRef("gh_label_clone")],
+            ["label", "clone"],
+            [
+                forceFlagArg with { Comments = "Overwrite labels in the destination repository" },
+                repoArg,
+                new Arg("SourceRepository", "", "string", "The repository to clone the labels from.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhLabelCreate",
+            "Create a new label on GitHub, or update an existing one with `--force`.",
+            [CreateCliRef("gh_label_create")],
+            ["label", "create"],
+            [
+                colorArg,
+                descriptionArg,
+                forceFlagArg with { Comments = "Update the label color and description if label already exists" },
+                repoArg,
+                new Arg("LabelName", "", "string", "The name of the label.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhLabelDelete",
+            "Delete a label from a repository.",
+            [CreateCliRef("gh_label_delete")],
+            ["label", "delete"],
+            [
+                yesFlagArg with { Comments = "Confirm deletion without prompting" },
+                repoArg,
+                new Arg("LabelName", "", "string", "The name of the label.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhLabelEdit",
+            "Update a label on GitHub.",
+            [CreateCliRef("gh_label_edit")],
+            ["label", "edit"],
+            [
+                colorArg,
+                descriptionArg,
+                nameArg,
+                repoArg,
+                new Arg("LabelName", "", "string", "The current name of the label.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhLabelList",
+            "Display labels in a GitHub repository.",
+            [CreateCliRef("gh_label_list")],
+            ["label", "list"],
+            [
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of labels to fetch (default 30)" },
+                orderArg with { Comments = "Order of labels returned: {asc|desc} (default \"asc\")" },
+                searchArg with { Comments = "Search label names and descriptions" },
+                sortArg with { Comments = "Sort fetched labels: {created|name} (default \"created\")" },
+                templateArg,
+                webFlagArg with { Comments = "List labels in the web browser" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhLicenses",
+            "View license information for third-party libraries used in this build of the GitHub CLI.",
+            [CreateCliRef("gh_licenses")],
+            ["licenses"],
+            []
+        ),
+        new(
+            "GhOrgList",
+            "List organizations for the authenticated user.",
+            [CreateCliRef("gh_org_list")],
+            ["org", "list"],
+            [
+                limitNumberArg with { Comments = "Maximum number of organizations to list (default 30)" }
+            ]
+        ),
+        new(
+            "GhPrCheckout",
+            "Check out a pull request in git.",
+            [CreateCliRef("gh_pr_checkout")],
+            ["pr", "checkout"],
+            [
+                branchArg with { Comments = "Local branch name to use (default [the name of the head branch])" },
+                detachFlagArg,
+                forceFlagArg with { Comments = "Reset the existing local branch to the latest state of the pull request" },
+                recurseSubmodulesFlagArg,
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrChecks",
+            "Show CI status for a single pull request.",
+            [CreateCliRef("gh_pr_checks")],
+            ["pr", "checks"],
+            [
+                failFastFlagArg,
+                intervalNumberArg with { Comments = "Refresh interval in seconds in watch mode (default 10)" },
+                jqArg,
+                jsonArg,
+                requiredFlagArg,
+                templateArg,
+                watchFlagArg,
+                webFlagArg with { Comments = "Open the web browser to show details about checks" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrClose",
+            "Close a pull request.",
+            [CreateCliRef("gh_pr_close")],
+            ["pr", "close"],
+            [
+                commentArg,
+                deleteBranchFlagArg,
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrComment",
+            "Add a comment to a GitHub pull request.",
+            [CreateCliRef("gh_pr_comment")],
+            ["pr", "comment"],
+            [
+                bodyArg with { Comments = "The comment body text" },
+                bodyFileArg,
+                createIfNoneFlagArg,
+                deleteLastFlagArg,
+                editLastFlagArg,
+                editorFlagArg,
+                webFlagArg with { Comments = "Open the web browser to write the comment" },
+                yesFlagArg with { Comments = "Skip the delete confirmation prompt when --delete-last is provided" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrCreate",
+            "Create a pull request on GitHub.",
+            [CreateCliRef("gh_pr_create")],
+            ["pr", "create"],
+            [
+                assigneeArg with { Comments = "Assign people by their login. Use \"@me\" to self-assign." },
+                baseArg with { Comments = "The branch into which you want your code merged" },
+                bodyArg with { Comments = "Body for the pull request" },
+                bodyFileArg,
+                draftFlagArg with { Comments = "Mark pull request as a draft" },
+                dryRunFlagArg with { Comments = "Print details instead of creating the PR. May still push git changes." },
+                editorFlagArg with { Comments = "Skip prompts and open the text editor to write the title and body in. The first line is the title and the remaining text is the body." },
+                fillFlagArg,
+                fillFirstFlagArg,
+                fillVerboseFlagArg,
+                headArg with { Comments = "The branch that contains commits for your pull request (default [current branch])" },
+                labelValuesArg with { Comments = "Add labels by name" },
+                milestoneArg with { Comments = "Add the pull request to a milestone by name" },
+                noMaintainerEditFlagArg,
+                projectArg with { Comments = "Add the pull request to projects by title" },
+                recoverArg,
+                reviewerValuesArg,
+                templateArg with { Comments = "Template file to use as starting body text" },
+                titleArg with { Comments = "Title for the pull request" },
+                webFlagArg with { Comments = "Open the web browser to create a pull request" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhPrDiff",
+            "View changes in a pull request.",
+            [CreateCliRef("gh_pr_diff")],
+            ["pr", "diff"],
+            [
+                allowEscapeSequencesFlagArg,
+                colorArg with { Comments = "Use color in diff output: {always|never|auto} (default \"auto\")" },
+                excludeValuesArg,
+                nameOnlyFlagArg,
+                patchFlagArg,
+                webFlagArg with { Comments = "Open the pull request diff in the browser" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrEdit",
+            "Edit a pull request.",
+            [CreateCliRef("gh_pr_edit")],
+            ["pr", "edit"],
+            [
+                addAssigneeArg,
+                addLabelArg,
+                addProjectArg with { Comments = "Add the pull request to projects by title" },
+                addReviewerArg,
+                baseArg with { Comments = "Change the base branch for this pull request" },
+                bodyArg,
+                bodyFileArg,
+                milestoneArg with { Comments = "Edit the milestone the pull request belongs to by name" },
+                removeAssigneeArg,
+                removeLabelArg,
+                removeMilestoneFlagArg with { Comments = "Remove the milestone association from the pull request" },
+                removeProjectArg with { Comments = "Remove the pull request from projects by title" },
+                removeReviewerArg,
+                titleArg with { Comments = "Set the new title." },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrList",
+            "List pull requests in a GitHub repository. By default, this only lists open PRs.",
+            [CreateCliRef("gh_pr_list")],
+            ["pr", "list"],
+            [
+                appArg,
+                assigneeArg,
+                authorArg,
+                baseArg,
+                draftFlagArg with { Comments = "Filter by draft state" },
+                headArg with { Comments = "Filter by head branch (\"&lt;owner&gt;:&lt;branch&gt;\" syntax not supported)" },
+                jqArg,
+                jsonArg,
+                labelValuesArg,
+                limitNumberArg,
+                searchArg with { Comments = "Search pull requests with query" },
+                stateArg with { Comments = "Filter by state: {open|closed|merged|all} (default \"open\")" },
+                templateArg,
+                webFlagArg with { Comments = "List pull requests in the web browser" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhPrLock",
+            "Lock pull request conversation.",
+            [CreateCliRef("gh_pr_lock")],
+            ["pr", "lock"],
+            [
+                reasonArg,
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrMerge",
+            "Merge a pull request on GitHub.",
+            [CreateCliRef("gh_pr_merge")],
+            ["pr", "merge"],
+            [
+                adminFlagArg,
+                authorEmailArg with { Comments = "Email text for merge commit author" },
+                autoFlagArg,
+                bodyArg with { Comments = "Body text for the merge commit" },
+                bodyFileArg,
+                deleteBranchFlagArg with { Comments = "Delete the local and remote branch after merge" },
+                disableAutoFlagArg,
+                matchHeadCommitArg,
+                mergeFlagArg with { Comments = "Merge the commits with the base branch" },
+                rebaseFlagArg,
+                squashFlagArg,
+                subjectArg,
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrReady",
+            "Mark a pull request as ready for review.",
+            [CreateCliRef("gh_pr_ready")],
+            ["pr", "ready"],
+            [
+                undoFlagArg with { Comments = "Convert a pull request to \"draft\"" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrReopen",
+            "Reopen a pull request.",
+            [CreateCliRef("gh_pr_reopen")],
+            ["pr", "reopen"],
+            [
+                commentArg with { Comments = "Add a reopening comment" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrRevert",
+            "Revert a pull request.",
+            [CreateCliRef("gh_pr_revert")],
+            ["pr", "revert"],
+            [
+                bodyArg with { Comments = "Body for the revert pull request" },
+                bodyFileArg,
+                draftFlagArg with { Comments = "Mark revert pull request as a draft" },
+                titleArg with { Comments = "Title for the revert pull request" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrReview",
+            "Add a review to a pull request.",
+            [CreateCliRef("gh_pr_review")],
+            ["pr", "review"],
+            [
+                approveFlagArg,
+                bodyArg with { Comments = "Specify the body of a review" },
+                bodyFileArg,
+                commentFlagArg,
+                requestChangesFlagArg,
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrStatus",
+            "Show status of relevant pull requests.",
+            [CreateCliRef("gh_pr_status")],
+            ["pr", "status"],
+            [
+                conflictStatusFlagArg,
+                jqArg,
+                jsonArg,
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhPrUnlock",
+            "Unlock pull request conversation.",
+            [CreateCliRef("gh_pr_unlock")],
+            ["pr", "unlock"],
+            [
+                repoArg,
+                new Arg("Number", "", "string", "The number or URL of the issue or the pull request.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrUpdateBranch",
+            "Update a pull request branch with latest changes of the base branch.",
+            [CreateCliRef("gh_pr_update_branch")],
+            ["pr", "update-branch"],
+            [
+                rebaseFlagArg with { Comments = "Update PR branch by rebasing on top of latest base branch" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPrView",
+            "Display the title, body, and other information about a pull request.",
+            [CreateCliRef("gh_pr_view")],
+            ["pr", "view"],
+            [
+                commentsFlagArg with { Comments = "View pull request comments" },
+                jqArg,
+                jsonArg,
+                templateArg,
+                webFlagArg with { Comments = "Open a pull request in the browser" },
+                repoArg,
+                new Arg("Number", "", "string", "The pull request number, URL or branch.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhPreviewPrompter",
+            "Execute a test program to preview the prompter. Without an argument, all prompts will be run.",
+            [CreateCliRef("gh_preview_prompter")],
+            ["preview", "prompter"],
+            [
+                new Arg("PromptType", "", "string", "The type of the prompt to preview.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectClose",
+            "Close a project.",
+            [CreateCliRef("gh_project_close")],
+            ["project", "close"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                undoFlagArg with { Comments = "Reopen a closed project" },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectCopy",
+            "Copy a project.",
+            [CreateCliRef("gh_project_copy")],
+            ["project", "copy"],
+            [
+                draftsFlagArg,
+                formatArg,
+                jqArg,
+                sourceOwnerArg,
+                targetOwnerArg,
+                templateArg,
+                titleArg with { Comments = "Title for the new project" },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectCreate",
+            "Create a project.",
+            [CreateCliRef("gh_project_create")],
+            ["project", "create"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                titleArg with { Comments = "Title for the project" }
+            ]
+        ),
+        new(
+            "GhProjectDelete",
+            "Delete a project.",
+            [CreateCliRef("gh_project_delete")],
+            ["project", "delete"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectEdit",
+            "Edit a project.",
+            [CreateCliRef("gh_project_edit")],
+            ["project", "edit"],
+            [
+                descriptionArg with { Comments = "New description of the project" },
+                formatArg,
+                jqArg,
+                ownerArg,
+                readmeArg,
+                templateArg,
+                titleArg with { Comments = "New title for the project" },
+                visibilityArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectFieldCreate",
+            "Create a field in a project.",
+            [CreateCliRef("gh_project_field_create")],
+            ["project", "field-create"],
+            [
+                dataTypeArg,
+                formatArg,
+                jqArg,
+                nameArg with { Comments = "Name of the new field" },
+                ownerArg,
+                singleSelectOptionsValuesArg,
+                templateArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectFieldDelete",
+            "Delete a field in a project.",
+            [CreateCliRef("gh_project_field_delete")],
+            ["project", "field-delete"],
+            [
+                formatArg,
+                idArg with { Comments = "ID of the field to delete" },
+                jqArg,
+                templateArg
+            ]
+        ),
+        new(
+            "GhProjectFieldList",
+            "List the fields in a project.",
+            [CreateCliRef("gh_project_field_list")],
+            ["project", "field-list"],
+            [
+                formatArg,
+                jqArg,
+                limitNumberArg with { Comments = "Maximum number of fields to fetch (default 30)" },
+                ownerArg,
+                templateArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemAdd",
+            "Add a pull request or an issue to a project.",
+            [CreateCliRef("gh_project_item_add")],
+            ["project", "item-add"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                urlArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemArchive",
+            "Archive an item in a project.",
+            [CreateCliRef("gh_project_item_archive")],
+            ["project", "item-archive"],
+            [
+                formatArg,
+                idArg with { Comments = "ID of the item to archive" },
+                jqArg,
+                ownerArg,
+                templateArg,
+                undoFlagArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemCreate",
+            "Create a draft issue item in a project.",
+            [CreateCliRef("gh_project_item_create")],
+            ["project", "item-create"],
+            [
+                bodyArg with { Comments = "Body for the draft issue" },
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                titleArg with { Comments = "Title for the draft issue" },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemDelete",
+            "Delete an item from a project by ID.",
+            [CreateCliRef("gh_project_item_delete")],
+            ["project", "item-delete"],
+            [
+                formatArg,
+                idArg with { Comments = "ID of the item to delete" },
+                jqArg,
+                ownerArg,
+                templateArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemEdit",
+            "Edit a draft issue or a project item.",
+            [CreateCliRef("gh_project_item_edit")],
+            ["project", "item-edit"],
+            [
+                bodyArg with { Comments = "Body of the draft issue item" },
+                clearFlagArg,
+                dateArg,
+                fieldArg,
+                fieldIdArg,
+                formatArg,
+                idArg,
+                iterationIdArg,
+                jqArg,
+                numberFloatArg,
+                ownerArg,
+                projectIdArg,
+                singleSelectOptionIdArg,
+                templateArg,
+                textArg,
+                titleArg with { Comments = "Title of the draft issue item" },
+                urlArg with { Comments = "URL of the issue or pull request whose project item to edit" },
+                valueFlagArg,
+                new Arg("ProjectNumber", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectItemList",
+            "List the items in a project.",
+            [CreateCliRef("gh_project_item_list")],
+            ["project", "item-list"],
+            [
+                fieldValuesArg,
+                fieldIdValuesArg,
+                formatArg,
+                jqArg,
+                limitNumberArg,
+                ownerArg with { Comments = "Login of the owner. Use \"@me\" for the current user" },
+                queryArg,
+                templateArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectLink",
+            "Link a project to a repository or a team.",
+            [CreateCliRef("gh_project_link")],
+            ["project", "link"],
+            [
+                ownerArg,
+                repoArg with { Comments = "The repository to be linked to this project" },
+                teamArg,
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectList",
+            "List the projects for an owner.",
+            [CreateCliRef("gh_project_list")],
+            ["project", "list"],
+            [
+                closedFlagArg,
+                formatArg,
+                jqArg,
+                limitNumberArg with { Comments = "Maximum number of projects to fetch (default 30)" },
+                ownerArg with { Comments = "Login of the owner" },
+                templateArg,
+                webFlagArg with { Comments = "Open projects list in the browser" }
+            ]
+        ),
+        new(
+            "GhProjectMarkTemplate",
+            "Mark a project as a template.",
+            [CreateCliRef("gh_project_mark_template")],
+            ["project", "mark-template"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg with { Comments = "Login of the org owner." },
+                templateArg,
+                undoFlagArg with { Comments = "Unmark the project as a template." },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectUnlink",
+            "Unlink a project from a repository or a team.",
+            [CreateCliRef("gh_project_unlink")],
+            ["project", "unlink"],
+            [
+                ownerArg,
+                repoArg with { Comments = "The repository to be unlinked from this project" },
+                teamArg with { Comments = "The team to be unlinked from this project" },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhProjectView",
+            "View a project.",
+            [CreateCliRef("gh_project_view")],
+            ["project", "view"],
+            [
+                formatArg,
+                jqArg,
+                ownerArg,
+                templateArg,
+                webFlagArg with { Comments = "Open a project in the browser" },
+                new Arg("Number", "", "string", "The project number.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseCreate",
+            "Create a new GitHub Release for a repository.",
+            [CreateCliRef("gh_release_create")],
+            ["release", "create"],
+            [
+                discussionCategoryArg,
+                draftFlagArg,
+                failOnNoCommitsFlagArg,
+                generateNotesFlagArg,
+                latestFlagArg with { Comments = "Mark this release as \"Latest\" (default [automatic based on date and version]). --latest=false to explicitly NOT set as latest" },
+                notesArg,
+                notesFileArg,
+                notesFromTagFlagArg,
+                notesStartTagArg,
+                prereleaseFlagArg,
+                targetArg,
+                titleArg,
+                verifyTagFlagArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true },
+                new Arg("Filenames", "", "IEnumerable<string>", "The files or the patterns of the assets to upload.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhReleaseDelete",
+            "Delete a release.",
+            [CreateCliRef("gh_release_delete")],
+            ["release", "delete"],
+            [
+                cleanupTagFlagArg,
+                yesFlagArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseDeleteAsset",
+            "Delete an asset from a release.",
+            [CreateCliRef("gh_release_delete_asset")],
+            ["release", "delete-asset"],
+            [
+                yesFlagArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true },
+                new Arg("AssetName", "", "string", "The name of the asset.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseDownload",
+            "Download assets from a GitHub release.",
+            [CreateCliRef("gh_release_download")],
+            ["release", "download"],
+            [
+                allowEscapeSequencesFlagArg with { Comments = "Allow printing terminal escape sequences when writing an asset to standard output" },
+                archiveArg,
+                clobberFlagArg with { Comments = "Overwrite existing files of the same name" },
+                dirArg with { Comments = "The directory to download files into (default \".\")" },
+                outputArg with { Comments = "The file to write a single asset to (use \"-\" to write to standard output)" },
+                patternValuesArg with { Comments = "Download only assets that match a glob pattern" },
+                skipExistingFlagArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseEdit",
+            "Edit a release.",
+            [CreateCliRef("gh_release_edit")],
+            ["release", "edit"],
+            [
+                discussionCategoryArg with { Comments = "Start a discussion in the specified category when publishing a draft" },
+                draftFlagArg,
+                latestFlagArg,
+                notesArg,
+                notesFileArg,
+                prereleaseFlagArg,
+                tagArg,
+                targetArg,
+                titleArg,
+                verifyTagFlagArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseList",
+            "List releases in a repository.",
+            [CreateCliRef("gh_release_list")],
+            ["release", "list"],
+            [
+                excludeDraftsFlagArg,
+                excludePreReleasesFlagArg,
+                jqArg,
+                jsonArg,
+                limitNumberArg,
+                orderArg with { Comments = "Order of releases returned: {asc|desc} (default \"desc\")" },
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhReleaseUpload",
+            "Upload asset files to a GitHub Release.",
+            [CreateCliRef("gh_release_upload")],
+            ["release", "upload"],
+            [
+                clobberFlagArg with { Comments = "Delete and re-upload existing assets of the same name" },
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true },
+                new Arg("Files", "", "IEnumerable<string>", "The files to upload.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhReleaseVerify",
+            "Verify that a GitHub Release is accompanied by a valid cryptographically signed attestation.",
+            [CreateCliRef("gh_release_verify")],
+            ["release", "verify"],
+            [
+                formatArg,
+                jqArg,
+                templateArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseVerifyAsset",
+            "Verify that a given asset file originated from a specific GitHub Release using cryptographically signed attestations.",
+            [CreateCliRef("gh_release_verify_asset")],
+            ["release", "verify-asset"],
+            [
+                formatArg,
+                jqArg,
+                templateArg,
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true },
+                new Arg("FilePath", "", "string", "The path of the asset file.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhReleaseView",
+            "View information about a GitHub Release.",
+            [CreateCliRef("gh_release_view")],
+            ["release", "view"],
+            [
+                jqArg,
+                jsonArg,
+                templateArg,
+                webFlagArg with { Comments = "Open the release in the browser" },
+                repoArg,
+                new Arg("TagName", "", "string", "The tag of the release.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoArchive",
+            "Archive a GitHub repository.",
+            [CreateCliRef("gh_repo_archive")],
+            ["repo", "archive"],
+            [
+                yesFlagArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoAutolinkCreate",
+            "Create a new autolink reference for a repository.",
+            [CreateCliRef("gh_repo_autolink_create")],
+            ["repo", "autolink", "create"],
+            [
+                numericFlagArg,
+                repoArg,
+                new Arg("KeyPrefix", "", "string", "The prefix of the autolink.") { IsProject = true },
+                new Arg("UrlTemplate", "", "string", "The URL template of the autolink.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoAutolinkDelete",
+            "Delete an autolink reference for a repository.",
+            [CreateCliRef("gh_repo_autolink_delete")],
+            ["repo", "autolink", "delete"],
+            [
+                yesFlagArg with { Comments = "Confirm deletion without prompting" },
+                repoArg,
+                new Arg("Id", "", "string", "The ID of the object.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoAutolinkList",
+            "Gets all autolink references that are configured for a repository.",
+            [CreateCliRef("gh_repo_autolink_list")],
+            ["repo", "autolink", "list"],
+            [
+                jqArg,
+                jsonArg,
+                templateArg,
+                webFlagArg with { Comments = "List autolink references in the web browser" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhRepoAutolinkView",
+            "View an autolink reference for a repository.",
+            [CreateCliRef("gh_repo_autolink_view")],
+            ["repo", "autolink", "view"],
+            [
+                jqArg,
+                jsonArg,
+                templateArg,
+                repoArg,
+                new Arg("Id", "", "string", "The ID of the object.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoClone",
+            "Clone a GitHub repository locally. Pass additional `git clone` flags by listing them after `--`.",
+            [CreateCliRef("gh_repo_clone")],
+            ["repo", "clone"],
+            [
+                noUpstreamFlagArg,
+                upstreamRemoteNameArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true },
+                new Arg("Directory", "", "string", "The directory to clone into.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoCreate",
+            "Create a new GitHub repository.",
+            [CreateCliRef("gh_repo_create")],
+            ["repo", "create"],
+            [
+                addReadmeFlagArg,
+                cloneFlagArg with { Comments = "Clone the new repository to the current directory" },
+                descriptionArg with { Comments = "Description of the repository" },
+                disableIssuesFlagArg,
+                disableWikiFlagArg,
+                gitignoreArg,
+                homepageArg,
+                includeAllBranchesFlagArg,
+                internalFlagArg,
+                licenseArg,
+                privateFlagArg,
+                publicFlagArg with { Comments = "Make the new repository public" },
+                pushFlagArg,
+                remoteArg,
+                sourceArg with { Comments = "Specify path to local repository to use as source" },
+                teamArg with { Comments = "The name of the organization team to be granted access" },
+                templateArg with { Comments = "Make the new repository based on a template repository" },
+                new Arg("Name", "", "string", "The name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoDelete",
+            "Delete a GitHub repository.",
+            [CreateCliRef("gh_repo_delete")],
+            ["repo", "delete"],
+            [
+                yesFlagArg with { Comments = "Confirm deletion without prompting" },
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoDeployKeyAdd",
+            "Add a deploy key to a GitHub repository.",
+            [CreateCliRef("gh_repo_deploy_key_add")],
+            ["repo", "deploy-key", "add"],
+            [
+                allowWriteFlagArg,
+                titleArg with { Comments = "Title of the new key" },
+                repoArg,
+                new Arg("KeyFile", "", "string", "The file with the key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoDeployKeyDelete",
+            "Delete a deploy key from a GitHub repository.",
+            [CreateCliRef("gh_repo_deploy_key_delete")],
+            ["repo", "deploy-key", "delete"],
+            [
+                repoArg,
+                new Arg("KeyId", "", "string", "The ID of the key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoDeployKeyList",
+            "List deploy keys in a GitHub repository.",
+            [CreateCliRef("gh_repo_deploy_key_list")],
+            ["repo", "deploy-key", "list"],
+            [
+                jqArg,
+                jsonArg,
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhRepoEdit",
+            "Edit repository settings.",
+            [CreateCliRef("gh_repo_edit")],
+            ["repo", "edit"],
+            [
+                acceptVisibilityChangeConsequencesFlagArg,
+                addTopicValuesArg,
+                allowForkingFlagArg,
+                allowUpdateBranchFlagArg,
+                defaultBranchArg,
+                deleteBranchOnMergeFlagArg,
+                descriptionArg with { Comments = "Description of the repository" },
+                enableAdvancedSecurityFlagArg,
+                enableAutoMergeFlagArg,
+                enableDiscussionsFlagArg,
+                enableIssuesFlagArg,
+                enableMergeCommitFlagArg,
+                enableProjectsFlagArg,
+                enableRebaseMergeFlagArg,
+                enableSecretScanningFlagArg,
+                enableSecretScanningPushProtectionFlagArg,
+                enableSquashMergeFlagArg,
+                enableWikiFlagArg,
+                homepageArg,
+                removeTopicValuesArg,
+                squashMergeCommitMessageArg,
+                templateFlagArg,
+                visibilityArg with { Comments = "Change the visibility of the repository to {public,private,internal}" },
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoFork",
+            "Create a fork of a repository.",
+            [CreateCliRef("gh_repo_fork")],
+            ["repo", "fork"],
+            [
+                cloneFlagArg,
+                defaultBranchOnlyFlagArg,
+                forkNameArg,
+                orgArg with { Comments = "Create the fork in an organization" },
+                remoteFlagArg,
+                remoteNameArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoGitignoreList",
+            "List available repository gitignore templates.",
+            [CreateCliRef("gh_repo_gitignore_list")],
+            ["repo", "gitignore", "list"],
+            []
+        ),
+        new(
+            "GhRepoGitignoreView",
+            "View an available repository `.gitignore` template.",
+            [CreateCliRef("gh_repo_gitignore_view")],
+            ["repo", "gitignore", "view"],
+            [
+                new Arg("Template", "", "string", "The name of the template.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoLicenseList",
+            "List common repository licenses.",
+            [CreateCliRef("gh_repo_license_list")],
+            ["repo", "license", "list"],
+            []
+        ),
+        new(
+            "GhRepoLicenseView",
+            "View a specific repository license by license key or SPDX ID.",
+            [CreateCliRef("gh_repo_license_view")],
+            ["repo", "license", "view"],
+            [
+                webFlagArg with { Comments = "Open https://choosealicense.com/ in the browser" },
+                new Arg("LicenseKey", "", "string", "The license key or the SPDX ID.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoList",
+            "List repositories owned by a user or organization.",
+            [CreateCliRef("gh_repo_list")],
+            ["repo", "list"],
+            [
+                archivedFlagArg with { Comments = "Show only archived repositories" },
+                forkFlagArg,
+                jqArg,
+                jsonArg,
+                languageArg with { Comments = "Filter by primary coding language" },
+                limitNumberArg with { Comments = "Maximum number of repositories to list (default 30)" },
+                noArchivedFlagArg,
+                sourceFlagArg,
+                templateArg,
+                topicValuesArg,
+                visibilityArg with { Comments = "Filter by repository visibility: {public|private|internal}" },
+                new Arg("Owner", "", "string", "The owner of the repositories.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoReadDir",
+            "List the contents of a directory in a GitHub repository without cloning it.",
+            [CreateCliRef("gh_repo_read_dir")],
+            ["repo", "read-dir"],
+            [
+                jqArg,
+                jsonArg,
+                refArg,
+                repoArg,
+                templateArg,
+                new Arg("Path", "", "string", "The path in the repository.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoReadFile",
+            "Read the contents of a file in a GitHub repository without cloning it.",
+            [CreateCliRef("gh_repo_read_file")],
+            ["repo", "read-file"],
+            [
+                allowEscapeSequencesFlagArg,
+                clobberFlagArg with { Comments = "Overwrite the output path if it already exists" },
+                jqArg,
+                jsonArg,
+                outputArg,
+                refArg with { Comments = "The branch, tag, or commit to read from" },
+                repoArg,
+                templateArg,
+                new Arg("Path", "", "string", "The path in the repository.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoRename",
+            "Rename a GitHub repository.",
+            [CreateCliRef("gh_repo_rename")],
+            ["repo", "rename"],
+            [
+                repoArg,
+                yesFlagArg,
+                new Arg("NewName", "", "string", "The new repository name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoSetDefault",
+            "This command sets the default remote repository to use when querying the GitHub API for the locally cloned repository.",
+            [CreateCliRef("gh_repo_set_default")],
+            ["repo", "set-default"],
+            [
+                unsetFlagArg,
+                viewFlagArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoSync",
+            "Sync destination repository from source repository. Syncing uses the default branch of the source repository to update the matching branch on the destination repository so they are…",
+            [CreateCliRef("gh_repo_sync")],
+            ["repo", "sync"],
+            [
+                branchArg with { Comments = "Branch to sync (default [default branch])" },
+                forceFlagArg with { Comments = "Hard reset the branch of the destination repository to match the source repository" },
+                sourceArg,
+                new Arg("DestinationRepository", "", "string", "The destination repository to sync to.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoUnarchive",
+            "Unarchive a GitHub repository.",
+            [CreateCliRef("gh_repo_unarchive")],
+            ["repo", "unarchive"],
+            [
+                yesFlagArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRepoView",
+            "Display the description and the README of a GitHub repository.",
+            [CreateCliRef("gh_repo_view")],
+            ["repo", "view"],
+            [
+                branchArg with { Comments = "View a specific branch of the repository" },
+                jqArg,
+                jsonArg,
+                templateArg,
+                webFlagArg with { Comments = "Open a repository in the browser" },
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRulesetCheck",
+            "View information about GitHub rules that apply to a given branch.",
+            [CreateCliRef("gh_ruleset_check")],
+            ["ruleset", "check"],
+            [
+                defaultFlagArg,
+                webFlagArg with { Comments = "Open the branch rules page in a web browser" },
+                repoArg,
+                new Arg("BranchName", "", "string", "The branch to check the rulesets for.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRulesetList",
+            "List GitHub rulesets for a repository or organization.",
+            [CreateCliRef("gh_ruleset_list")],
+            ["ruleset", "list"],
+            [
+                limitNumberArg with { Comments = "Maximum number of rulesets to list (default 30)" },
+                orgArg with { Comments = "List organization-wide rulesets for the provided organization" },
+                parentsFlagArg,
+                webFlagArg with { Comments = "Open the list of rulesets in the web browser" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhRulesetView",
+            "View information about a GitHub ruleset.",
+            [CreateCliRef("gh_ruleset_view")],
+            ["ruleset", "view"],
+            [
+                orgArg with { Comments = "Organization name if the provided ID is an organization-level ruleset" },
+                parentsFlagArg,
+                webFlagArg with { Comments = "Open the ruleset in the browser" },
+                repoArg,
+                new Arg("RulesetId", "", "string", "The ID of the ruleset.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunCancel",
+            "Cancel a workflow run.",
+            [CreateCliRef("gh_run_cancel")],
+            ["run", "cancel"],
+            [
+                forceFlagArg with { Comments = "Force cancel a workflow run" },
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunDelete",
+            "Delete a workflow run.",
+            [CreateCliRef("gh_run_delete")],
+            ["run", "delete"],
+            [
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunDownload",
+            "Download artifacts generated by a GitHub Actions workflow run.",
+            [CreateCliRef("gh_run_download")],
+            ["run", "download"],
+            [
+                dirArg with { Comments = "The directory to download artifacts into (default \".\")" },
+                nameValuesArg,
+                patternValuesArg,
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunList",
+            "List recent workflow runs.",
+            [CreateCliRef("gh_run_list")],
+            ["run", "list"],
+            [
+                allFlagArg,
+                branchArg with { Comments = "Filter runs by branch" },
+                commitArg,
+                createdArg with { Comments = "Filter runs by the date it was created" },
+                eventArg,
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of runs to fetch (default 20)" },
+                statusArg,
+                templateArg,
+                userArg with { Comments = "Filter runs by user who triggered the run" },
+                workflowArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhRunRerun",
+            "Rerun an entire run, only failed jobs, or a specific job from a run.",
+            [CreateCliRef("gh_run_rerun")],
+            ["run", "rerun"],
+            [
+                debugFlagArg with { Comments = "Rerun with debug logging" },
+                failedFlagArg,
+                jobArg with { Comments = "Rerun a specific job ID from a run, including dependencies" },
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunView",
+            "View a summary of a workflow run.",
+            [CreateCliRef("gh_run_view")],
+            ["run", "view"],
+            [
+                attemptNumberArg,
+                exitStatusFlagArg with { Comments = "Exit with non-zero status if run failed" },
+                jobArg,
+                jqArg,
+                jsonArg,
+                logFlagArg with { Comments = "View full log for either a run or specific job" },
+                logFailedFlagArg,
+                templateArg,
+                verboseFlagArg,
+                webFlagArg with { Comments = "Open run in the browser" },
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhRunWatch",
+            "Watch a run until it completes, showing its progress.",
+            [CreateCliRef("gh_run_watch")],
+            ["run", "watch"],
+            [
+                compactFlagArg,
+                exitStatusFlagArg,
+                intervalNumberArg,
+                repoArg,
+                new Arg("RunId", "", "string", "The ID of the workflow run.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSearchCode",
+            "Search within code in GitHub repositories.",
+            [CreateCliRef("gh_search_code")],
+            ["search", "code"],
+            [
+                extensionArg,
+                filenameArg,
+                jqArg,
+                jsonArg,
+                languageArg with { Comments = "Filter results by language" },
+                limitNumberArg with { Comments = "Maximum number of code results to fetch (default 30)" },
+                matchValuesArg with { Comments = "Restrict search to file contents or file path: {file|path}" },
+                ownerValuesArg,
+                repoArg with { Comments = "Filter on repository, in OWNER/REPO format" },
+                sizeArg,
+                templateArg,
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSearchCommits",
+            "Search for commits on GitHub.",
+            [CreateCliRef("gh_search_commits")],
+            ["search", "commits"],
+            [
+                authorArg with { Comments = "Filter by author" },
+                authorDateArg,
+                authorEmailArg,
+                authorNameArg,
+                committerArg,
+                committerDateArg,
+                committerEmailArg,
+                committerNameArg,
+                hashArg,
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of commits to fetch (default 30)" },
+                mergeFlagArg,
+                orderArg with { Comments = "Order of commits returned, ignored unless '--sort' flag is specified: {asc|desc} (default \"desc\")" },
+                ownerValuesArg with { Comments = "Filter on repository owner" },
+                parentArg,
+                repoArg with { Comments = "Filter on repository, in OWNER/REPO format" },
+                sortArg with { Comments = "Sort fetched commits: {author-date|committer-date} (default \"best-match\")" },
+                templateArg,
+                treeArg,
+                visibilityValuesArg,
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSearchIssues",
+            "Search for issues on GitHub.",
+            [CreateCliRef("gh_search_issues")],
+            ["search", "issues"],
+            [
+                appArg,
+                archivedFlagArg,
+                assigneeArg,
+                authorArg,
+                closedArg,
+                commenterArg,
+                commentsNumberArg,
+                createdArg,
+                includePrsFlagArg,
+                interactionsNumberArg,
+                involvesArg,
+                jqArg,
+                jsonArg,
+                labelValuesArg with { Comments = "Filter on label" },
+                languageArg,
+                limitNumberArg with { Comments = "Maximum number of results to fetch (default 30)" },
+                lockedFlagArg,
+                matchValuesArg,
+                mentionsArg,
+                milestoneArg,
+                noAssigneeFlagArg,
+                noLabelFlagArg,
+                noMilestoneFlagArg,
+                noProjectFlagArg,
+                orderArg,
+                ownerValuesArg with { Comments = "Filter on repository owner" },
+                projectArg,
+                reactionsNumberArg,
+                repoArg with { Comments = "Filter on repository, in OWNER/REPO format" },
+                sortArg with { Comments = "Sort fetched results: {comments|created|interactions|reactions|reactions-+1|reactions--1|reactions-heart|reactions-smile|reactions-tada|reactions-thinking_face|updated} (default \"best-match\")" },
+                stateArg,
+                teamMentionsArg,
+                templateArg,
+                updatedArg,
+                visibilityValuesArg,
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSearchPrs",
+            "Search for pull requests on GitHub.",
+            [CreateCliRef("gh_search_prs")],
+            ["search", "prs"],
+            [
+                appArg,
+                archivedFlagArg,
+                assigneeArg,
+                authorArg,
+                baseArg with { Comments = "Filter on base branch name" },
+                checksArg,
+                closedArg,
+                commenterArg,
+                commentsNumberArg,
+                createdArg,
+                draftFlagArg with { Comments = "Filter based on draft state" },
+                headArg,
+                interactionsNumberArg,
+                involvesArg,
+                jqArg,
+                jsonArg,
+                labelValuesArg with { Comments = "Filter on label" },
+                languageArg,
+                limitNumberArg with { Comments = "Maximum number of results to fetch (default 30)" },
+                lockedFlagArg,
+                matchValuesArg,
+                mentionsArg,
+                mergedFlagArg,
+                mergedAtArg,
+                milestoneArg,
+                noAssigneeFlagArg,
+                noLabelFlagArg,
+                noMilestoneFlagArg,
+                noProjectFlagArg,
+                orderArg,
+                ownerValuesArg with { Comments = "Filter on repository owner" },
+                projectArg,
+                reactionsNumberArg,
+                repoArg with { Comments = "Filter on repository, in OWNER/REPO format" },
+                reviewArg,
+                reviewRequestedArg,
+                reviewedByArg,
+                sortArg with { Comments = "Sort fetched results: {comments|reactions|reactions-+1|reactions--1|reactions-smile|reactions-thinking_face|reactions-heart|reactions-tada|interactions|created|updated} (default \"best-match\")" },
+                stateArg,
+                teamMentionsArg,
+                templateArg,
+                updatedArg,
+                visibilityValuesArg,
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSearchRepos",
+            "Search for repositories on GitHub.",
+            [CreateCliRef("gh_search_repos")],
+            ["search", "repos"],
+            [
+                archivedFlagArg,
+                createdArg,
+                followersNumberArg,
+                forksNumberArg,
+                goodFirstIssuesNumberArg,
+                helpWantedIssuesNumberArg,
+                includeForksArg,
+                jqArg,
+                jsonArg,
+                languageArg,
+                licenseValuesArg,
+                limitNumberArg with { Comments = "Maximum number of repositories to fetch (default 30)" },
+                matchValuesArg with { Comments = "Restrict search to specific field of repository: {name|description|readme}" },
+                numberTopicsNumberArg,
+                orderArg with { Comments = "Order of repositories returned, ignored unless '--sort' flag is specified: {asc|desc} (default \"desc\")" },
+                ownerValuesArg,
+                sizeArg with { Comments = "Filter on a size range, in kilobytes" },
+                sortArg,
+                starsNumberArg,
+                templateArg,
+                topicValuesArg with { Comments = "Filter on topic" },
+                updatedArg,
+                visibilityValuesArg with { Comments = "Filter based on visibility: {public|private|internal}" },
+                webFlagArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSecretDelete",
+            "Delete a secret on one of the following levels:.",
+            [CreateCliRef("gh_secret_delete")],
+            ["secret", "delete"],
+            [
+                appArg with { Comments = "Delete a secret for a specific application: {actions|agents|codespaces|dependabot}" },
+                envArg with { Comments = "Delete a secret for an environment" },
+                orgArg with { Comments = "Delete a secret for an organization" },
+                userFlagArg with { Comments = "Delete a secret for your user" },
+                repoArg,
+                new Arg("SecretName", "", "string", "The name of the secret.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSecretList",
+            "List secrets on one of the following levels:.",
+            [CreateCliRef("gh_secret_list")],
+            ["secret", "list"],
+            [
+                appArg with { Comments = "List secrets for a specific application: {actions|agents|codespaces|dependabot}" },
+                envArg,
+                jqArg,
+                jsonArg,
+                orgArg with { Comments = "List secrets for an organization" },
+                templateArg,
+                userFlagArg with { Comments = "List a secret for your user" },
+                repoArg
+            ]
+        ),
+        new(
+            "GhSecretSet",
+            "Set a value for a secret on one of the following levels:.",
+            [CreateCliRef("gh_secret_set")],
+            ["secret", "set"],
+            [
+                appArg with { Comments = "Set the application for a secret: {actions|agents|codespaces|dependabot}" },
+                bodyArg with { Comments = "The value for the secret (reads from standard input if not specified)" },
+                envArg with { Comments = "Set deployment environment secret" },
+                envFileArg,
+                noReposSelectedFlagArg,
+                noStoreFlagArg,
+                orgArg with { Comments = "Set organization secret" },
+                reposValuesArg with { Comments = "List of repositories that can access an organization or user secret" },
+                userFlagArg,
+                visibilityArg with { Comments = "Set visibility for an organization secret: {all|private|selected} (default \"private\")" },
+                repoArg,
+                new Arg("SecretName", "", "string", "The name of the secret.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSkillInstall",
+            "Install agent skills from a GitHub repository or local directory into your local environment.",
+            [CreateCliRef("gh_skill_install")],
+            ["skill", "install"],
+            [
+                agentArg,
+                allFlagArg with { Comments = "Install all skills without prompting for skill selection" },
+                allowHiddenDirsFlagArg,
+                dirArg with { Comments = "Install to a custom directory (overrides --agent and --scope)" },
+                forceFlagArg with { Comments = "Overwrite existing skills without prompting" },
+                fromLocalFlagArg,
+                pinArg,
+                scopeArg with { Comments = "Installation scope: {project|user} (default \"project\")" },
+                upstreamFlagArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true },
+                new Arg("Skill", "", "string", "The skill to install, optionally pinned to a version as &lt;c&gt;skill[@version]&lt;/c&gt;.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSkillList",
+            "List installed agent skills across known agent host directories.",
+            [CreateCliRef("gh_skill_list")],
+            ["skill", "list"],
+            [
+                agentArg with { Comments = "Filter by target agent: {github-copilot|claude-code|cursor|codex|gemini-cli|antigravity|antigravity-cli|antigravity2.0|adal|amp|augment|bob|cline|codebuddy|command-code|continue|cortex|crush|deepagents|devin|droid|firebender|goose|grok|iflow-cli|junie|kilo|kimi-cli|kiro-cli|kode|mcpjam|mistral-vibe|mux|neovate|openclaw|opencode|openhands|pi|pochi|qoder|qwen-code|replit|roo|trae|trae-cn|universal|warp|zencoder}" },
+                dirArg,
+                jqArg,
+                jsonArg,
+                scopeArg,
+                templateArg
+            ]
+        ),
+        new(
+            "GhSkillPreview",
+            "Render a skill's `SKILL.md` content in the terminal. This fetches the skill file from the repository and displays it using the configured pager, without installing anything.",
+            [CreateCliRef("gh_skill_preview")],
+            ["skill", "preview"],
+            [
+                allowHiddenDirsFlagArg,
+                new Arg("Repository", "", "string", "The repository in the &lt;c&gt;[HOST/]OWNER/REPO&lt;/c&gt; format.") { IsProject = true },
+                new Arg("Skill", "", "string", "The skill to preview.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSkillPublish",
+            "Validate a local repository's skills against the Agent Skills specification and publish them by creating a GitHub release.",
+            [CreateCliRef("gh_skill_publish")],
+            ["skill", "publish"],
+            [
+                dryRunFlagArg with { Comments = "Validate without publishing" },
+                fixFlagArg,
+                tagArg with { Comments = "Version tag for the release (e.g. v1.0.0)" },
+                new Arg("Directory", "", "string", "The directory with the skills to publish.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSkillSearch",
+            "Search across all public GitHub repositories for skills matching a keyword.",
+            [CreateCliRef("gh_skill_search")],
+            ["skill", "search"],
+            [
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of results per page (default 15)" },
+                ownerArg with { Comments = "Filter results to a specific GitHub user or organization" },
+                pageNumberArg,
+                templateArg,
+                new Arg("Query", "", "string", "The search query.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSkillUpdate",
+            "Checks installed skills for available updates by comparing the local tree SHA (from `SKILL.md` frontmatter) against the remote repository.",
+            [CreateCliRef("gh_skill_update")],
+            ["skill", "update"],
+            [
+                allFlagArg with { Comments = "Update all skills without prompting" },
+                dirArg,
+                dryRunFlagArg with { Comments = "Report available updates without modifying files" },
+                forceFlagArg with { Comments = "Re-download even if already up to date" },
+                unpinFlagArg,
+                new Arg("Skills", "", "IEnumerable<string>", "The skills to update. All the installed skills are updated when nothing is specified.") { IsProject = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "GhSshKeyAdd",
+            "Add an SSH key to your GitHub account.",
+            [CreateCliRef("gh_ssh_key_add")],
+            ["ssh-key", "add"],
+            [
+                titleArg with { Comments = "Title for the new key" },
+                typeArg with { Comments = "Type of the ssh key: {authentication|signing} (default \"authentication\")" },
+                new Arg("KeyFile", "", "string", "The file with the key.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSshKeyDelete",
+            "Delete an SSH key from your GitHub account.",
+            [CreateCliRef("gh_ssh_key_delete")],
+            ["ssh-key", "delete"],
+            [
+                yesFlagArg,
+                new Arg("Id", "", "string", "The ID of the object.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhSshKeyList",
+            "Lists SSH keys in your GitHub account.",
+            [CreateCliRef("gh_ssh_key_list")],
+            ["ssh-key", "list"],
+            []
+        ),
+        new(
+            "GhStatus",
+            "The status command prints information about your work on GitHub across all the repositories you're subscribed to, including:.",
+            [CreateCliRef("gh_status")],
+            ["status"],
+            [
+                excludeValuesArg with { Comments = "Comma separated list of repos to exclude in owner/name format" },
+                orgArg with { Comments = "Report status within an organization" }
+            ]
+        ),
+        new(
+            "GhVariableDelete",
+            "Delete a variable on one of the following levels:.",
+            [CreateCliRef("gh_variable_delete")],
+            ["variable", "delete"],
+            [
+                envArg with { Comments = "Delete a variable for an environment" },
+                orgArg with { Comments = "Delete a variable for an organization" },
+                repoArg,
+                new Arg("VariableName", "", "string", "The name of the variable.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhVariableGet",
+            "Get a variable on one of the following levels:.",
+            [CreateCliRef("gh_variable_get")],
+            ["variable", "get"],
+            [
+                envArg with { Comments = "Get a variable for an environment" },
+                jqArg,
+                jsonArg,
+                orgArg with { Comments = "Get a variable for an organization" },
+                templateArg,
+                repoArg,
+                new Arg("VariableName", "", "string", "The name of the variable.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhVariableList",
+            "List variables on one of the following levels:.",
+            [CreateCliRef("gh_variable_list")],
+            ["variable", "list"],
+            [
+                envArg with { Comments = "List variables for an environment" },
+                jqArg,
+                jsonArg,
+                orgArg with { Comments = "List variables for an organization" },
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhVariableSet",
+            "Set a value for a variable on one of the following levels:.",
+            [CreateCliRef("gh_variable_set")],
+            ["variable", "set"],
+            [
+                bodyArg with { Comments = "The value for the variable (reads from standard input if not specified)" },
+                envArg with { Comments = "Set deployment environment variable" },
+                envFileArg with { Comments = "Load variable names and values from a dotenv-formatted file" },
+                orgArg with { Comments = "Set organization variable" },
+                reposValuesArg,
+                visibilityArg with { Comments = "Set visibility for an organization variable: {all|private|selected} (default \"private\")" },
+                repoArg,
+                new Arg("VariableName", "", "string", "The name of the variable.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhWorkflowDisable",
+            "Disable a workflow, preventing it from running or showing up when listing workflows.",
+            [CreateCliRef("gh_workflow_disable")],
+            ["workflow", "disable"],
+            [
+                repoArg,
+                new Arg("WorkflowId", "", "string", "The workflow ID or name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhWorkflowEnable",
+            "Enable a workflow, allowing it to be run and show up when listing workflows.",
+            [CreateCliRef("gh_workflow_enable")],
+            ["workflow", "enable"],
+            [
+                repoArg,
+                new Arg("WorkflowId", "", "string", "The workflow ID or name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhWorkflowList",
+            "List workflow files, hiding disabled workflows by default.",
+            [CreateCliRef("gh_workflow_list")],
+            ["workflow", "list"],
+            [
+                allFlagArg,
+                jqArg,
+                jsonArg,
+                limitNumberArg with { Comments = "Maximum number of workflows to fetch (default 50)" },
+                templateArg,
+                repoArg
+            ]
+        ),
+        new(
+            "GhWorkflowRun",
+            "Create a `workflow_dispatch` event for a given workflow.",
+            [CreateCliRef("gh_workflow_run")],
+            ["workflow", "run"],
+            [
+                fieldArg with { Comments = "Add a string parameter in key=value format, respecting @ syntax (see \"gh help api\")." },
+                jsonFlagArg,
+                rawFieldArg,
+                refArg with { Comments = "Branch or tag name which contains the version of the workflow file you'd like to run" },
+                repoArg,
+                new Arg("WorkflowId", "", "string", "The workflow ID or name.") { IsProject = true }
+            ]
+        ),
+        new(
+            "GhWorkflowView",
+            "View the summary of a workflow.",
+            [CreateCliRef("gh_workflow_view")],
+            ["workflow", "view"],
+            [
+                refArg with { Comments = "The branch or tag name which contains the version of the workflow file you'd like to view" },
+                webFlagArg with { Comments = "Open workflow in the browser" },
+                yamlFlagArg,
+                repoArg,
+                new Arg("WorkflowId", "", "string", "The workflow ID, name or file name.") { IsProject = true }
+            ]
+        ),
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They follow the options, so the arguments that are not modelled explicitly, and the <c>--</c> separator before the flags of a nested tool, can be passed here.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in orderedArgs.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in orderedArgs.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        var ownArgs = args.Where(i => !i.IsProject).ToArray();
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        var collections = ownArgs.Where(i => i.IsCollection).ToArray();
+        var values = ownArgs.Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = ownArgs.Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+#>
+
+        // The arguments that are not modelled explicitly, including the "--" separator.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+    }
+#>
