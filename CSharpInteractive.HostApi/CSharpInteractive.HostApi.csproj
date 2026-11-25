@@ -58,6 +58,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>DockerCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="GitCommands.tt">
+            <LastGenOutput>GitCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="GitCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>GitCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

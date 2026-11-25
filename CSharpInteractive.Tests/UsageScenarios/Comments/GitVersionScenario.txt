@@ -1,0 +1,13 @@
+using HostApi;
+
+// Prints the installed git version
+new GitVersion()
+    .Run().EnsureSuccess();
+
+// Any git command that has no typed command line runs through GitCustom,
+// for example the current branch name
+var branch = "";
+new GitCustom("rev-parse", "--abbrev-ref", "HEAD")
+    .Run(o => branch = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The current branch is {branch}");

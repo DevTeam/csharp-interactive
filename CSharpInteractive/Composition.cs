@@ -111,6 +111,7 @@ internal partial class Composition
             .Transient<FilePathResolver, StartInfoFactory, ReliableBuildContext, ProcessMonitor, ProcessManager>()
             .Bind<IDotNetEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<DotNetEnvironment>()
             .Bind<IDockerEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<DockerEnvironment>()
+            .Bind<IGitEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<GitEnvironment>()
             .Bind<INuGetEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<NuGetEnvironment>()
             .PerBlock<VerbosityLevelSettingDescription>(typeof(VerbosityLevel))
             .PerBlock<CustomMessagesProcessor>(CustomTag)
@@ -133,7 +134,7 @@ internal partial class Composition
             .Singleton<Log<TT>, Properties>(BaseTag, AnsiTag)
             .Singleton<TeamCityLog<TT>, TeamCityProperties, TeamCityInOut>(TeamCityTag)
             .Singleton<Root, Console, CISettings, ExitTracker, CISpecific<TT>, Settings, Info, ConsoleSource
-                , Statistics, TargetFrameworkMonikerParser, DockerSettings, ProcessOutputWriter, BuildMessageLogWriter
+                , Statistics, TargetFrameworkMonikerParser, DockerSettings, GitSettings, ProcessOutputWriter, BuildMessageLogWriter
                 , MessageIndicesReader, MessagesReader, PathResolverContext, ProcessInFlowRunner>()
             // Public services
             .Singleton((ITeamCityServiceMessages teamCityServiceMessages, IConsole console)

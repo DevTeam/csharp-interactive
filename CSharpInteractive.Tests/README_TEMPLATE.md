@@ -104,6 +104,9 @@
   - [Working with development certificates](#working-with-development-certificates)
   - [Running C# script](#running-c#-script)
   - [Shutting down build servers](#shutting-down-build-servers)
+- Git CLI
+  - [Committing the changes](#committing-the-changes)
+  - [Getting the version and running a custom command](#getting-the-version-and-running-a-custom-command)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -1417,6 +1420,64 @@ using HostApi;
 // Shuts down all build servers that are started from dotnet.
 new DotNetBuildServerShutdown()
     .Run().EnsureSuccess();
+```
+
+## Git CLI
+
+### Committing the changes
+
+``` CSharp
+using HostApi;
+
+// Creates a repository in the current directory
+new GitInit()
+    .WithInitialBranch("main")
+    .Run().EnsureSuccess();
+
+// Sets the committer identity for this repository
+new GitConfig()
+    .WithName("user.name")
+    .WithValue("John Doe")
+    .Run().EnsureSuccess();
+
+new GitConfig()
+    .WithName("user.email")
+    .WithValue("john.doe@example.com")
+    .Run().EnsureSuccess();
+
+// Stages all the changes, including the new files
+new GitAdd()
+    .WithAll(true)
+    .Run().EnsureSuccess();
+
+// Commits the staged changes
+new GitCommit()
+    .WithMessages("Initial commit")
+    .Run().EnsureSuccess();
+
+// Shows the last commit in a compact form
+new GitLog()
+    .WithOneline(true)
+    .WithMaxCount(1)
+    .Run().EnsureSuccess();
+```
+
+### Getting the version and running a custom command
+
+``` CSharp
+using HostApi;
+
+// Prints the installed git version
+new GitVersion()
+    .Run().EnsureSuccess();
+
+// Any git command that has no typed command line runs through GitCustom,
+// for example the current branch name
+var branch = "";
+new GitCustom("rev-parse", "--abbrev-ref", "HEAD")
+    .Run(o => branch = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The current branch is {branch}");
 ```
 
 ## TeamCity API

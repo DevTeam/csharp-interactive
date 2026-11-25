@@ -1,0 +1,33 @@
+using HostApi;
+
+// Creates a repository in the current directory
+new GitInit()
+    .WithInitialBranch("main")
+    .Run().EnsureSuccess();
+
+// Sets the committer identity for this repository
+new GitConfig()
+    .WithName("user.name")
+    .WithValue("John Doe")
+    .Run().EnsureSuccess();
+
+new GitConfig()
+    .WithName("user.email")
+    .WithValue("john.doe@example.com")
+    .Run().EnsureSuccess();
+
+// Stages all the changes, including the new files
+new GitAdd()
+    .WithAll(true)
+    .Run().EnsureSuccess();
+
+// Commits the staged changes
+new GitCommit()
+    .WithMessages("Initial commit")
+    .Run().EnsureSuccess();
+
+// Shows the last commit in a compact form
+new GitLog()
+    .WithOneline(true)
+    .WithMaxCount(1)
+    .Run().EnsureSuccess();
