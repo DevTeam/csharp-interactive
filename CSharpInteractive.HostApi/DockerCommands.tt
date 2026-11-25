@@ -1,4 +1,4 @@
-﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Linq" #>
 <#@ import namespace="System.Collections.Generic" #>
 <#@ import namespace="System.IO" #>
 <#@ import namespace="System.Xml" #>
@@ -800,7 +800,740 @@ using Internal;
         )
     };
 
-    foreach (var command in commands)
+    // The options of the docker compose CLI. They are accepted before the compose subcommand only,
+    // so they are rendered before it.
+    var composeProjectFilesArg = new Arg("ProjectFiles", "--file", "IEnumerable<string>", "An alternate compose file or several files to use. The default is <c>compose.yaml</c> in the project directory.") { IsCollection = true, IsGlobal = true };
+    var composeProjectNameArg = new Arg("ProjectName", "--project-name", "string", "The project name. The default is the base name of the project directory.") { IsGlobal = true };
+    var composeProjectDirectoryArg = new Arg("ProjectDirectory", "--project-directory", "string", "An alternate working directory. The default is the path of the first specified compose file.") { IsGlobal = true };
+    var composeEnvFilesArg = envFileArg with { IsGlobal = true };
+    var composeProfilesArg = new Arg("Profiles", "--profile", "IEnumerable<string>", "A profile to enable.") { IsCollection = true, IsGlobal = true };
+    var composeAnsiArg = new Arg("Ansi", "--ansi", "string", "When to print ANSI control characters: <c>never</c>, <c>always</c> or <c>auto</c>, which is the default.") { IsGlobal = true };
+    var composeProgressArg = new Arg("Progress", "--progress", "string", "The type of the progress output: <c>auto</c>, which is the default, <c>tty</c>, <c>plain</c>, <c>json</c> or <c>quiet</c>.") { IsGlobal = true };
+    var composeParallelArg = new Arg("Parallel", "--parallel", "int?", "The maximum parallelism, or <c>-1</c> for unlimited, which is the default.") { IsGlobal = true };
+    var composeCompatibilityArg = new Arg("Compatibility", "--compatibility", "bool?", "Run compose in the backward compatibility mode.") { IsGlobal = true };
+    var composeDryRunArg = new Arg("DryRun", "--dry-run", "bool?", "Execute the command in the dry run mode.") { IsGlobal = true };
+    var composeAllResourcesArg = new Arg("AllResources", "--all-resources", "bool?", "Include all the resources, even those not used by the services.") { IsGlobal = true };
+    var composeAllGlobalArgs = new[]
+    {
+        composeProjectFilesArg,
+        composeProjectNameArg,
+        composeProjectDirectoryArg,
+        composeEnvFilesArg,
+        composeProfilesArg,
+        composeAnsiArg,
+        composeProgressArg,
+        composeParallelArg,
+        composeCompatibilityArg,
+        composeDryRunArg,
+        composeAllResourcesArg
+    };
+
+    Arg[] ComposeArgs(params Arg[] args) => composeAllGlobalArgs.Concat(args).ToArray();
+
+    // The arguments shared by the docker compose commands
+    var composeServiceArg = new Arg("Service", "", "string", "The service name.") { IsProject = true };
+    var composeServicesArg = new Arg("Services", "", "IEnumerable<string>", "The service names.") { IsProject = true, IsCollection = true };
+    var composeCommandLineArg = new Arg("CommandLine", "", "ICommandLine?", "The command to run in the service container.") { IsProject = true, AddArgOverride = "if (commandToRun is not null)\n        {\n            cmd = cmd.AddNotEmptyArgs(commandToRun.ExecutablePath);\n            cmd = cmd.AddArgs(commandToRun.Args.ToArray());\n        }" };
+    var composeCommandPrelude = new[] { "var commandToRun = CommandLine?.GetStartInfo(host);" };
+    var composeIndexArg = new Arg("Index", "--index", "int?", "The index of the container if the service has several replicas.");
+    var composeNoDepsArg = new Arg("NoDeps", "--no-deps", "bool?", "Don't start the linked services.");
+    var composeRemoveOrphansArg = new Arg("RemoveOrphans", "--remove-orphans", "bool?", "Remove the containers of the services that are not defined in the compose file.");
+    var composeTimeoutArg = timeoutArg with { Comments = "The shutdown timeout in seconds." };
+    var composeQuietPullArg = new Arg("QuietPull", "--quiet-pull", "bool?", "Pull without printing the progress information.");
+    var composePullQuietArg = new Arg("Quiet", "--quiet", "bool?", "Pull without printing the progress information.");
+    var composeYesArg = new Arg("Yes", "--yes", "bool?", "Assume yes as the answer to all the prompts and run non-interactively.");
+    var composePullArg = new Arg("Pull", "--pull", "string", "Pull the image before running: <c>always</c>, <c>missing</c> or <c>never</c>. The default is the pull policy of the service.");
+    var composeScalesArg = new Arg("Scales", "--scale", "IEnumerable<string>", "Scale a service to a number of instances in the format <c>SERVICE=NUM</c>. Overrides the scale setting of the compose file.") { IsCollection = true };
+    var composeFormatArg = formatArg with { Comments = "Format the output using a custom template: <c>table</c> (the default), <c>json</c>, <c>TEMPLATE</c> or <c>table TEMPLATE</c>. Refer to <a href=\"https://docs.docker.com/go/formatting/\">formatting the output</a> for details." };
+    var composeDisplayServicesArg = new Arg("DisplayServices", "--services", "bool?", "Print only the service names, one per line.");
+
+    var composeCommands = new Command[]
+    {
+        new(
+            "DockerComposeAttach",
+            "Attaches the local standard input, output and error streams to a running service container.",
+            [
+                paraStart,
+                "The <c>docker compose attach</c> command attaches the local standard input, output and error streams to a running container of the service.",
+                paraFinish,
+                CreateCliRef("compose/attach")
+            ],
+            ["compose", "attach"],
+            ComposeArgs(
+                composeServiceArg,
+                detachKeysArg with { Comments = "Override the key sequence for detaching from a container." },
+                composeIndexArg,
+                new Arg("NoStdin", "--no-stdin", "bool?", "Do not attach the standard input."),
+                new Arg("SigProxy", "--sig-proxy", "bool?", "Proxy all the received signals to the process. The default is <c>true</c>.")
+            )
+        ),
+        new(
+            "DockerComposeBridgeConvert",
+            "Converts the compose files to Kubernetes manifests, Helm charts or another model.",
+            [
+                paraStart,
+                "The <c>docker compose bridge convert</c> command converts the compose model to another model with a transformation, for example to the Kubernetes manifests or the Helm charts.",
+                paraFinish,
+                CreateCliRef("compose/bridge/convert")
+            ],
+            ["compose", "bridge", "convert"],
+            ComposeArgs(
+                new Arg("Output", "--output", "string", "The output directory for the Kubernetes resources. The default is <c>out</c>."),
+                new Arg("Templates", "--templates", "string", "The directory containing the transformation templates."),
+                new Arg("Transformations", "--transformation", "IEnumerable<string>", "The transformation to apply to the compose model. The default is <c>docker/compose-bridge-kubernetes</c>.") { IsCollection = true },
+                new Arg("Yes", "--yes", "bool?", "Assume yes as the answer to the output directory overwrite prompt.")
+            )
+        ),
+        new(
+            "DockerComposeBuild",
+            "Builds or rebuilds the service images.",
+            [
+                paraStart,
+                "The <c>docker compose build</c> command builds or rebuilds the images of the services.",
+                paraFinish,
+                CreateCliRef("compose/build")
+            ],
+            ["compose", "build"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("BuildArgs", "--build-arg", "IEnumerable<string>", "Set the build-time variables for the services.") { IsCollection = true },
+                new Arg("Builder", "--builder", "string", "Set the builder to use."),
+                new Arg("Check", "--check", "bool?", "Check the build configuration."),
+                new Arg("Memory", "--memory", "string", "Set the memory limit for the build container, for example <c>512m</c>. Not supported by BuildKit."),
+                new Arg("NoCache", "--no-cache", "bool?", "Do not use the cache when building the image."),
+                new Arg("Print", "--print", "bool?", "Print the equivalent bake file."),
+                new Arg("Provenance", "--provenance", "string", "Add a provenance attestation."),
+                new Arg("Pull", "--pull", "bool?", "Always attempt to pull a newer version of the image."),
+                new Arg("Push", "--push", "bool?", "Push the service images."),
+                new Arg("Quiet", "--quiet", "bool?", "Suppress the build output."),
+                new Arg("Sbom", "--sbom", "string", "Add a SBOM attestation."),
+                new Arg("Ssh", "--ssh", "string", "Set the SSH authentications used when building the service images. Use <c>default</c> for the default SSH agent."),
+                new Arg("WithDependencies", "--with-dependencies", "bool?", "Also build the dependencies transitively.")
+            )
+        ),
+        new(
+            "DockerComposeCommit",
+            "Creates a new image from the changes of a service container.",
+            [
+                paraStart,
+                "The <c>docker compose commit</c> command creates a new image from the changes of a container of the service.",
+                paraFinish,
+                CreateCliRef("compose/commit")
+            ],
+            ["compose", "commit"],
+            ComposeArgs(
+                composeServiceArg,
+                new Arg("Repository", "", "string", "The repository and the tag of the created image, in the format <c>REPOSITORY[:TAG]</c>.") { IsProject = true },
+                new Arg("Author", "--author", "string", "The author of the created image, for example <c>John Hannibal Smith &lt;hannibal@a-team.com&gt;</c>."),
+                new Arg("Changes", "--change", "IEnumerable<string>", "Apply a Dockerfile instruction to the created image.") { IsCollection = true },
+                composeIndexArg,
+                new Arg("Message", "--message", "string", "The commit message."),
+                new Arg("Pause", "--pause", "bool?", "Pause the container during the commit. The default is <c>true</c>.")
+            )
+        ),
+        new(
+            "DockerComposeConfig",
+            "Parses, resolves and renders the compose file in the canonical format.",
+            [
+                paraStart,
+                "The <c>docker compose config</c> command parses the compose file, resolves the environment and renders the model in the canonical format. Use it to validate the compose file in a CI pipeline.",
+                paraFinish,
+                CreateCliRef("compose/config")
+            ],
+            ["compose", "config"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Environment", "--environment", "bool?", "Print the environment used for the interpolation."),
+                new Arg("Format", "--format", "string", "The output format: <c>yaml</c> or <c>json</c>."),
+                new Arg("Hash", "--hash", "string", "Print the service config hash of the specified service, one per line."),
+                new Arg("Images", "--images", "bool?", "Print the image names, one per line."),
+                new Arg("LockImageDigests", "--lock-image-digests", "bool?", "Produce an override file with the image digests."),
+                new Arg("Models", "--models", "bool?", "Print the model names, one per line."),
+                new Arg("Networks", "--networks", "bool?", "Print the network names, one per line."),
+                new Arg("NoConsistency", "--no-consistency", "bool?", "Do not check the model consistency. The output may be an invalid compose output."),
+                new Arg("NoEnvResolution", "--no-env-resolution", "bool?", "Do not resolve the service env files."),
+                new Arg("NoInterpolate", "--no-interpolate", "bool?", "Do not interpolate the environment variables."),
+                new Arg("NoNormalize", "--no-normalize", "bool?", "Do not normalize the compose model."),
+                new Arg("NoPathResolution", "--no-path-resolution", "bool?", "Do not resolve the file paths."),
+                new Arg("Output", "--output", "string", "Save the result to the file instead of the standard output."),
+                new Arg("PrintProfiles", "--profiles", "bool?", "Print the profile names, one per line."),
+                new Arg("Quiet", "--quiet", "bool?", "Only validate the configuration without printing anything."),
+                new Arg("ResolveImageDigests", "--resolve-image-digests", "bool?", "Pin the image tags to the digests."),
+                composeDisplayServicesArg,
+                new Arg("Variables", "--variables", "bool?", "Print the model variables and their default values."),
+                new Arg("DisplayVolumes", "--volumes", "bool?", "Print the volume names, one per line.")
+            )
+        ),
+        new(
+            "DockerComposeCopy",
+            "Copies files and folders between a service container and the local file system.",
+            [
+                paraStart,
+                "The <c>docker compose cp</c> command copies files and folders between a container of the service and the local file system. One of the paths is prefixed with the service name and a colon.",
+                paraFinish,
+                CreateCliRef("compose/cp")
+            ],
+            ["compose", "cp"],
+            ComposeArgs(
+                new Arg("Source", "", "string", "The source path, either <c>SERVICE:SRC_PATH</c> or <c>SRC_PATH</c>, or <c>-</c> for the standard input.") { IsProject = true },
+                new Arg("Destination", "", "string", "The destination path, either <c>DEST_PATH</c> or <c>SERVICE:DEST_PATH</c>, or <c>-</c> for the standard output.") { IsProject = true },
+                new Arg("All", "--all", "bool?", "Include the containers created by the run command."),
+                new Arg("Archive", "--archive", "bool?", "The archive mode: copy all the uid and gid information."),
+                new Arg("FollowLink", "--follow-link", "bool?", "Always follow the symbol links in the source path."),
+                composeIndexArg
+            )
+        ),
+        new(
+            "DockerComposeCreate",
+            "Creates the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose create</c> command creates the containers of the services without starting them.",
+                paraFinish,
+                CreateCliRef("compose/create")
+            ],
+            ["compose", "create"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Build", "--build", "bool?", "Build the images before creating the containers."),
+                new Arg("ForceRecreate", "--force-recreate", "bool?", "Recreate the containers even if their configuration and image have not changed."),
+                new Arg("NoBuild", "--no-build", "bool?", "Do not build an image, even if it is the policy."),
+                new Arg("NoRecreate", "--no-recreate", "bool?", "Do not recreate the containers that already exist. Incompatible with <c>--force-recreate</c>."),
+                new Arg("Pull", "--pull", "string", "Pull the image before creating the containers: <c>always</c>, <c>missing</c>, <c>never</c> or <c>build</c>. The default is the pull policy of the service."),
+                composeQuietPullArg,
+                composeRemoveOrphansArg,
+                composeScalesArg,
+                composeYesArg
+            )
+        ),
+        new(
+            "DockerComposeDown",
+            "Stops and removes the service containers and networks.",
+            [
+                paraStart,
+                "The <c>docker compose down</c> command stops the containers of the services and removes the containers and the networks created by the <c>docker compose up</c> command.",
+                paraFinish,
+                CreateCliRef("compose/down")
+            ],
+            ["compose", "down"],
+            ComposeArgs(
+                composeServicesArg,
+                composeRemoveOrphansArg,
+                new Arg("Rmi", "--rmi", "string", "Remove the images used by the services: <c>local</c> for the images without a custom tag, or <c>all</c>."),
+                composeTimeoutArg,
+                new Arg("Volumes", "--volumes", "bool?", "Remove the named volumes declared in the volumes section of the compose file and the anonymous volumes attached to the containers.")
+            )
+        ),
+        new(
+            "DockerComposeEvents",
+            "Receives the real-time events from the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose events</c> command streams the events of the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/events")
+            ],
+            ["compose", "events"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Json", "--json", "bool?", "Output the events as a stream of JSON objects."),
+                sinceArg,
+                untilArg
+            )
+        ),
+        new(
+            "DockerComposeExec",
+            "Executes a command in a running service container.",
+            [
+                paraStart,
+                "The <c>docker compose exec</c> command runs a command in a running container of the service.",
+                paraFinish,
+                CreateCliRef("compose/exec")
+            ],
+            ["compose", "exec"],
+            ComposeArgs(
+                composeServiceArg,
+                composeCommandLineArg,
+                new Arg("Detach", "--detach", "bool?", "Detached mode: run the command in the background."),
+                new Arg("Env", "--env", "IEnumerable<string>", "Set the environment variables.") { IsCollection = true },
+                composeIndexArg,
+                new Arg("NoTty", "--no-tty", "bool?", "Disable the pseudo-TTY allocation. By default the command allocates a TTY."),
+                new Arg("Privileged", "--privileged", "bool?", "Give the extended privileges to the process."),
+                new Arg("User", "--user", "string", "Run the command as this user."),
+                new Arg("Workdir", "--workdir", "string", "The working directory for the command.")
+            ),
+            composeCommandPrelude
+        ),
+        new(
+            "DockerComposeExport",
+            "Exports the file system of a service container as a tar archive.",
+            [
+                paraStart,
+                "The <c>docker compose export</c> command exports the file system of a container of the service as a tar archive.",
+                paraFinish,
+                CreateCliRef("compose/export")
+            ],
+            ["compose", "export"],
+            ComposeArgs(
+                composeServiceArg,
+                composeIndexArg,
+                new Arg("Output", "--output", "string", "Write the archive to the file instead of the standard output.")
+            )
+        ),
+        new(
+            "DockerComposeImages",
+            "Lists the images used by the created containers.",
+            [
+                paraStart,
+                "The <c>docker compose images</c> command lists the images used by the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/images")
+            ],
+            ["compose", "images"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Format", "--format", "string", "The output format: <c>table</c>, which is the default, or <c>json</c>."),
+                new Arg("Quiet", "--quiet", "bool?", "Only display the image IDs.")
+            )
+        ),
+        new(
+            "DockerComposeKill",
+            "Forces the service containers to stop.",
+            [
+                paraStart,
+                "The <c>docker compose kill</c> command forces the containers of the services to stop.",
+                paraFinish,
+                CreateCliRef("compose/kill")
+            ],
+            ["compose", "kill"],
+            ComposeArgs(
+                composeServicesArg,
+                composeRemoveOrphansArg,
+                signalArg with { Comments = "The signal to send to the container. The default is <c>SIGKILL</c>." }
+            )
+        ),
+        new(
+            "DockerComposeLogs",
+            "Shows the output of the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose logs</c> command shows the output of the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/logs")
+            ],
+            ["compose", "logs"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Follow", "--follow", "bool?", "Follow the log output."),
+                composeIndexArg,
+                new Arg("NoColor", "--no-color", "bool?", "Produce the monochrome output."),
+                new Arg("NoLogPrefix", "--no-log-prefix", "bool?", "Do not print the prefix in the logs."),
+                sinceArg,
+                new Arg("Tail", "--tail", "string", "The number of lines to show from the end of the logs of each container. The default is <c>all</c>."),
+                new Arg("Timestamps", "--timestamps", "bool?", "Show the timestamps."),
+                untilArg
+            )
+        ),
+        new(
+            "DockerComposeList",
+            "Lists the running compose projects.",
+            [
+                paraStart,
+                "The <c>docker compose ls</c> command lists the running compose projects.",
+                paraFinish,
+                CreateCliRef("compose/ls")
+            ],
+            ["compose", "ls"],
+            ComposeArgs(
+                new Arg("All", "--all", "bool?", "Show the stopped compose projects as well."),
+                new Arg("Filter", "--filter", "string", "Filter the output based on the conditions provided."),
+                new Arg("Format", "--format", "string", "The output format: <c>table</c>, which is the default, or <c>json</c>."),
+                new Arg("Quiet", "--quiet", "bool?", "Only display the project names.")
+            )
+        ),
+        new(
+            "DockerComposePause",
+            "Pauses the services.",
+            [
+                paraStart,
+                "The <c>docker compose pause</c> command pauses the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/pause")
+            ],
+            ["compose", "pause"],
+            ComposeArgs()
+        ),
+        new(
+            "DockerComposePort",
+            "Lists the port mappings or prints the public port for a specific mapping of the service.",
+            [
+                paraStart,
+                "The <c>docker compose port</c> command lists the port mappings of the service container or prints the public port for the specific private port.",
+                paraFinish,
+                CreateCliRef("compose/port")
+            ],
+            ["compose", "port"],
+            ComposeArgs(
+                composeServiceArg,
+                new Arg("PrivatePort", "", "string", "The private port of the service container.") { IsProject = true },
+                composeIndexArg,
+                new Arg("Protocol", "--protocol", "string", "The protocol: <c>tcp</c>, which is the default, or <c>udp</c>.")
+            )
+        ),
+        new(
+            "DockerComposePs",
+            "Lists the containers of the compose project.",
+            [
+                paraStart,
+                "The <c>docker compose ps</c> command lists the containers of the compose project.",
+                paraFinish,
+                CreateCliRef("compose/ps")
+            ],
+            ["compose", "ps"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("All", "--all", "bool?", "Show all the stopped containers, including those created by the run command."),
+                new Arg("Filter", "--filter", "string", "Filter the services by a property. The supported filter is <c>status</c>."),
+                composeFormatArg,
+                noTruncArg,
+                new Arg("Orphans", "--orphans", "bool?", "Include the orphaned services that are not declared by the project. The default is <c>true</c>."),
+                new Arg("Quiet", "--quiet", "bool?", "Only display the container IDs."),
+                composeDisplayServicesArg,
+                new Arg("Status", "--status", "IEnumerable<string>", "Filter the services by status: <c>paused</c>, <c>restarting</c>, <c>removing</c>, <c>running</c>, <c>dead</c>, <c>created</c> or <c>exited</c>.") { IsCollection = true }
+            )
+        ),
+        new(
+            "DockerComposePublish",
+            "Publishes the compose application as an OCI artifact.",
+            [
+                paraStart,
+                "The <c>docker compose publish</c> command publishes the compose application as an OCI artifact to the registry.",
+                paraFinish,
+                CreateCliRef("compose/publish")
+            ],
+            ["compose", "publish"],
+            ComposeArgs(
+                new Arg("Repository", "", "string", "The repository and the tag of the published artifact, in the format <c>REPOSITORY[:TAG]</c>.") { IsProject = true },
+                new Arg("App", "--app", "bool?", "Publish the compose application including the referenced images."),
+                new Arg("OciVersion", "--oci-version", "string", "The OCI image or artifact specification version. It is determined automatically by default."),
+                new Arg("ResolveImageDigests", "--resolve-image-digests", "bool?", "Pin the image tags to the digests."),
+                new Arg("WithEnv", "--with-env", "bool?", "Include the environment variables in the published OCI artifact."),
+                composeYesArg
+            )
+        ),
+        new(
+            "DockerComposePull",
+            "Pulls the service images.",
+            [
+                paraStart,
+                "The <c>docker compose pull</c> command pulls the images of the services.",
+                paraFinish,
+                CreateCliRef("compose/pull")
+            ],
+            ["compose", "pull"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("IgnoreBuildable", "--ignore-buildable", "bool?", "Ignore the images that can be built."),
+                new Arg("IgnorePullFailures", "--ignore-pull-failures", "bool?", "Pull what it can and ignore the images with the pull failures."),
+                new Arg("IncludeDeps", "--include-deps", "bool?", "Also pull the services declared as dependencies."),
+                new Arg("Policy", "--policy", "string", "Apply the pull policy: <c>missing</c> or <c>always</c>."),
+                composePullQuietArg
+            )
+        ),
+        new(
+            "DockerComposePush",
+            "Pushes the service images.",
+            [
+                paraStart,
+                "The <c>docker compose push</c> command pushes the images of the services to the registries.",
+                paraFinish,
+                CreateCliRef("compose/push")
+            ],
+            ["compose", "push"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("IgnoreMissing", "--ignore-missing", "bool?", "Skip the images that are not available locally instead of failing to push them."),
+                new Arg("IncludeDeps", "--include-deps", "bool?", "Also push the images of the services declared as dependencies."),
+                new Arg("Quiet", "--quiet", "bool?", "Push without printing the progress information.")
+            )
+        ),
+        new(
+            "DockerComposeRestart",
+            "Restarts the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose restart</c> command restarts the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/restart")
+            ],
+            ["compose", "restart"],
+            ComposeArgs(
+                composeServicesArg,
+                composeNoDepsArg,
+                composeTimeoutArg
+            )
+        ),
+        new(
+            "DockerComposeRemove",
+            "Removes the stopped service containers.",
+            [
+                paraStart,
+                "The <c>docker compose rm</c> command removes the stopped containers of the services. The anonymous volumes attached to the containers are not removed by default.",
+                paraFinish,
+                CreateCliRef("compose/rm")
+            ],
+            ["compose", "rm"],
+            ComposeArgs(
+                composeServicesArg,
+                forceArg with { Comments = "Do not ask to confirm the removal." },
+                new Arg("Stop", "--stop", "bool?", "Stop the containers, if required, before removing them."),
+                new Arg("Volumes", "--volumes", "bool?", "Remove any anonymous volumes attached to the containers.")
+            )
+        ),
+        new(
+            "DockerComposeRun",
+            "Runs a one-off command on a service.",
+            [
+                paraStart,
+                "The <c>docker compose run</c> command runs a one-off command in a new container of the service.",
+                paraFinish,
+                CreateCliRef("compose/run")
+            ],
+            ["compose", "run"],
+            ComposeArgs(
+                composeServiceArg,
+                composeCommandLineArg,
+                new Arg("Build", "--build", "bool?", "Build the image before starting the container."),
+                new Arg("CapAdd", "--cap-add", "IEnumerable<string>", "Add the Linux capabilities.") { IsCollection = true },
+                new Arg("CapDrop", "--cap-drop", "IEnumerable<string>", "Drop the Linux capabilities.") { IsCollection = true },
+                new Arg("Detach", "--detach", "bool?", "Run the container in the background and print the container ID."),
+                new Arg("EntryPoint", "--entrypoint", "string", "Override the entrypoint of the image."),
+                new Arg("Env", "--env", "IEnumerable<string>", "Set the environment variables.") { IsCollection = true },
+                new Arg("EnvFromFiles", "--env-from-file", "IEnumerable<string>", "Set the environment variables from the files.") { IsCollection = true },
+                new Arg("Interactive", "--interactive", "bool?", "Keep the standard input open even if not attached. The default is <c>true</c>."),
+                new Arg("Labels", "--label", "IEnumerable<string>", "Add or override a label.") { IsCollection = true },
+                new Arg("Name", "--name", "string", "Assign a name to the container."),
+                composeNoDepsArg,
+                new Arg("NoRecreate", "--no-recreate", "bool?", "Do not recreate the dependent containers that already exist, even if their configuration diverged."),
+                new Arg("NoTty", "--no-tty", "bool?", "Disable the pseudo-TTY allocation. The default is auto-detected."),
+                new Arg("PublishedPorts", "--publish", "IEnumerable<string>", "Publish the container ports to the host.") { IsCollection = true },
+                composePullArg,
+                new Arg("Quiet", "--quiet", "bool?", "Do not print anything to the standard output."),
+                new Arg("QuietBuild", "--quiet-build", "bool?", "Suppress the progress output of the build process."),
+                composeQuietPullArg,
+                composeRemoveOrphansArg,
+                new Arg("AutoRemove", "--rm", "bool?", "Automatically remove the container when it exits."),
+                new Arg("ServicePorts", "--service-ports", "bool?", "Run the command with all the service ports enabled and mapped to the host."),
+                new Arg("UseAliases", "--use-aliases", "bool?", "Use the network aliases of the service in the networks the container connects to."),
+                new Arg("User", "--user", "string", "Run the command as the specified user name or uid."),
+                new Arg("Volumes", "--volume", "IEnumerable<string>", "Bind mount a volume.") { IsCollection = true },
+                new Arg("Workdir", "--workdir", "string", "The working directory inside the container.")
+            ),
+            composeCommandPrelude
+        ),
+        new(
+            "DockerComposeScale",
+            "Scales the services.",
+            [
+                paraStart,
+                "The <c>docker compose scale</c> command scales the services to the specified numbers of instances.",
+                paraFinish,
+                CreateCliRef("compose/scale")
+            ],
+            ["compose", "scale"],
+            ComposeArgs(
+                composeScalesArg,
+                composeNoDepsArg
+            )
+        ),
+        new(
+            "DockerComposeStart",
+            "Starts the services.",
+            [
+                paraStart,
+                "The <c>docker compose start</c> command starts the existing containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/start")
+            ],
+            ["compose", "start"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("Wait", "--wait", "bool?", "Wait for the services to be running or healthy. Implies the detached mode."),
+                new Arg("WaitTimeout", "--wait-timeout", "int?", "The maximum duration in seconds to wait for the project to be running or healthy.")
+            )
+        ),
+        new(
+            "DockerComposeStats",
+            "Displays a live stream of the resource usage statistics of the containers.",
+            [
+                paraStart,
+                "The <c>docker compose stats</c> command displays a live stream of the resource usage statistics of the containers.",
+                paraFinish,
+                CreateCliRef("compose/stats")
+            ],
+            ["compose", "stats"],
+            ComposeArgs(
+                new Arg("Service", "", "string", "The service name.") { IsProject = true },
+                new Arg("Aggregate", "--aggregate", "bool?", "Show one line per project, summing the resource usage of its containers. Only for the <c>table</c> and <c>json</c> formats."),
+                new Arg("All", "--all", "bool?", "Show all the containers. Only the running ones are shown by default."),
+                new Arg("AllProjects", "--all-projects", "bool?", "Show the containers of all the projects instead of the current one, with their project. Only for the <c>table</c> and <c>json</c> formats."),
+                formatArg,
+                new Arg("NoStream", "--no-stream", "bool?", "Disable the streaming statistics and only pull the first result."),
+                noTruncArg
+            )
+        ),
+        new(
+            "DockerComposeStop",
+            "Stops the services.",
+            [
+                paraStart,
+                "The <c>docker compose stop</c> command stops the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/stop")
+            ],
+            ["compose", "stop"],
+            ComposeArgs(
+                composeServicesArg,
+                composeTimeoutArg
+            )
+        ),
+        new(
+            "DockerComposeTop",
+            "Displays the running processes of the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose top</c> command displays the running processes of the service containers.",
+                paraFinish,
+                CreateCliRef("compose/top")
+            ],
+            ["compose", "top"],
+            ComposeArgs(
+                composeServicesArg
+            )
+        ),
+        new(
+            "DockerComposeUnpause",
+            "Unpauses the services.",
+            [
+                paraStart,
+                "The <c>docker compose unpause</c> command unpauses the containers of the services.",
+                paraFinish,
+                CreateCliRef("compose/unpause")
+            ],
+            ["compose", "unpause"],
+            ComposeArgs(
+                composeServicesArg
+            )
+        ),
+        new(
+            "DockerComposeUp",
+            "Creates and starts the service containers.",
+            [
+                paraStart,
+                "The <c>docker compose up</c> command builds, creates and starts the containers of the services. With <see cref=\"DockerComposeUp.Wait\"/> it waits until the services are running or healthy and returns a non-zero exit code when they are not, which makes it suitable for a CI pipeline.",
+                paraFinish,
+                CreateCliRef("compose/up")
+            ],
+            ["compose", "up"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("AbortOnContainerExit", "--abort-on-container-exit", "bool?", "Stop all the containers if any container was stopped. Incompatible with <c>--detach</c>."),
+                new Arg("AbortOnContainerFailure", "--abort-on-container-failure", "bool?", "Stop all the containers if any container exited with a failure. Incompatible with <c>--detach</c>."),
+                new Arg("AlwaysRecreateDeps", "--always-recreate-deps", "bool?", "Recreate the dependent containers. Incompatible with <c>--no-recreate</c>."),
+                new Arg("Attach", "--attach", "IEnumerable<string>", "Restrict the attaching to the specified services. Incompatible with <c>--attach-dependencies</c>.") { IsCollection = true },
+                new Arg("AttachDependencies", "--attach-dependencies", "bool?", "Automatically attach to the log output of the dependent services."),
+                new Arg("Build", "--build", "bool?", "Build the images before starting the containers."),
+                new Arg("Detach", "--detach", "bool?", "Detached mode: run the containers in the background."),
+                new Arg("ExitCodeFrom", "--exit-code-from", "string", "Return the exit code of the selected service container. Implies <c>--abort-on-container-exit</c>."),
+                new Arg("ForceRecreate", "--force-recreate", "bool?", "Recreate the containers even if their configuration and image have not changed."),
+                new Arg("Menu", "--menu", "bool?", "Enable the interactive shortcuts when running attached. Incompatible with <c>--detach</c>."),
+                new Arg("NoAttach", "--no-attach", "IEnumerable<string>", "Do not attach, that is do not stream the logs, to the specified services.") { IsCollection = true },
+                new Arg("NoBuild", "--no-build", "bool?", "Do not build an image, even if it is the policy."),
+                new Arg("NoColor", "--no-color", "bool?", "Produce the monochrome output."),
+                composeNoDepsArg,
+                new Arg("NoLogPrefix", "--no-log-prefix", "bool?", "Do not print the prefix in the logs."),
+                new Arg("NoRecreate", "--no-recreate", "bool?", "Do not recreate the containers that already exist. Incompatible with <c>--force-recreate</c>."),
+                new Arg("NoStart", "--no-start", "bool?", "Do not start the services after creating them."),
+                composePullArg,
+                new Arg("QuietBuild", "--quiet-build", "bool?", "Suppress the build output."),
+                composeQuietPullArg,
+                composeRemoveOrphansArg,
+                new Arg("RenewAnonVolumes", "--renew-anon-volumes", "bool?", "Recreate the anonymous volumes instead of retrieving the data from the previous containers."),
+                composeScalesArg,
+                new Arg("Timeout", "--timeout", "int?", "The timeout in seconds for the container shutdown when attached or when the containers are already running."),
+                new Arg("Timestamps", "--timestamps", "bool?", "Show the timestamps."),
+                new Arg("Wait", "--wait", "bool?", "Wait for the services to be running or healthy. Implies the detached mode."),
+                new Arg("WaitTimeout", "--wait-timeout", "int?", "The maximum duration in seconds to wait for the project to be running or healthy."),
+                new Arg("Watch", "--watch", "bool?", "Watch the source code and rebuild or refresh the containers when the files are updated."),
+                composeYesArg
+            )
+        ),
+        new(
+            "DockerComposeVersion",
+            "Shows the Docker Compose version information.",
+            [
+                paraStart,
+                "The <c>docker compose version</c> command shows the version information of the Docker Compose plugin.",
+                paraFinish,
+                CreateCliRef("compose/version")
+            ],
+            ["compose", "version"],
+            ComposeArgs(
+                new Arg("Format", "--format", "string", "The output format: <c>pretty</c>, which is the default, or <c>json</c>."),
+                new Arg("Short", "--short", "bool?", "Show only the Compose version number.")
+            )
+        ),
+        new(
+            "DockerComposeVolumes",
+            "Lists the volumes of the compose project.",
+            [
+                paraStart,
+                "The <c>docker compose volumes</c> command lists the volumes of the services.",
+                paraFinish,
+                CreateCliRef("compose/volumes")
+            ],
+            ["compose", "volumes"],
+            ComposeArgs(
+                composeServicesArg,
+                composeFormatArg,
+                new Arg("Quiet", "--quiet", "bool?", "Only display the volume names.")
+            )
+        ),
+        new(
+            "DockerComposeWait",
+            "Blocks until the containers of all the specified services stop.",
+            [
+                paraStart,
+                "The <c>docker compose wait</c> command blocks until the containers of all the specified services stop and reports their exit codes.",
+                paraFinish,
+                CreateCliRef("compose/wait")
+            ],
+            ["compose", "wait"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("DownProject", "--down-project", "bool?", "Drop the project when the first container stops.")
+            )
+        ),
+        new(
+            "DockerComposeWatch",
+            "Watches the build context of the services and rebuilds or refreshes the containers when the files are updated.",
+            [
+                paraStart,
+                "The <c>docker compose watch</c> command watches the build context of the services and rebuilds or refreshes the containers when the files are updated.",
+                paraFinish,
+                CreateCliRef("compose/watch")
+            ],
+            ["compose", "watch"],
+            ComposeArgs(
+                composeServicesArg,
+                new Arg("NoUp", "--no-up", "bool?", "Do not build and start the services before watching."),
+                new Arg("Prune", "--prune", "bool?", "Prune the dangling images on rebuild. The default is <c>true</c>."),
+                new Arg("Quiet", "--quiet", "bool?", "Hide the build output.")
+            )
+        )
+    };
+
+    foreach (var command in commands.Concat(composeCommands))
     {
         var name = command.Name;
         var description = command.Description;
@@ -947,8 +1680,54 @@ public partial record <#= name #>(
         var cmd = host.CreateCommandLine(ExecutablePath)
 <#
         var commandWords = string.Join(", ", strings.Select(i => $"\"{i}\"").ToArray());
+        var globalValueArgs = args.Where(i => i.IsGlobal).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var globalBoolArgs = args.Where(i => i.IsGlobal).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        if (globalValueArgs.Length == 0 && globalBoolArgs.Length == 0)
+        {
 #>
             .AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+        else
+        {
+            // The global options of a tool are accepted before its subcommand only.
+            var globalArgsHost = strings[0];
+            var subCommandWords = string.Join(", ", strings.Skip(1).Select(i => $"\"{i}\"").ToArray());
+#>
+            .AddNotEmptyArgs("<#= globalArgsHost #>");
+<#
+            foreach (var arg in globalValueArgs)
+            {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+            }
+
+            if (globalBoolArgs.Length > 0)
+            {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+                for (var i = 0; i < globalBoolArgs.Length; i++)
+                {
+                    var arg = globalBoolArgs[i];
+#>
+            ("<#= arg.ArgName #>", <#= arg.PropertyName #>)<#= i < globalBoolArgs.Length - 1 ? "," : "" #>
+<#
+                }
+#>
+        );
+<#
+            }
+
+            if (strings.Length > 1)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= subCommandWords #>);
+<#
+            }
+        }
+#>
 <#
         foreach (var preludeLine in prelude)
         {
@@ -957,10 +1736,10 @@ public partial record <#= name #>(
 <#
         }
 
-        var boolArgs = args.Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
-        var valueArgs = args.Where(i => !i.IsProject).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool") && !i.IsCollection).ToArray();
-        var collectionArgs = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
-        var positionalArgs = args.Where(i => i.IsProject).ToArray();
+        var boolArgs = args.Where(i => !i.IsGlobal).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var valueArgs = args.Where(i => !i.IsGlobal).Where(i => !i.IsProject).Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool") && !i.IsCollection).ToArray();
+        var collectionArgs = args.Where(i => !i.IsGlobal).Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var positionalArgs = args.Where(i => !i.IsGlobal).Where(i => i.IsProject).ToArray();
 
         foreach (var arg in collectionArgs)
         {
@@ -1045,6 +1824,7 @@ public partial record <#= name #>(
         public string Comments { get; set; } = Comments;
         public bool IsProject { get; set; }
         public bool IsCollection { get; set; }
+        public bool IsGlobal { get; set; }
         public string Separator { get; set; } = "";
         public string DefaultValue { get; set; }
         public string AddArgOverride { get; set; }

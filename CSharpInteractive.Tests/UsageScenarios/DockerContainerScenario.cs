@@ -21,11 +21,16 @@ public class DockerContainerScenario(ITestOutputHelper output) : BaseScenario(ou
         // {
         // ## using HostApi;
 
-        // Creates and starts a container
-        new DockerRun("mcr.microsoft.com/dotnet/sdk")
+        // Creates a container
+        new DockerCreate()
+            .WithImage("mcr.microsoft.com/dotnet/sdk")
             .WithName("my-container")
-            .WithAutoRemove(true)
-            .AddArgs("sleep", "30")
+            .AddArgs("sleep", "60")
+            .Run().EnsureSuccess();
+
+        // Starts the container
+        new DockerStart()
+            .WithContainers("my-container")
             .Run().EnsureSuccess();
 
         // Runs a command inside the running container
@@ -40,10 +45,15 @@ public class DockerContainerScenario(ITestOutputHelper output) : BaseScenario(ou
             .WithFormat("{{.Names}}")
             .Run().EnsureSuccess();
 
-        // Stops the container
+        // Stops and removes the container
         new DockerStop()
             .WithContainers("my-container")
             .WithTimeout(5)
+            .Run().EnsureSuccess();
+
+        new DockerRemoveContainer()
+            .WithContainers("my-container")
+            .WithForce(true)
             .Run().EnsureSuccess();
         // }
     }

@@ -33,6 +33,7 @@
   - [Running in docker](#running-in-docker)
   - [Building an image](#building-an-image)
   - [Managing a container](#managing-a-container)
+  - [Running a compose project](#running-a-compose-project)
 - .NET CLI
   - [Adding a NuGet package](#adding-a-nuget-package)
   - [Adding a NuGet source](#adding-a-nuget-source)
@@ -455,11 +456,16 @@ var result = new DockerBuild()
 ``` CSharp
 using HostApi;
 
-// Creates and starts a container
-new DockerRun("mcr.microsoft.com/dotnet/sdk")
+// Creates a container
+new DockerCreate()
+    .WithImage("mcr.microsoft.com/dotnet/sdk")
     .WithName("my-container")
-    .WithAutoRemove(true)
-    .AddArgs("sleep", "30")
+    .AddArgs("sleep", "60")
+    .Run().EnsureSuccess();
+
+// Starts the container
+new DockerStart()
+    .WithContainers("my-container")
     .Run().EnsureSuccess();
 
 // Runs a command inside the running container
@@ -474,10 +480,54 @@ new DockerPs()
     .WithFormat("{{.Names}}")
     .Run().EnsureSuccess();
 
-// Stops the container
+// Stops and removes the container
 new DockerStop()
     .WithContainers("my-container")
     .WithTimeout(5)
+    .Run().EnsureSuccess();
+
+new DockerRemoveContainer()
+    .WithContainers("my-container")
+    .WithForce(true)
+    .Run().EnsureSuccess();
+```
+
+### Running a compose project
+
+``` CSharp
+using HostApi;
+
+// Creates a compose file with a single service
+File.WriteAllText("compose.yaml", "services:\n  app:\n    image: mcr.microsoft.com/dotnet/sdk\n    command: [\"sleep\", \"60\"]\n");
+
+// Creates and starts the services and waits until they are healthy
+new DockerComposeUp()
+    .WithProjectFiles("compose.yaml")
+    .WithProjectName("my-project")
+    .WithWait(true)
+    .WithWaitTimeout(120)
+    .Run().EnsureSuccess();
+
+// Runs a command inside the running service container
+new DockerComposeExec()
+    .WithProjectFiles("compose.yaml")
+    .WithProjectName("my-project")
+    .WithService("app")
+    .WithCommandLine(new CommandLine("dotnet", "--version"))
+    .Run().EnsureSuccess();
+
+// Shows the last lines of the service logs
+new DockerComposeLogs()
+    .WithProjectFiles("compose.yaml")
+    .WithProjectName("my-project")
+    .WithTail("20")
+    .Run().EnsureSuccess();
+
+// Stops the services and removes the containers and the networks
+new DockerComposeDown()
+    .WithProjectFiles("compose.yaml")
+    .WithProjectName("my-project")
+    .WithVolumes(true)
     .Run().EnsureSuccess();
 ```
 
