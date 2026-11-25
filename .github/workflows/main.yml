@@ -46,8 +46,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-check-${{ hashFiles('global.json', '**/Directory.Build.props', '**/*.csproj') }}
+          key: nuget-${{ runner.os }}-check-${{ hashFiles('global.json', '.config/dotnet-tools.json', '**/Directory.Build.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-check-
 
+      - name: Verify generated Host API files
+        run: dotnet run --project ./Build/HostApi -- check
+
       - name: Build, test and check compatibility
-        run: dotnet run --project ./Build
+        run: dotnet run --project ./Build -- check

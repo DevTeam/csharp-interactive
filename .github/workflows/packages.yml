@@ -49,54 +49,16 @@ jobs:
           fetch-tags: true
           persist-credentials: false
 
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
       - name: Resolve version
         id: release
-        shell: pwsh
         env:
           RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
           PUBLISH_PACKAGES: ${{ github.event_name == 'push' || inputs.publish }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $version = $env:RELEASE_TAG
-          $publish = $env:PUBLISH_PACKAGES -eq 'true'
-          # Canonical SemVer without a v prefix or build metadata.
-          if ($version -cnotmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?$') {
-            throw "Version must be canonical, such as 1.2.3 or 1.0.4-beta7, but it is '$version'."
-          }
-          # actions/checkout already has the tag that started a tag push run,
-          # and fetching it again can fail with "would clobber existing tag".
-          $commit = git rev-parse --verify --quiet "refs/tags/${version}^{commit}"
-          if ($LASTEXITCODE -eq 0) {
-            $source = "tag $version"
-          }
-          else {
-            # Exit code 2 means that the remote has no such tag.
-            git ls-remote --exit-code --tags origin "refs/tags/${version}" | Out-Null
-            $tagStatus = $LASTEXITCODE
-            if ($tagStatus -eq 0) {
-              git fetch --no-tags origin "+refs/tags/${version}:refs/tags/${version}"
-              if ($LASTEXITCODE -ne 0) { throw 'Version tag could not be fetched.' }
-              $commit = git rev-parse --verify "refs/tags/${version}^{commit}"
-              if ($LASTEXITCODE -ne 0) { throw 'Tag does not point to a commit.' }
-              $source = "tag $version"
-            }
-            elseif ($tagStatus -eq 2 -and -not $publish) {
-              $commit = $env:GITHUB_SHA
-              $source = "branch $env:GITHUB_REF_NAME (tag $version does not exist)"
-            }
-            elseif ($tagStatus -eq 2) {
-              throw "Tag $version was not found. Publishing requires an existing version tag; push the tag to build and publish it."
-            }
-            else {
-              throw 'Remote tags could not be listed.'
-            }
-          }
-          # The runner ends a pwsh step with "exit $LASTEXITCODE", so a missing tag must not fail it.
-          $global:LASTEXITCODE = 0
-          "version=$version" >> $env:GITHUB_OUTPUT
-          "commit=$commit" >> $env:GITHUB_OUTPUT
-          "publish=$($publish.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-          "Version: $version`n`nSource: $source`n`nCommit: $commit`n`nPublish: $publish" >> $env:GITHUB_STEP_SUMMARY
+        run: dotnet run --project ./Build/Release -- resolve-release
 
   # Builds, tests and checks the package version on every supported operating system.
   # Packages are built with the exact tag version, so publishing does not depend on nuget.org state.
@@ -130,36 +92,37 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-release-${{ hashFiles('global.json', '**/Directory.Build.props', '**/*.csproj') }}
+          key: nuget-${{ runner.os }}-release-${{ hashFiles('global.json', '.config/dotnet-tools.json', '**/Directory.Build.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-release-
+
+      - name: Verify generated Host API files
+        if: ${{ hashFiles('Build/HostApi/HostApiTargets.csproj') != '' }}
+        run: dotnet run --project ./Build/HostApi -- check
 
       - name: Build, test and check compatibility
         shell: pwsh
         env:
           PACKAGE_VERSION: ${{ needs.release.outputs.version }}
-        run: |
-          dotnet run --project ./Build -- "-p:version=$env:PACKAGE_VERSION" "-p:packageVersion=$env:PACKAGE_VERSION"
-          if ($LASTEXITCODE -ne 0) { throw 'Build, tests or compatibility checks failed.' }
+        run: dotnet run --project ./Build -- "-p:version=$env:PACKAGE_VERSION" "-p:packageVersion=$env:PACKAGE_VERSION" check
+
+      # Use the workflow tools to stage packages even when building an earlier tag.
+      - name: Checkout release tooling
+        if: ${{ matrix.os == 'ubuntu-latest' && needs.release.outputs.commit != github.sha }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .release-tools
+          persist-credentials: false
+          sparse-checkout: Build
 
       # Packages built on Linux are the ones published to NuGet.org.
       - name: Arrange NuGet packages
         if: ${{ matrix.os == 'ubuntu-latest' }}
-        shell: pwsh
+        working-directory: ${{ needs.release.outputs.commit == github.sha && '.' || '.release-tools' }}
         env:
           PACKAGE_VERSION: ${{ needs.release.outputs.version }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $sources = @(
-            "CSharpInteractive/bin/Release/CSharpInteractive/CSharpInteractive.$env:PACKAGE_VERSION.nupkg",
-            "CSharpInteractive/bin/Release/CSharpInteractive.Tool/dotnet-csi.$env:PACKAGE_VERSION.nupkg",
-            "CSharpInteractive.Templates/bin/Release/CSharpInteractive.Templates.$env:PACKAGE_VERSION.nupkg"
-          )
-          New-Item -ItemType Directory -Force -Path packages | Out-Null
-          foreach ($source in $sources) {
-            if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "The package $source was not found." }
-            Copy-Item -LiteralPath $source -Destination packages
-          }
-          Get-ChildItem -LiteralPath packages
+          RELEASE_BUILD_DIRECTORY: ${{ github.workspace }}
+        run: dotnet run --project ./Build/Release -- stage-packages
 
       - name: Save NuGet packages
         if: ${{ matrix.os == 'ubuntu-latest' }}
@@ -183,7 +146,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.release.outputs.commit }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-dotnet@v4
@@ -196,10 +159,9 @@ jobs:
           path: packages
 
       - name: Validate release packages
-        shell: pwsh
         env:
           PACKAGE_VERSION: ${{ needs.release.outputs.version }}
-        run: ./.github/scripts/Validate-NuGetPackages.ps1 -Directory packages -Version $env:PACKAGE_VERSION
+        run: dotnet run --project ./Build/Release -- validate-packages
 
       - name: NuGet login
         uses: NuGet/login@v1
@@ -208,16 +170,8 @@ jobs:
           user: ${{ secrets.NUGET_USER }}
 
       - name: Publish packages
-        shell: pwsh
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           PACKAGE_VERSION: ${{ needs.release.outputs.version }}
           RELEASE_COMMIT: ${{ needs.release.outputs.commit }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          foreach ($id in @('CSharpInteractive', 'dotnet-csi', 'CSharpInteractive.Templates')) {
-            dotnet nuget push "packages/$id.$env:PACKAGE_VERSION.nupkg" --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { throw "Publishing $id failed. Already pushed packages remain published; rerun this job to resume." }
-            "Processed $id $env:PACKAGE_VERSION (existing versions skipped)." >> $env:GITHUB_STEP_SUMMARY
-          }
-          "`nRelease commit: $env:RELEASE_COMMIT" >> $env:GITHUB_STEP_SUMMARY
+        run: dotnet run --project ./Build/Release --no-build -- publish-packages

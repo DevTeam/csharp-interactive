@@ -13,4 +13,11 @@
 // #load "MyClass.cs"
 
 #load "Tools.cs"
+#load "Core/ITarget.cs"
+#load "Core/PackageLayout.cs"
+#load "Core/BuildSettings.cs"
+#load "Core/Targets/PackTarget.cs"
+#load "Core/Targets/TestTarget.cs"
+#load "Core/Targets/CompatibilityTarget.cs"
+#load "Core/Targets/CheckTarget.cs"
 #load "Program.cs"

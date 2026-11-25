@@ -2,12 +2,13 @@
 
     <PropertyGroup>
         <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
-        <DefineConstants>$(DefineConstants);BUILD_README</DefineConstants>
+        <DefineConstants>$(DefineConstants);BUILD_COMMANDS</DefineConstants>
         <OutputType>Exe</OutputType>
         <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
+        <DefaultItemExcludes>$(DefaultItemExcludes);HostApi/**;Release/**</DefaultItemExcludes>
         <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
     </PropertyGroup>
 
@@ -15,6 +16,8 @@
         <FrameworkReference Include="Microsoft.AspNetCore.App"/>
         <ProjectReference Include="..\CSharpInteractive.HostApi\CSharpInteractive.HostApi.csproj"/>
         <ProjectReference Include="..\CSharpInteractive\CSharpInteractive.csproj"/>
+        <PackageReference Include="Pure.DI" Version="2.5.10" PrivateAssets="all" />
+        <PackageReference Include="System.CommandLine" Version="3.0.0" />
         <PackageReference Include="TeamCity.DotNet.Integration" Version="1.0.35" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
         <Using Include="System"/>
         <Using Include="System.Collections.Generic"/>

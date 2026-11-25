@@ -58,18 +58,18 @@ internal static class Tools
         return defaultProp;
     }
 
-    public static bool HasLinuxDocker()
+    public static async Task<bool> HasLinuxDockerAsync(CancellationToken cancellationToken)
     {
         var hasLinuxDocker = false;
-        new DockerCustom("info").WithShortName("Defining a docker container type")
-            .Run(output =>
+        await new DockerCustom("info").WithShortName("Defining a docker container type")
+            .RunAsync(output =>
             {
                 WriteLine("    " + output.Line, Color.Details);
                 if (output.Line.Contains("OSType: linux"))
                 {
                     hasLinuxDocker = true;
                 }
-            });
+            }, cancellationToken: cancellationToken);
 
         return hasLinuxDocker;
     }

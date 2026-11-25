@@ -112,6 +112,18 @@ Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
 Use the .NET 11 SDK selected in [global.json](global.json). The repository builds the tool and library for .NET 8, 9, 10, and 11. The full build and compatibility checks use all four versions on Windows, Linux, and macOS. See the [GitHub Actions workflow](.github/workflows/main.yml).
 
+## Regenerate the typed CLI wrappers
+
+From the repository root, run `dotnet run --project ./Build/HostApi -- generate` with the repository's .NET SDK. Commit the regenerated `.cs` files with their template or example changes. If you edit a usage scenario, run `dotnet run --project ./Build -- readme` first to refresh the [example snippets](CSharpInteractive.Tests/UsageScenarios/Comments) used by the templates.
+
+Run `dotnet run --project ./Build/HostApi -- check` to compare the generated files without updating them. CI runs this target before building the project.
+
+## Build and release targets
+
+Run `dotnet run --project ./Build -- check` to package the projects, run tests and check compatibility. Run `pack`, `test` or `compatibility` separately when needed. Pass build properties before the target, for example `dotnet run --project ./Build -- -p:integrationTests=false test`.
+
+The release workflow calls `dotnet run --project ./Build/Release -- <target>` to resolve the release tag, stage and validate artifacts, and publish them. Run the command with `--help` to list the release targets.
+
 ## Usage examples
 
 - [Sample library build](Samples/MySampleLib)
