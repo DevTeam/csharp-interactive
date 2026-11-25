@@ -7,6 +7,7 @@ using Docker;
 using DotNet;
 using Gh;
 using Git;
+using Unity;
 
 internal record HostComponents(
     // Settings
@@ -14,6 +15,7 @@ internal record HostComponents(
     IDotNetSettings DotNetSettings,
     IGhSettings GhSettings,
     IGitSettings GitSettings,
+    IUnitySettings UnitySettings,
     // Command line context to register paths resolver
     IPathResolverContext PathResolverContext,
     // Command line context to resolver a path

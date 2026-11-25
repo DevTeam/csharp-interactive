@@ -230,6 +230,8 @@ Use the .NET 11 SDK selected in [global.json](global.json). The repository build
   - [Getting the version and running a custom command](#getting-the-version-and-running-a-custom-command)
 - GitHub CLI
   - [Checking the GitHub CLI state and requesting the API](#checking-the-github-cli-state-and-requesting-the-api)
+- Unity CLI
+  - [Building and testing a Unity project](#building-and-testing-a-unity-project)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -1624,6 +1626,48 @@ Info($"The repository is {repository}");
 
 // Shows the status of the issues of the current repository
 new GhStatus()
+    .Run().EnsureSuccess();
+```
+
+## Unity CLI
+
+### Building and testing a Unity project
+
+``` CSharp
+using HostApi;
+
+// Prints the Unity CLI version and its diagnostics
+new UnityVersion().Run().EnsureSuccess();
+new UnityDoctor().Run().EnsureSuccess();
+
+// Installs the editor with the Android and WebGL modules
+new UnityInstall()
+    .WithVersion("6000.3.8f1")
+    .WithModule("android", "webgl")
+    .Run().EnsureSuccess();
+
+// Builds the project for the Windows standalone target
+new UnityBuild()
+    .WithProject(".")
+    .WithTarget("StandaloneWindows64")
+    .WithOutput("build/MyApp.exe")
+    .Run().EnsureSuccess();
+
+// Runs the EditMode tests and writes a JUnit report
+new UnityTest()
+    .WithProject(".")
+    .WithMode("EditMode")
+    .WithOutput("build/tests.xml")
+    .Run().EnsureSuccess();
+
+// Opens the project in the matching editor, shows the connected editors and closes it
+new UnityOpen()
+    .WithProject(".")
+    .WithWait(true)
+    .Run().EnsureSuccess();
+new UnityStatus().Run().EnsureSuccess();
+new UnityClose()
+    .WithProject(".")
     .Run().EnsureSuccess();
 ```
 

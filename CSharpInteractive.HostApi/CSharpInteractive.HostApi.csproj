@@ -80,6 +80,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>GhCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="UnityCommands.tt">
+            <LastGenOutput>UnityCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="UnityCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>UnityCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>
