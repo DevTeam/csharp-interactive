@@ -2,7 +2,6 @@
 // ReSharper disable InconsistentNaming
 namespace HostApi;
 using Internal.Docker;
-using Internal;
 
 /// <summary>
 /// Creates a new container.
@@ -346,7 +345,7 @@ public partial record DockerCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new container.", ShortName, "create", Image.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new container.", ShortName, "create", Image.ToArg());
 }
 
 /// <summary>
@@ -441,7 +440,7 @@ public partial record DockerExec(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes a command in a running container.", ShortName, "exec", Container.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes a command in a running container.", ShortName, "exec", Container.ToArg());
 }
 
 /// <summary>
@@ -522,7 +521,7 @@ public partial record DockerPs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists containers.", ShortName, "ps");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists containers.", ShortName, "ps");
 }
 
 /// <summary>
@@ -600,7 +599,7 @@ public partial record DockerLogs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetches the logs of a container.", ShortName, "logs", Container.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetches the logs of a container.", ShortName, "logs", Container.ToArg());
 }
 
 /// <summary>
@@ -785,7 +784,7 @@ public partial record DockerBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds an image from a Dockerfile.", ShortName, "build", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds an image from a Dockerfile.", ShortName, "build", Path.ToArg());
 }
 
 /// <summary>
@@ -854,7 +853,7 @@ public partial record DockerPull(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Downloads an image from a registry.", ShortName, "pull", Image.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Downloads an image from a registry.", ShortName, "pull", Image.ToArg());
 }
 
 /// <summary>
@@ -923,7 +922,7 @@ public partial record DockerPush(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uploads an image to a registry.", ShortName, "push", Image.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uploads an image to a registry.", ShortName, "push", Image.ToArg());
 }
 
 /// <summary>
@@ -1004,7 +1003,7 @@ public partial record DockerImages(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists images.", ShortName, "images", Repository.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists images.", ShortName, "images", Repository.ToArg());
 }
 
 /// <summary>
@@ -1073,7 +1072,7 @@ public partial record DockerRemoveContainer(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes one or more containers.", ShortName, "rm", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes one or more containers.", ShortName, "rm", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -1142,7 +1141,7 @@ public partial record DockerRemoveImage(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes one or more images.", ShortName, "rmi", string.Join(" ", Images));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes one or more images.", ShortName, "rmi", string.Join(" ", Images));
 }
 
 /// <summary>
@@ -1211,7 +1210,7 @@ public partial record DockerStart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Starts one or more stopped containers.", ShortName, "start", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Starts one or more stopped containers.", ShortName, "start", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -1275,7 +1274,7 @@ public partial record DockerStop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops one or more running containers.", ShortName, "stop", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops one or more running containers.", ShortName, "stop", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -1339,7 +1338,7 @@ public partial record DockerRestart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restarts one or more containers.", ShortName, "restart", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restarts one or more containers.", ShortName, "restart", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -1400,7 +1399,7 @@ public partial record DockerKill(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Kills one or more running containers.", ShortName, "kill", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Kills one or more running containers.", ShortName, "kill", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -1461,7 +1460,7 @@ public partial record DockerTag(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a tag that refers to a source image.", ShortName, "tag", SourceImage.ToArg(), TargetImage.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a tag that refers to a source image.", ShortName, "tag", SourceImage.ToArg(), TargetImage.ToArg());
 }
 
 /// <summary>
@@ -1530,7 +1529,7 @@ public partial record DockerInspect(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns lower-level information on Docker objects.", ShortName, "inspect", string.Join(" ", Objects));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns lower-level information on Docker objects.", ShortName, "inspect", string.Join(" ", Objects));
 }
 
 /// <summary>
@@ -1602,7 +1601,7 @@ public partial record DockerCopy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies files and folders between a container and the local filesystem.", ShortName, "cp", Source.ToArg(), Destination.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies files and folders between a container and the local filesystem.", ShortName, "cp", Source.ToArg(), Destination.ToArg());
 }
 
 /// <summary>
@@ -1671,7 +1670,7 @@ public partial record DockerLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticates to a registry.", ShortName, "login", Server.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticates to a registry.", ShortName, "login", Server.ToArg());
 }
 
 /// <summary>
@@ -1729,7 +1728,7 @@ public partial record DockerLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Logs out from a registry.", ShortName, "logout", Server.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Logs out from a registry.", ShortName, "logout", Server.ToArg());
 }
 
 /// <summary>
@@ -1793,7 +1792,7 @@ public partial record DockerSave(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Saves one or more images to a tar archive.", ShortName, "save", string.Join(" ", Images));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Saves one or more images to a tar archive.", ShortName, "save", string.Join(" ", Images));
 }
 
 /// <summary>
@@ -1859,7 +1858,7 @@ public partial record DockerLoad(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Loads an image from a tar archive or the standard input.", ShortName, "load");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Loads an image from a tar archive or the standard input.", ShortName, "load");
 }
 
 /// <summary>
@@ -1928,7 +1927,7 @@ public partial record DockerAttach(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Attaches the local standard input, output and error streams to a running container.", ShortName, "attach", Container.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Attaches the local standard input, output and error streams to a running container.", ShortName, "attach", Container.ToArg());
 }
 
 /// <summary>
@@ -1986,7 +1985,7 @@ public partial record DockerWait(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Blocks until one or more containers stop.", ShortName, "wait", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Blocks until one or more containers stop.", ShortName, "wait", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -2044,7 +2043,7 @@ public partial record DockerPause(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pauses all processes within one or more containers.", ShortName, "pause", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pauses all processes within one or more containers.", ShortName, "pause", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -2102,7 +2101,7 @@ public partial record DockerUnpause(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpauses all processes within one or more containers.", ShortName, "unpause", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpauses all processes within one or more containers.", ShortName, "unpause", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -2163,7 +2162,7 @@ public partial record DockerTop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the running processes of a container.", ShortName, "top", Container.ToArg(), string.Join(" ", PsOptions));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the running processes of a container.", ShortName, "top", Container.ToArg(), string.Join(" ", PsOptions));
 }
 
 /// <summary>
@@ -2221,7 +2220,7 @@ public partial record DockerDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspects the changes to files and directories on a container filesystem.", ShortName, "diff", Container.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspects the changes to files and directories on a container filesystem.", ShortName, "diff", Container.ToArg());
 }
 
 /// <summary>
@@ -2282,7 +2281,7 @@ public partial record DockerRename(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Renames a container.", ShortName, "rename", Container.ToArg(), NewName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Renames a container.", ShortName, "rename", Container.ToArg(), NewName.ToArg());
 }
 
 /// <summary>
@@ -2382,7 +2381,7 @@ public partial record DockerUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the configuration of one or more containers.", ShortName, "update", string.Join(" ", Containers));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the configuration of one or more containers.", ShortName, "update", string.Join(" ", Containers));
 }
 
 /// <summary>
@@ -2443,7 +2442,7 @@ public partial record DockerPort(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the port mappings or a specific mapping for a container.", ShortName, "port", Container.ToArg(), PrivatePort.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the port mappings or a specific mapping for a container.", ShortName, "port", Container.ToArg(), PrivatePort.ToArg());
 }
 
 /// <summary>
@@ -2518,7 +2517,7 @@ public partial record DockerHistory(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the history of an image.", ShortName, "history", Image.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the history of an image.", ShortName, "history", Image.ToArg());
 }
 
 /// <summary>
@@ -2576,7 +2575,7 @@ public partial record DockerVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker version information.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker version information.", ShortName, "version");
 }
 
 /// <summary>
@@ -2634,7 +2633,7 @@ public partial record DockerInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the system-wide information.", ShortName, "info");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the system-wide information.", ShortName, "info");
 }
 
 /// <summary>
@@ -2706,7 +2705,7 @@ public partial record DockerSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Searches Docker Hub for images.", ShortName, "search", Term.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Searches Docker Hub for images.", ShortName, "search", Term.ToArg());
 }
 
 /// <summary>
@@ -2769,7 +2768,7 @@ public partial record DockerSystemDf(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker disk usage.", ShortName, "system", "df");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker disk usage.", ShortName, "system", "df");
 }
 
 /// <summary>
@@ -2838,7 +2837,7 @@ public partial record DockerSystemPrune(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes the unused data.", ShortName, "system", "prune");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes the unused data.", ShortName, "system", "prune");
 }
 
 /// <summary>
@@ -2905,7 +2904,7 @@ public partial record DockerSystemEvents(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Gets the real-time events from the Docker server.", ShortName, "system", "events");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Gets the real-time events from the Docker server.", ShortName, "system", "events");
 }
 
 /// <summary>
@@ -3013,7 +3012,7 @@ public partial record DockerComposeAttach(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Attaches the local standard input, output and error streams to a running service container.", ShortName, "compose", "attach", Service.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Attaches the local standard input, output and error streams to a running service container.", ShortName, "compose", "attach", Service.ToArg());
 }
 
 /// <summary>
@@ -3118,7 +3117,7 @@ public partial record DockerComposeBridgeConvert(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Converts the compose files to Kubernetes manifests, Helm charts or another model.", ShortName, "compose", "bridge", "convert");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Converts the compose files to Kubernetes manifests, Helm charts or another model.", ShortName, "compose", "bridge", "convert");
 }
 
 /// <summary>
@@ -3253,7 +3252,7 @@ public partial record DockerComposeBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds or rebuilds the service images.", ShortName, "compose", "build", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds or rebuilds the service images.", ShortName, "compose", "build", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -3367,7 +3366,7 @@ public partial record DockerComposeCommit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new image from the changes of a service container.", ShortName, "compose", "commit", Service.ToArg(), Repository.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new image from the changes of a service container.", ShortName, "compose", "commit", Service.ToArg(), Repository.ToArg());
 }
 
 /// <summary>
@@ -3520,7 +3519,7 @@ public partial record DockerComposeConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Parses, resolves and renders the compose file in the canonical format.", ShortName, "compose", "config", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Parses, resolves and renders the compose file in the canonical format.", ShortName, "compose", "config", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -3631,7 +3630,7 @@ public partial record DockerComposeCopy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies files and folders between a service container and the local file system.", ShortName, "compose", "cp", Source.ToArg(), Destination.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies files and folders between a service container and the local file system.", ShortName, "compose", "cp", Source.ToArg(), Destination.ToArg());
 }
 
 /// <summary>
@@ -3754,7 +3753,7 @@ public partial record DockerComposeCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates the service containers.", ShortName, "compose", "create", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates the service containers.", ShortName, "compose", "create", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -3862,7 +3861,7 @@ public partial record DockerComposeDown(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops and removes the service containers and networks.", ShortName, "compose", "down", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops and removes the service containers and networks.", ShortName, "compose", "down", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -3967,7 +3966,7 @@ public partial record DockerComposeEvents(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Receives the real-time events from the service containers.", ShortName, "compose", "events", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Receives the real-time events from the service containers.", ShortName, "compose", "events", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -4092,7 +4091,7 @@ public partial record DockerComposeExec(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes a command in a running service container.", ShortName, "compose", "exec", Service.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes a command in a running service container.", ShortName, "compose", "exec", Service.ToArg());
 }
 
 /// <summary>
@@ -4192,7 +4191,7 @@ public partial record DockerComposeExport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Exports the file system of a service container as a tar archive.", ShortName, "compose", "export", Service.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Exports the file system of a service container as a tar archive.", ShortName, "compose", "export", Service.ToArg());
 }
 
 /// <summary>
@@ -4294,7 +4293,7 @@ public partial record DockerComposeImages(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the images used by the created containers.", ShortName, "compose", "images", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the images used by the created containers.", ShortName, "compose", "images", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -4396,7 +4395,7 @@ public partial record DockerComposeKill(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Forces the service containers to stop.", ShortName, "compose", "kill", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Forces the service containers to stop.", ShortName, "compose", "kill", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -4516,7 +4515,7 @@ public partial record DockerComposeLogs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the output of the service containers.", ShortName, "compose", "logs", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the output of the service containers.", ShortName, "compose", "logs", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -4621,7 +4620,7 @@ public partial record DockerComposeList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the running compose projects.", ShortName, "compose", "ls");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the running compose projects.", ShortName, "compose", "ls");
 }
 
 /// <summary>
@@ -4712,7 +4711,7 @@ public partial record DockerComposePause(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pauses the services.", ShortName, "compose", "pause");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pauses the services.", ShortName, "compose", "pause");
 }
 
 /// <summary>
@@ -4815,7 +4814,7 @@ public partial record DockerComposePort(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the port mappings or prints the public port for a specific mapping of the service.", ShortName, "compose", "port", Service.ToArg(), PrivatePort.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the port mappings or prints the public port for a specific mapping of the service.", ShortName, "compose", "port", Service.ToArg(), PrivatePort.ToArg());
 }
 
 /// <summary>
@@ -4935,7 +4934,7 @@ public partial record DockerComposePs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the containers of the compose project.", ShortName, "compose", "ps", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the containers of the compose project.", ShortName, "compose", "ps", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5046,7 +5045,7 @@ public partial record DockerComposePublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publishes the compose application as an OCI artifact.", ShortName, "compose", "publish", Repository.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publishes the compose application as an OCI artifact.", ShortName, "compose", "publish", Repository.ToArg());
 }
 
 /// <summary>
@@ -5157,7 +5156,7 @@ public partial record DockerComposePull(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pulls the service images.", ShortName, "compose", "pull", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pulls the service images.", ShortName, "compose", "pull", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5262,7 +5261,7 @@ public partial record DockerComposePush(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pushes the service images.", ShortName, "compose", "push", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pushes the service images.", ShortName, "compose", "push", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5364,7 +5363,7 @@ public partial record DockerComposeRestart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restarts the service containers.", ShortName, "compose", "restart", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restarts the service containers.", ShortName, "compose", "restart", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5469,7 +5468,7 @@ public partial record DockerComposeRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes the stopped service containers.", ShortName, "compose", "rm", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes the stopped service containers.", ShortName, "compose", "rm", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5648,7 +5647,7 @@ public partial record DockerComposeRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs a one-off command on a service.", ShortName, "compose", "run", Service.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs a one-off command on a service.", ShortName, "compose", "run", Service.ToArg());
 }
 
 /// <summary>
@@ -5747,7 +5746,7 @@ public partial record DockerComposeScale(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Scales the services.", ShortName, "compose", "scale");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Scales the services.", ShortName, "compose", "scale");
 }
 
 /// <summary>
@@ -5849,7 +5848,7 @@ public partial record DockerComposeStart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Starts the services.", ShortName, "compose", "start", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Starts the services.", ShortName, "compose", "start", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -5963,7 +5962,7 @@ public partial record DockerComposeStats(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays a live stream of the resource usage statistics of the containers.", ShortName, "compose", "stats", Service.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays a live stream of the resource usage statistics of the containers.", ShortName, "compose", "stats", Service.ToArg());
 }
 
 /// <summary>
@@ -6060,7 +6059,7 @@ public partial record DockerComposeStop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops the services.", ShortName, "compose", "stop", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stops the services.", ShortName, "compose", "stop", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6154,7 +6153,7 @@ public partial record DockerComposeTop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the running processes of the service containers.", ShortName, "compose", "top", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Displays the running processes of the service containers.", ShortName, "compose", "top", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6248,7 +6247,7 @@ public partial record DockerComposeUnpause(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpauses the services.", ShortName, "compose", "unpause", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpauses the services.", ShortName, "compose", "unpause", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6431,7 +6430,7 @@ public partial record DockerComposeUp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates and starts the service containers.", ShortName, "compose", "up", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates and starts the service containers.", ShortName, "compose", "up", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6530,7 +6529,7 @@ public partial record DockerComposeVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker Compose version information.", ShortName, "compose", "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Shows the Docker Compose version information.", ShortName, "compose", "version");
 }
 
 /// <summary>
@@ -6632,7 +6631,7 @@ public partial record DockerComposeVolumes(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the volumes of the compose project.", ShortName, "compose", "volumes", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists the volumes of the compose project.", ShortName, "compose", "volumes", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6731,7 +6730,7 @@ public partial record DockerComposeWait(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Blocks until the containers of all the specified services stop.", ShortName, "compose", "wait", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Blocks until the containers of all the specified services stop.", ShortName, "compose", "wait", string.Join(" ", Services));
 }
 
 /// <summary>
@@ -6836,5 +6835,5 @@ public partial record DockerComposeWatch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Watches the build context of the services and rebuilds or refreshes the containers when the files are updated.", ShortName, "compose", "watch", string.Join(" ", Services));
+    public override string ToString() => (ExecutablePath == string.Empty ? "docker" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Watches the build context of the services and rebuilds or refreshes the containers when the files are updated.", ShortName, "compose", "watch", string.Join(" ", Services));
 }

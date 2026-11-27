@@ -2,7 +2,6 @@
 // ReSharper disable InconsistentNaming
 namespace HostApi;
 using Internal.Unity;
-using Internal;
 
 /// <summary>
 /// Enable usage data collection.
@@ -55,7 +54,7 @@ public partial record UnityAnalyticsOptIn(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable usage data collection.", ShortName, "analytics", "opt-in");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable usage data collection.", ShortName, "analytics", "opt-in");
 }
 
 /// <summary>
@@ -109,7 +108,7 @@ public partial record UnityAnalyticsOptOut(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable usage data collection.", ShortName, "analytics", "opt-out");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable usage data collection.", ShortName, "analytics", "opt-out");
 }
 
 /// <summary>
@@ -163,7 +162,7 @@ public partial record UnityAnalyticsStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show current analytics consent status.", ShortName, "analytics", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show current analytics consent status.", ShortName, "analytics", "status");
 }
 
 /// <summary>
@@ -220,7 +219,7 @@ public partial record UnityAssetsInspect(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the contents of a .unitypackage without importing it.", ShortName, "assets", "inspect", File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the contents of a .unitypackage without importing it.", ShortName, "assets", "inspect", File.ToArg());
 }
 
 /// <summary>
@@ -294,7 +293,7 @@ public partial record UnityAssetsExport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export project assets to a .unitypackage.", ShortName, "assets", "export", string.Join(" ", AssetPath));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export project assets to a .unitypackage.", ShortName, "assets", "export", string.Join(" ", AssetPath));
 }
 
 /// <summary>
@@ -362,7 +361,7 @@ public partial record UnityAssetsImport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import a .unitypackage into a project using the Editor in batch mode.", ShortName, "assets", "import", File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import a .unitypackage into a project using the Editor in batch mode.", ShortName, "assets", "import", File.ToArg());
 }
 
 /// <summary>
@@ -433,7 +432,7 @@ public partial record UnityAuthLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sign in to your Unity account.", ShortName, "auth", "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sign in to your Unity account.", ShortName, "auth", "login");
 }
 
 /// <summary>
@@ -487,7 +486,7 @@ public partial record UnityAuthStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether you are signed in.", ShortName, "auth", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether you are signed in.", ShortName, "auth", "status");
 }
 
 /// <summary>
@@ -541,7 +540,7 @@ public partial record UnityAuthAccounts(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List stored accounts and show which one is active.", ShortName, "auth", "accounts");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List stored accounts and show which one is active.", ShortName, "auth", "accounts");
 }
 
 /// <summary>
@@ -598,7 +597,7 @@ public partial record UnityAuthSwitch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a stored account the active account.", ShortName, "auth", "switch", Account.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a stored account the active account.", ShortName, "auth", "switch", Account.ToArg());
 }
 
 /// <summary>
@@ -663,7 +662,7 @@ public partial record UnityAuthDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or set the default account for a Unity project.", ShortName, "auth", "default", Account.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or set the default account for a Unity project.", ShortName, "auth", "default", Account.ToArg());
 }
 
 /// <summary>
@@ -725,7 +724,7 @@ public partial record UnityAuthLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sign out and clear stored credentials, or sign out one stored account.", ShortName, "auth", "logout", Account.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sign out and clear stored credentials, or sign out one stored account.", ShortName, "auth", "logout", Account.ToArg());
 }
 
 /// <summary>
@@ -779,7 +778,7 @@ public partial record UnityAuthConsumers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the applications that have used your sign-in.", ShortName, "auth", "consumers");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the applications that have used your sign-in.", ShortName, "auth", "consumers");
 }
 
 /// <summary>
@@ -841,7 +840,7 @@ public partial record UnityAuthRevoke(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop an application from using your sign-in.", ShortName, "auth", "revoke", Application.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop an application from using your sign-in.", ShortName, "auth", "revoke", Application.ToArg());
 }
 
 /// <summary>
@@ -901,7 +900,7 @@ public partial record UnityAuthToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print an access token for scripts and other tools.", ShortName, "auth", "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print an access token for scripts and other tools.", ShortName, "auth", "token");
 }
 
 /// <summary>
@@ -955,7 +954,7 @@ public partial record UnityAuthBrokerEnsure(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start the sign-in service if it isn't running.", ShortName, "auth", "broker", "ensure");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start the sign-in service if it isn't running.", ShortName, "auth", "broker", "ensure");
 }
 
 /// <summary>
@@ -1033,7 +1032,7 @@ public partial record UnityBug(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report a bug directly to the Unity bug reporter.", ShortName, "bug");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report a bug directly to the Unity bug reporter.", ShortName, "bug");
 }
 
 /// <summary>
@@ -1104,7 +1103,7 @@ public partial record UnityBugMcp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the Issue Tracker MCP server config for an AI assistant client.", ShortName, "bug", "mcp", Client.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the Issue Tracker MCP server config for an AI assistant client.", ShortName, "bug", "mcp", Client.ToArg());
 }
 
 /// <summary>
@@ -1256,7 +1255,7 @@ public partial record UnityBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a Unity project from the command line.", ShortName, "build", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a Unity project from the command line.", ShortName, "build", Project.ToArg());
 }
 
 /// <summary>
@@ -1316,7 +1315,7 @@ public partial record UnityBuildRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Launch the project's most recent successful build without rebuilding.", ShortName, "build", "run", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Launch the project's most recent successful build without rebuilding.", ShortName, "build", "run", Project.ToArg());
 }
 
 /// <summary>
@@ -1370,7 +1369,7 @@ public partial record UnityCacheInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show download cache location and size.", ShortName, "cache", "info");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show download cache location and size.", ShortName, "cache", "info");
 }
 
 /// <summary>
@@ -1429,7 +1428,7 @@ public partial record UnityCacheClean(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove all files from the download cache.", ShortName, "cache", "clean");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove all files from the download cache.", ShortName, "cache", "clean");
 }
 
 /// <summary>
@@ -1492,7 +1491,7 @@ public partial record UnityCacheKey(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a deterministic cache key for CI cache steps.", ShortName, "cache", "key", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a deterministic cache key for CI cache steps.", ShortName, "cache", "key", Path.ToArg());
 }
 
 /// <summary>
@@ -1549,7 +1548,7 @@ public partial record UnityChangelog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release notes for the installed CLI.", ShortName, "changelog");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release notes for the installed CLI.", ShortName, "changelog");
 }
 
 /// <summary>
@@ -1623,7 +1622,7 @@ public partial record UnityCiInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Write a CI workflow that installs the CLI, restores the caches, installs the editor, activates a license, tests, and builds.", ShortName, "ci", "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Write a CI workflow that installs the CLI, restores the caches, installs the editor, activates a license, tests, and builds.", ShortName, "ci", "init");
 }
 
 /// <summary>
@@ -1677,7 +1676,7 @@ public partial record UnityCloudStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show cloud sign-in state and active organization.", ShortName, "cloud", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show cloud sign-in state and active organization.", ShortName, "cloud", "status");
 }
 
 /// <summary>
@@ -1731,7 +1730,7 @@ public partial record UnityCloudOrgCurrent(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the active default organization id.", ShortName, "cloud", "org", "current");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the active default organization id.", ShortName, "cloud", "org", "current");
 }
 
 /// <summary>
@@ -1811,7 +1810,7 @@ public partial record UnityCloudOrgCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Unity Cloud organization.", ShortName, "cloud", "org", "create", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Unity Cloud organization.", ShortName, "cloud", "org", "create", Name.ToArg());
 }
 
 /// <summary>
@@ -1868,7 +1867,7 @@ public partial record UnityCloudOrgSetDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the active default organization.", ShortName, "cloud", "org", "set-default", IdOrName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the active default organization.", ShortName, "cloud", "org", "set-default", IdOrName.ToArg());
 }
 
 /// <summary>
@@ -1922,7 +1921,7 @@ public partial record UnityCloudOrgClearDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the active default organization.", ShortName, "cloud", "org", "clear-default");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the active default organization.", ShortName, "cloud", "org", "clear-default");
 }
 
 /// <summary>
@@ -1988,7 +1987,7 @@ public partial record UnityCloudProject(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity Cloud projects.", ShortName, "cloud", "project");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity Cloud projects.", ShortName, "cloud", "project");
 }
 
 /// <summary>
@@ -2042,7 +2041,7 @@ public partial record UnityCloudProjectCurrent(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the active default project id for the active organization.", ShortName, "cloud", "project", "current");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the active default project id for the active organization.", ShortName, "cloud", "project", "current");
 }
 
 /// <summary>
@@ -2099,7 +2098,7 @@ public partial record UnityCloudProjectSetDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the active default project for the active organization.", ShortName, "cloud", "project", "set-default", IdOrName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the active default project for the active organization.", ShortName, "cloud", "project", "set-default", IdOrName.ToArg());
 }
 
 /// <summary>
@@ -2153,7 +2152,7 @@ public partial record UnityCloudProjectClearDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the active default project for the active organization.", ShortName, "cloud", "project", "clear-default");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the active default project for the active organization.", ShortName, "cloud", "project", "clear-default");
 }
 
 /// <summary>
@@ -2248,7 +2247,7 @@ public partial record UnityCollaborationAnnotations(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity Collaboration annotations.", ShortName, "collaboration", "annotations");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity Collaboration annotations.", ShortName, "collaboration", "annotations");
 }
 
 /// <summary>
@@ -2325,7 +2324,7 @@ public partial record UnityCollaborationAnnotationsCount(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Count annotation threads for a target.", ShortName, "collaboration", "annotations", "count", Target.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Count annotation threads for a target.", ShortName, "collaboration", "annotations", "count", Target.ToArg());
 }
 
 /// <summary>
@@ -2423,7 +2422,7 @@ public partial record UnityCollaborationAnnotationsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new annotation on a target.", ShortName, "collaboration", "annotations", "create", Target.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new annotation on a target.", ShortName, "collaboration", "annotations", "create", Target.ToArg());
 }
 
 /// <summary>
@@ -2489,7 +2488,7 @@ public partial record UnityCollaborationAnnotationsDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an annotation.", ShortName, "collaboration", "annotations", "delete", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an annotation.", ShortName, "collaboration", "annotations", "delete", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -2558,7 +2557,7 @@ public partial record UnityCollaborationAnnotationsDeleteFields(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove one or more metadata fields from an annotation.", ShortName, "collaboration", "annotations", "delete-fields", AnnotationId.ToArg(), string.Join(" ", Field));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove one or more metadata fields from an annotation.", ShortName, "collaboration", "annotations", "delete-fields", AnnotationId.ToArg(), string.Join(" ", Field));
 }
 
 /// <summary>
@@ -2632,7 +2631,7 @@ public partial record UnityCollaborationAnnotationsExport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export all annotations on a project as JSON.", ShortName, "collaboration", "annotations", "export");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export all annotations on a project as JSON.", ShortName, "collaboration", "annotations", "export");
 }
 
 /// <summary>
@@ -2706,7 +2705,7 @@ public partial record UnityCollaborationAnnotationsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a single annotation by ID.", ShortName, "collaboration", "annotations", "get", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a single annotation by ID.", ShortName, "collaboration", "annotations", "get", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -2787,7 +2786,7 @@ public partial record UnityCollaborationAnnotationsUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing annotation.", ShortName, "collaboration", "annotations", "update", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing annotation.", ShortName, "collaboration", "annotations", "update", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -2879,7 +2878,7 @@ public partial record UnityCollaborationAnnotationsReplies(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List replies for a root annotation.", ShortName, "collaboration", "annotations", "replies", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List replies for a root annotation.", ShortName, "collaboration", "annotations", "replies", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -2945,7 +2944,7 @@ public partial record UnityCollaborationAnnotationsResolve(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as resolved.", ShortName, "collaboration", "annotations", "resolve", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as resolved.", ShortName, "collaboration", "annotations", "resolve", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -3014,7 +3013,7 @@ public partial record UnityCollaborationAnnotationsStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transition an annotation to a new status.", ShortName, "collaboration", "annotations", "status", AnnotationId.ToArg(), Status.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transition an annotation to a new status.", ShortName, "collaboration", "annotations", "status", AnnotationId.ToArg(), Status.ToArg());
 }
 
 /// <summary>
@@ -3080,7 +3079,7 @@ public partial record UnityCollaborationAnnotationsUnresolve(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as unresolved.", ShortName, "collaboration", "annotations", "unresolve", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as unresolved.", ShortName, "collaboration", "annotations", "unresolve", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -3151,7 +3150,7 @@ public partial record UnityCollaborationAttachments(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage annotation attachments.", ShortName, "collaboration", "attachments", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage annotation attachments.", ShortName, "collaboration", "attachments", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -3220,7 +3219,7 @@ public partial record UnityCollaborationAttachmentsDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an attachment from an annotation.", ShortName, "collaboration", "attachments", "delete", AnnotationId.ToArg(), AttachmentId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an attachment from an annotation.", ShortName, "collaboration", "attachments", "delete", AnnotationId.ToArg(), AttachmentId.ToArg());
 }
 
 /// <summary>
@@ -3295,7 +3294,7 @@ public partial record UnityCollaborationAttachmentsUpdateFile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a file attachment.", ShortName, "collaboration", "attachments", "update", "file", AnnotationId.ToArg(), AttachmentId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a file attachment.", ShortName, "collaboration", "attachments", "update", "file", AnnotationId.ToArg(), AttachmentId.ToArg());
 }
 
 /// <summary>
@@ -3376,7 +3375,7 @@ public partial record UnityCollaborationAttachmentsUpdateSketch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a sketch attachment.", ShortName, "collaboration", "attachments", "update", "sketch", AnnotationId.ToArg(), AttachmentId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a sketch attachment.", ShortName, "collaboration", "attachments", "update", "sketch", AnnotationId.ToArg(), AttachmentId.ToArg());
 }
 
 /// <summary>
@@ -3463,7 +3462,7 @@ public partial record UnityCollaborationAttachmentsUpdateSpatial(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a spatial-3d attachment.", ShortName, "collaboration", "attachments", "update", "spatial", AnnotationId.ToArg(), AttachmentId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a spatial-3d attachment.", ShortName, "collaboration", "attachments", "update", "spatial", AnnotationId.ToArg(), AttachmentId.ToArg());
 }
 
 /// <summary>
@@ -3538,7 +3537,7 @@ public partial record UnityCollaborationAttachmentsUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a file as an attachment on an annotation.", ShortName, "collaboration", "attachments", "upload", AnnotationId.ToArg(), File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a file as an attachment on an annotation.", ShortName, "collaboration", "attachments", "upload", AnnotationId.ToArg(), File.ToArg());
 }
 
 /// <summary>
@@ -3618,7 +3617,7 @@ public partial record UnityCollaborationAttachmentsDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download an attachment to disk.", ShortName, "collaboration", "attachments", "download", AnnotationId.ToArg(), AttachmentId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download an attachment to disk.", ShortName, "collaboration", "attachments", "download", AnnotationId.ToArg(), AttachmentId.ToArg());
 }
 
 /// <summary>
@@ -3693,7 +3692,7 @@ public partial record UnityCollaborationAttachmentsAddFile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a file attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "file", AnnotationId.ToArg(), File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a file attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "file", AnnotationId.ToArg(), File.ToArg());
 }
 
 /// <summary>
@@ -3774,7 +3773,7 @@ public partial record UnityCollaborationAttachmentsAddSketch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a sketch attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "sketch", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a sketch attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "sketch", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -3855,7 +3854,7 @@ public partial record UnityCollaborationAttachmentsAddSpatial(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a spatial-3d attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "spatial", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a spatial-3d attachment to an annotation.", ShortName, "collaboration", "attachments", "add", "spatial", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -3929,7 +3928,7 @@ public partial record UnityCollaborationJiraServerAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a new Jira server configuration.", ShortName, "collaboration", "jira", "server", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a new Jira server configuration.", ShortName, "collaboration", "jira", "server", "add");
 }
 
 /// <summary>
@@ -3989,7 +3988,7 @@ public partial record UnityCollaborationJiraServerDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a Jira server configuration.", ShortName, "collaboration", "jira", "server", "delete", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a Jira server configuration.", ShortName, "collaboration", "jira", "server", "delete", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4066,7 +4065,7 @@ public partial record UnityCollaborationJiraServerUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a Jira server configuration.", ShortName, "collaboration", "jira", "server", "update", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a Jira server configuration.", ShortName, "collaboration", "jira", "server", "update", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4137,7 +4136,7 @@ public partial record UnityCollaborationJiraServerTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test connection to a Jira server.", ShortName, "collaboration", "jira", "server", "test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test connection to a Jira server.", ShortName, "collaboration", "jira", "server", "test");
 }
 
 /// <summary>
@@ -4200,7 +4199,7 @@ public partial record UnityCollaborationJiraServerUsers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search users in a Jira server configuration.", ShortName, "collaboration", "jira", "server", "users", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search users in a Jira server configuration.", ShortName, "collaboration", "jira", "server", "users", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4260,7 +4259,7 @@ public partial record UnityCollaborationJiraServerProjects(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List Jira projects for a server configuration.", ShortName, "collaboration", "jira", "server", "projects", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List Jira projects for a server configuration.", ShortName, "collaboration", "jira", "server", "projects", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4323,7 +4322,7 @@ public partial record UnityCollaborationJiraServerPermissions(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check required Jira permissions for a server configuration.", ShortName, "collaboration", "jira", "server", "permissions", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check required Jira permissions for a server configuration.", ShortName, "collaboration", "jira", "server", "permissions", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4389,7 +4388,7 @@ public partial record UnityCollaborationJiraProjectAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a Jira project configuration under a server.", ShortName, "collaboration", "jira", "project", "add", ServerConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a Jira project configuration under a server.", ShortName, "collaboration", "jira", "project", "add", ServerConfigId.ToArg());
 }
 
 /// <summary>
@@ -4449,7 +4448,7 @@ public partial record UnityCollaborationJiraProjectDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a Jira project configuration.", ShortName, "collaboration", "jira", "project", "delete", ProjectConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a Jira project configuration.", ShortName, "collaboration", "jira", "project", "delete", ProjectConfigId.ToArg());
 }
 
 /// <summary>
@@ -4509,7 +4508,7 @@ public partial record UnityCollaborationJiraProjectLink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link a Unity project to a Jira project configuration.", ShortName, "collaboration", "jira", "project", "link", UnityProjectId.ToArg(), ProjectConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link a Unity project to a Jira project configuration.", ShortName, "collaboration", "jira", "project", "link", UnityProjectId.ToArg(), ProjectConfigId.ToArg());
 }
 
 /// <summary>
@@ -4569,7 +4568,7 @@ public partial record UnityCollaborationJiraProjectUnlink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a Unity project from a Jira project configuration.", ShortName, "collaboration", "jira", "project", "unlink", UnityProjectId.ToArg(), ProjectConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a Unity project from a Jira project configuration.", ShortName, "collaboration", "jira", "project", "unlink", UnityProjectId.ToArg(), ProjectConfigId.ToArg());
 }
 
 /// <summary>
@@ -4640,7 +4639,7 @@ public partial record UnityCollaborationJiraProjectUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a Jira project configuration.", ShortName, "collaboration", "jira", "project", "update", ProjectConfigId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a Jira project configuration.", ShortName, "collaboration", "jira", "project", "update", ProjectConfigId.ToArg());
 }
 
 /// <summary>
@@ -4714,7 +4713,7 @@ public partial record UnityCollaborationJiraIssues(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Jira issues linked to annotations.", ShortName, "collaboration", "jira", "issues");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Jira issues linked to annotations.", ShortName, "collaboration", "jira", "issues");
 }
 
 /// <summary>
@@ -4801,7 +4800,7 @@ public partial record UnityCollaborationJiraIssuesCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Jira issue linked to an annotation.", ShortName, "collaboration", "jira", "issues", "create", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Jira issue linked to an annotation.", ShortName, "collaboration", "jira", "issues", "create", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -4870,7 +4869,7 @@ public partial record UnityCollaborationJiraIssuesGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show details of a Jira issue.", ShortName, "collaboration", "jira", "issues", "get", JiraIssueId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show details of a Jira issue.", ShortName, "collaboration", "jira", "issues", "get", JiraIssueId.ToArg());
 }
 
 /// <summary>
@@ -4942,7 +4941,7 @@ public partial record UnityCollaborationJiraIssuesLink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link an existing Jira issue to an annotation.", ShortName, "collaboration", "jira", "issues", "link", AnnotationId.ToArg(), JiraIssueId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link an existing Jira issue to an annotation.", ShortName, "collaboration", "jira", "issues", "link", AnnotationId.ToArg(), JiraIssueId.ToArg());
 }
 
 /// <summary>
@@ -5016,7 +5015,7 @@ public partial record UnityCollaborationJiraIssuesSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search Jira issues in a project configuration.", ShortName, "collaboration", "jira", "issues", "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search Jira issues in a project configuration.", ShortName, "collaboration", "jira", "issues", "search");
 }
 
 /// <summary>
@@ -5082,7 +5081,7 @@ public partial record UnityCollaborationJiraIssuesTypes(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List Jira issue types for a project configuration.", ShortName, "collaboration", "jira", "issues", "types");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List Jira issue types for a project configuration.", ShortName, "collaboration", "jira", "issues", "types");
 }
 
 /// <summary>
@@ -5151,7 +5150,7 @@ public partial record UnityCollaborationJiraIssuesUnlink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a Jira issue from an annotation.", ShortName, "collaboration", "jira", "issues", "unlink", AnnotationId.ToArg(), JiraIssueId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a Jira issue from an annotation.", ShortName, "collaboration", "jira", "issues", "unlink", AnnotationId.ToArg(), JiraIssueId.ToArg());
 }
 
 /// <summary>
@@ -5211,7 +5210,7 @@ public partial record UnityCollaborationJiraConfigs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read Jira configurations.", ShortName, "collaboration", "jira", "configs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read Jira configurations.", ShortName, "collaboration", "jira", "configs");
 }
 
 /// <summary>
@@ -5280,7 +5279,7 @@ public partial record UnityCollaborationReactionsAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an emoji reaction to an annotation thread.", ShortName, "collaboration", "reactions", "add", AnnotationId.ToArg(), Emoji.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an emoji reaction to an annotation thread.", ShortName, "collaboration", "reactions", "add", AnnotationId.ToArg(), Emoji.ToArg());
 }
 
 /// <summary>
@@ -5349,7 +5348,7 @@ public partial record UnityCollaborationReactionsRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an emoji reaction from an annotation thread.", ShortName, "collaboration", "reactions", "remove", AnnotationId.ToArg(), Emoji.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an emoji reaction from an annotation thread.", ShortName, "collaboration", "reactions", "remove", AnnotationId.ToArg(), Emoji.ToArg());
 }
 
 /// <summary>
@@ -5418,7 +5417,7 @@ public partial record UnityCollaborationRead(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as read.", ShortName, "collaboration", "read", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark an annotation thread as read.", ShortName, "collaboration", "read", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -5484,7 +5483,7 @@ public partial record UnityCollaborationSubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to notifications for an annotation thread.", ShortName, "collaboration", "subscribe", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to notifications for an annotation thread.", ShortName, "collaboration", "subscribe", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -5553,7 +5552,7 @@ public partial record UnityCollaborationThumbnailUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a thumbnail for an annotation.", ShortName, "collaboration", "thumbnail", "upload", AnnotationId.ToArg(), File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a thumbnail for an annotation.", ShortName, "collaboration", "thumbnail", "upload", AnnotationId.ToArg(), File.ToArg());
 }
 
 /// <summary>
@@ -5625,7 +5624,7 @@ public partial record UnityCollaborationThumbnailDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the thumbnail for an annotation.", ShortName, "collaboration", "thumbnail", "download", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the thumbnail for an annotation.", ShortName, "collaboration", "thumbnail", "download", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -5691,7 +5690,7 @@ public partial record UnityCollaborationUnsubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from notifications for an annotation thread.", ShortName, "collaboration", "unsubscribe", AnnotationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from notifications for an annotation thread.", ShortName, "collaboration", "unsubscribe", AnnotationId.ToArg());
 }
 
 /// <summary>
@@ -5748,7 +5747,7 @@ public partial record UnityCompletion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a shell completion script.", ShortName, "completion", Shell.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a shell completion script.", ShortName, "completion", Shell.ToArg());
 }
 
 /// <summary>
@@ -5813,7 +5812,7 @@ public partial record UnityConfigProxy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View or change the configured proxy server.", ShortName, "config", "proxy", Url.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View or change the configured proxy server.", ShortName, "config", "proxy", Url.ToArg());
 }
 
 /// <summary>
@@ -5870,7 +5869,7 @@ public partial record UnityConfigUpdateCheck(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable or disable the background check for CLI updates.", ShortName, "config", "update-check", State.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable or disable the background check for CLI updates.", ShortName, "config", "update-check", State.ToArg());
 }
 
 /// <summary>
@@ -5932,7 +5931,7 @@ public partial record UnityConfigAccelerator(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View or change the configured Unity Accelerator.", ShortName, "config", "accelerator", Endpoint.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View or change the configured Unity Accelerator.", ShortName, "config", "accelerator", Endpoint.ToArg());
 }
 
 /// <summary>
@@ -5989,7 +5988,7 @@ public partial record UnityConfigGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the value of a configuration key.", ShortName, "config", "get", Key.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the value of a configuration key.", ShortName, "config", "get", Key.ToArg());
 }
 
 /// <summary>
@@ -6049,7 +6048,7 @@ public partial record UnityConfigSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the value of a configuration key.", ShortName, "config", "set", Key.ToArg(), Value.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set the value of a configuration key.", ShortName, "config", "set", Key.ToArg(), Value.ToArg());
 }
 
 /// <summary>
@@ -6106,7 +6105,7 @@ public partial record UnityConfigUnset(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear a configuration key.", ShortName, "config", "unset", Key.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear a configuration key.", ShortName, "config", "unset", Key.ToArg());
 }
 
 /// <summary>
@@ -6166,7 +6165,7 @@ public partial record UnityConfigResolve(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show a build/test default's resolved value and which layer supplied it.", ShortName, "config", "resolve", Key.ToArg(), Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show a build/test default's resolved value and which layer supplied it.", ShortName, "config", "resolve", Key.ToArg(), Project.ToArg());
 }
 
 /// <summary>
@@ -6220,7 +6219,7 @@ public partial record UnityConfigPath(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show where the CLI keeps its configuration.", ShortName, "config", "path");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show where the CLI keeps its configuration.", ShortName, "config", "path");
 }
 
 /// <summary>
@@ -6274,7 +6273,7 @@ public partial record UnityContextCurrent(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the active context and the settings it pins.", ShortName, "context", "current");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the active context and the settings it pins.", ShortName, "context", "current");
 }
 
 /// <summary>
@@ -6331,7 +6330,7 @@ public partial record UnityContextSave(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your current settings as a named context.", ShortName, "context", "save", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your current settings as a named context.", ShortName, "context", "save", Name.ToArg());
 }
 
 /// <summary>
@@ -6388,7 +6387,7 @@ public partial record UnityContextUse(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a saved context.", ShortName, "context", "use", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a saved context.", ShortName, "context", "use", Name.ToArg());
 }
 
 /// <summary>
@@ -6445,7 +6444,7 @@ public partial record UnityContextDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a saved context.", ShortName, "context", "delete", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a saved context.", ShortName, "context", "delete", Name.ToArg());
 }
 
 /// <summary>
@@ -6499,7 +6498,7 @@ public partial record UnityDiagnoseProxy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a redacted proxy diagnostic report and write a copy to the logs directory.", ShortName, "diagnose", "proxy");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a redacted proxy diagnostic report and write a copy to the logs directory.", ShortName, "diagnose", "proxy");
 }
 
 /// <summary>
@@ -6553,7 +6552,7 @@ public partial record UnityDiagnoseUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show why this install is or is not updating.", ShortName, "diagnose", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show why this install is or is not updating.", ShortName, "diagnose", "update");
 }
 
 /// <summary>
@@ -6607,7 +6606,7 @@ public partial record UnityDiagnoseAccelerator(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the resolved Unity Accelerator endpoint, the project cache server settings, and whether the endpoint answers.", ShortName, "diagnose", "accelerator");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the resolved Unity Accelerator endpoint, the project cache server settings, and whether the endpoint answers.", ShortName, "diagnose", "accelerator");
 }
 
 /// <summary>
@@ -6696,7 +6695,7 @@ public partial record UnityDocs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open Unity documentation for a class or topic, matched to your project's editor version.", ShortName, "docs", Topic.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open Unity documentation for a class or topic, matched to your project's editor version.", ShortName, "docs", Topic.ToArg());
 }
 
 /// <summary>
@@ -6758,7 +6757,7 @@ public partial record UnityDocsToc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the documentation pages for your project's editor version.", ShortName, "docs", "toc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the documentation pages for your project's editor version.", ShortName, "docs", "toc");
 }
 
 /// <summary>
@@ -6820,7 +6819,7 @@ public partial record UnityDocsCacheAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download a version's documentation pages for offline use.", ShortName, "docs", "cache", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download a version's documentation pages for offline use.", ShortName, "docs", "cache", "add");
 }
 
 /// <summary>
@@ -6882,7 +6881,7 @@ public partial record UnityDocsCacheClear(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete cached documentation, every version or one.", ShortName, "docs", "cache", "clear");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete cached documentation, every version or one.", ShortName, "docs", "cache", "clear");
 }
 
 /// <summary>
@@ -6947,7 +6946,7 @@ public partial record UnityDoctor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print diagnostic info about your Unity CLI environment.", ShortName, "doctor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print diagnostic info about your Unity CLI environment.", ShortName, "doctor");
 }
 
 /// <summary>
@@ -7012,7 +7011,7 @@ public partial record UnityEditorAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an existing Unity editor to the Hub.", ShortName, "editor", "add", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an existing Unity editor to the Hub.", ShortName, "editor", "add", Path.ToArg());
 }
 
 /// <summary>
@@ -7072,7 +7071,7 @@ public partial record UnityEditorModule(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage modules for an installed editor.", ShortName, "editor", "module", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage modules for an installed editor.", ShortName, "editor", "module", Version.ToArg());
 }
 
 /// <summary>
@@ -7149,7 +7148,7 @@ public partial record UnityEditorModuleAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add modules to an installed editor.", ShortName, "editor", "module", "add", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add modules to an installed editor.", ShortName, "editor", "module", "add", Version.ToArg());
 }
 
 /// <summary>
@@ -7209,7 +7208,7 @@ public partial record UnityEditorModuleRefresh(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-fetch the module list for a located editor.", ShortName, "editor", "module", "refresh", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-fetch the module list for a located editor.", ShortName, "editor", "module", "refresh", Version.ToArg());
 }
 
 /// <summary>
@@ -7277,7 +7276,7 @@ public partial record UnityEditorModuleRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove installed modules from an editor.", ShortName, "editor", "module", "remove", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove installed modules from an editor.", ShortName, "editor", "module", "remove", Version.ToArg());
 }
 
 /// <summary>
@@ -7348,7 +7347,7 @@ public partial record UnityEditors(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity editors.", ShortName, "editors");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage Unity editors.", ShortName, "editors");
 }
 
 /// <summary>
@@ -7410,7 +7409,7 @@ public partial record UnityEditorsAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an existing Unity editor to the Hub.", ShortName, "editors", "add", string.Join(" ", Path));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an existing Unity editor to the Hub.", ShortName, "editors", "add", string.Join(" ", Path));
 }
 
 /// <summary>
@@ -7472,7 +7471,7 @@ public partial record UnityEditorsDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or set the default editor version used when no version is specified.", ShortName, "editors", "default", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or set the default editor version used when no version is specified.", ShortName, "editors", "default", Version.ToArg());
 }
 
 /// <summary>
@@ -7526,7 +7525,7 @@ public partial record UnityEditorsRunning(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List running Unity editors and the project each has open.", ShortName, "editors", "running");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List running Unity editors and the project each has open.", ShortName, "editors", "running");
 }
 
 /// <summary>
@@ -7594,7 +7593,7 @@ public partial record UnityEditorsPrune(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find editors no registered project uses, and optionally uninstall them.", ShortName, "editors", "prune");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find editors no registered project uses, and optionally uninstall them.", ShortName, "editors", "prune");
 }
 
 /// <summary>
@@ -7651,7 +7650,7 @@ public partial record UnityEditorsVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Structurally verify an installed editor тАФ check its files and modules are present on disk.", ShortName, "editors", "verify", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Structurally verify an installed editor тАФ check its files and modules are present on disk.", ShortName, "editors", "verify", Version.ToArg());
 }
 
 /// <summary>
@@ -7708,7 +7707,7 @@ public partial record UnityEditorsInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release details for a Unity editor version.", ShortName, "editors", "info", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release details for a Unity editor version.", ShortName, "editors", "info", Version.ToArg());
 }
 
 /// <summary>
@@ -7768,7 +7767,7 @@ public partial record UnityEditorsModule(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage modules for an installed editor.", ShortName, "editors", "module", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage modules for an installed editor.", ShortName, "editors", "module", Version.ToArg());
 }
 
 /// <summary>
@@ -7845,7 +7844,7 @@ public partial record UnityEditorsModuleAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add modules to an installed editor.", ShortName, "editors", "module", "add", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add modules to an installed editor.", ShortName, "editors", "module", "add", Version.ToArg());
 }
 
 /// <summary>
@@ -7905,7 +7904,7 @@ public partial record UnityEditorsModuleRefresh(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-fetch the module list for a located editor.", ShortName, "editors", "module", "refresh", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-fetch the module list for a located editor.", ShortName, "editors", "module", "refresh", Version.ToArg());
 }
 
 /// <summary>
@@ -7973,7 +7972,7 @@ public partial record UnityEditorsModuleRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove installed modules from an editor.", ShortName, "editors", "module", "remove", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove installed modules from an editor.", ShortName, "editors", "module", "remove", Version.ToArg());
 }
 
 /// <summary>
@@ -8030,7 +8029,7 @@ public partial record UnityEditorsInstallPath(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or change the global editor install path.", ShortName, "editors", "install-path");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or change the global editor install path.", ShortName, "editors", "install-path");
 }
 
 /// <summary>
@@ -8087,7 +8086,7 @@ public partial record UnityEditorsPath(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the install directory of an installed Unity editor version.", ShortName, "editors", "path", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the install directory of an installed Unity editor version.", ShortName, "editors", "path", Version.ToArg());
 }
 
 /// <summary>
@@ -8176,7 +8175,7 @@ public partial record UnityEditorsUpgrade(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade an installed editor to the newest patch in its release line.", ShortName, "editors", "upgrade", Editor.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade an installed editor to the newest patch in its release line.", ShortName, "editors", "upgrade", Editor.ToArg());
 }
 
 /// <summary>
@@ -8230,7 +8229,7 @@ public partial record UnityEnv(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print Unity Hub environment paths and version.", ShortName, "env");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print Unity Hub environment paths and version.", ShortName, "env");
 }
 
 /// <summary>
@@ -8301,7 +8300,7 @@ public partial record UnityHubInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity Hub.", ShortName, "hub", "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity Hub.", ShortName, "hub", "install");
 }
 
 /// <summary>
@@ -8417,7 +8416,7 @@ public partial record UnityInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a Unity editor.", ShortName, "install", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a Unity editor.", ShortName, "install", Version.ToArg());
 }
 
 /// <summary>
@@ -8492,7 +8491,7 @@ public partial record UnityJobStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show a detached job's state, progress, and result.", ShortName, "job", "status", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show a detached job's state, progress, and result.", ShortName, "job", "status", JobId.ToArg());
 }
 
 /// <summary>
@@ -8573,7 +8572,7 @@ public partial record UnityJobWait(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a detached job to finish and print its result.", ShortName, "job", "wait", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a detached job to finish and print its result.", ShortName, "job", "wait", JobId.ToArg());
 }
 
 /// <summary>
@@ -8648,7 +8647,7 @@ public partial record UnityJobCancel(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Request cancellation of a detached job.", ShortName, "job", "cancel", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Request cancellation of a detached job.", ShortName, "job", "cancel", JobId.ToArg());
 }
 
 /// <summary>
@@ -8755,7 +8754,7 @@ public partial record UnityInstallModules(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or list modules for an installed editor.", ShortName, "install-modules");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or list modules for an installed editor.", ShortName, "install-modules");
 }
 
 /// <summary>
@@ -8817,7 +8816,7 @@ public partial record UnityInstallPath(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set or get the editor install path.", ShortName, "install-path");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set or get the editor install path.", ShortName, "install-path");
 }
 
 /// <summary>
@@ -8874,7 +8873,7 @@ public partial record UnityLanguage(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or change the CLI display language.", ShortName, "language");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show or change the CLI display language.", ShortName, "language");
 }
 
 /// <summary>
@@ -8928,7 +8927,7 @@ public partial record UnityLicenseStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the current Unity license state.", ShortName, "license", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the current Unity license state.", ShortName, "license", "status");
 }
 
 /// <summary>
@@ -9002,7 +9001,7 @@ public partial record UnityLicenseActivate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Activate a Unity license.", ShortName, "license", "activate");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Activate a Unity license.", ShortName, "license", "activate");
 }
 
 /// <summary>
@@ -9061,7 +9060,7 @@ public partial record UnityLicenseReturn(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Return the active Unity licenses.", ShortName, "license", "return");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Return the active Unity licenses.", ShortName, "license", "return");
 }
 
 /// <summary>
@@ -9115,7 +9114,7 @@ public partial record UnityLicenseServerStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the floating license server status and available seats.", ShortName, "license", "server", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the floating license server status and available seats.", ShortName, "license", "server", "status");
 }
 
 /// <summary>
@@ -9169,7 +9168,7 @@ public partial record UnityLicenseServerHealth(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the floating license server's health.", ShortName, "license", "server", "health");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the floating license server's health.", ShortName, "license", "server", "health");
 }
 
 /// <summary>
@@ -9240,7 +9239,7 @@ public partial record UnityLogs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read and tail the Hub log file.", ShortName, "logs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read and tail the Hub log file.", ShortName, "logs");
 }
 
 /// <summary>
@@ -9332,7 +9331,7 @@ public partial record UnityMcp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("MCP server and client configuration for Unity Editor.", ShortName, "mcp");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("MCP server and client configuration for Unity Editor.", ShortName, "mcp");
 }
 
 /// <summary>
@@ -9409,7 +9408,7 @@ public partial record UnityMcpConfigure(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Write MCP server config for an AI agent client.", ShortName, "mcp", "configure", Client.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Write MCP server config for an AI agent client.", ShortName, "mcp", "configure", Client.ToArg());
 }
 
 /// <summary>
@@ -9469,7 +9468,7 @@ public partial record UnityModules(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List and manage Unity editor modules.", ShortName, "modules", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List and manage Unity editor modules.", ShortName, "modules", Version.ToArg());
 }
 
 /// <summary>
@@ -9534,7 +9533,7 @@ public partial record UnityPipelineInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity Pipeline package to a Unity project.", ShortName, "pipeline", "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity Pipeline package to a Unity project.", ShortName, "pipeline", "install");
 }
 
 /// <summary>
@@ -9591,7 +9590,7 @@ public partial record UnityPipelineUpgrade(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade the Unity Pipeline package to the latest version if a newer one is available.", ShortName, "pipeline", "upgrade");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade the Unity Pipeline package to the latest version if a newer one is available.", ShortName, "pipeline", "upgrade");
 }
 
 /// <summary>
@@ -9645,7 +9644,7 @@ public partial record UnityPipelineEditors(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all Unity Editor instances and their Pipeline package status.", ShortName, "pipeline", "editors");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all Unity Editor instances and their Pipeline package status.", ShortName, "pipeline", "editors");
 }
 
 /// <summary>
@@ -9699,7 +9698,7 @@ public partial record UnityPipelineListVersions(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all available versions of the Unity Pipeline package.", ShortName, "pipeline", "list-versions");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all available versions of the Unity Pipeline package.", ShortName, "pipeline", "list-versions");
 }
 
 /// <summary>
@@ -9759,7 +9758,7 @@ public partial record UnityPipelineCloudBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run builds and inspect Unity Build Automation targets, builds, the project and its tooling.", ShortName, "pipeline", "cloud-build");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run builds and inspect Unity Build Automation targets, builds, the project and its tooling.", ShortName, "pipeline", "cloud-build");
 }
 
 /// <summary>
@@ -9861,7 +9860,7 @@ public partial record UnityPipelineCloudBuildTargets(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Build Automation build targets.", ShortName, "pipeline", "cloud-build", "targets");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Build Automation build targets.", ShortName, "pipeline", "cloud-build", "targets");
 }
 
 /// <summary>
@@ -9918,7 +9917,7 @@ public partial record UnityPipelineCloudBuildTargetsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "get", TargetId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "get", TargetId.ToArg());
 }
 
 /// <summary>
@@ -10097,7 +10096,7 @@ public partial record UnityPipelineCloudBuildTargetsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "create");
 }
 
 /// <summary>
@@ -10279,7 +10278,7 @@ public partial record UnityPipelineCloudBuildTargetsUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change a Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "update", TargetId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change a Build Automation build target.", ShortName, "pipeline", "cloud-build", "targets", "update", TargetId.ToArg());
 }
 
 /// <summary>
@@ -10342,7 +10341,7 @@ public partial record UnityPipelineCloudBuildTargetsAuditlog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the configuration changes of a build target.", ShortName, "pipeline", "cloud-build", "targets", "auditlog", TargetId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the configuration changes of a build target.", ShortName, "pipeline", "cloud-build", "targets", "auditlog", TargetId.ToArg());
 }
 
 /// <summary>
@@ -10396,7 +10395,7 @@ public partial record UnityPipelineCloudBuildTargetsGroups(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List this projectтАЩs build target groups.", ShortName, "pipeline", "cloud-build", "targets", "groups");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List this projectтАЩs build target groups.", ShortName, "pipeline", "cloud-build", "targets", "groups");
 }
 
 /// <summary>
@@ -10459,7 +10458,7 @@ public partial record UnityPipelineCloudBuildBuilds(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start, cancel and inspect Build Automation builds.", ShortName, "pipeline", "cloud-build", "builds");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start, cancel and inspect Build Automation builds.", ShortName, "pipeline", "cloud-build", "builds");
 }
 
 /// <summary>
@@ -10519,7 +10518,7 @@ public partial record UnityPipelineCloudBuildBuildsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Build Automation build.", ShortName, "pipeline", "cloud-build", "builds", "get", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Build Automation build.", ShortName, "pipeline", "cloud-build", "builds", "get", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10579,7 +10578,7 @@ public partial record UnityPipelineCloudBuildBuildsSteps(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's steps.", ShortName, "pipeline", "cloud-build", "builds", "steps", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's steps.", ShortName, "pipeline", "cloud-build", "builds", "steps", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10639,7 +10638,7 @@ public partial record UnityPipelineCloudBuildBuildsTimeline(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a build's timeline.", ShortName, "pipeline", "cloud-build", "builds", "timeline", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a build's timeline.", ShortName, "pipeline", "cloud-build", "builds", "timeline", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10699,7 +10698,7 @@ public partial record UnityPipelineCloudBuildBuildsFailures(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's recorded failures.", ShortName, "pipeline", "cloud-build", "builds", "failures", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's recorded failures.", ShortName, "pipeline", "cloud-build", "builds", "failures", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10759,7 +10758,7 @@ public partial record UnityPipelineCloudBuildBuildsArtifacts(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's artifacts.", ShortName, "pipeline", "cloud-build", "builds", "artifacts", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List a Build Automation build's artifacts.", ShortName, "pipeline", "cloud-build", "builds", "artifacts", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10827,7 +10826,7 @@ public partial record UnityPipelineCloudBuildBuildsLog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a Build Automation build's log.", ShortName, "pipeline", "cloud-build", "builds", "log", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a Build Automation build's log.", ShortName, "pipeline", "cloud-build", "builds", "log", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -10898,7 +10897,7 @@ public partial record UnityPipelineCloudBuildBuildsDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download one artifact file from a Build Automation build.", ShortName, "pipeline", "cloud-build", "builds", "download", BuildNumber.ToArg(), Filename.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download one artifact file from a Build Automation build.", ShortName, "pipeline", "cloud-build", "builds", "download", BuildNumber.ToArg(), Filename.ToArg());
 }
 
 /// <summary>
@@ -10966,7 +10965,7 @@ public partial record UnityPipelineCloudBuildBuildsStart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a Build Automation build on one build target.", ShortName, "pipeline", "cloud-build", "builds", "start");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a Build Automation build on one build target.", ShortName, "pipeline", "cloud-build", "builds", "start");
 }
 
 /// <summary>
@@ -11034,7 +11033,7 @@ public partial record UnityPipelineCloudBuildBuildsCancel(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a Build Automation build, or every build in progress on one build target.", ShortName, "pipeline", "cloud-build", "builds", "cancel", BuildNumber.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a Build Automation build, or every build in progress on one build target.", ShortName, "pipeline", "cloud-build", "builds", "cancel", BuildNumber.ToArg());
 }
 
 /// <summary>
@@ -11105,7 +11104,7 @@ public partial record UnityPipelineCloudBuildCredentialsAndroidUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "android", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "android", "upload");
 }
 
 /// <summary>
@@ -11173,7 +11172,7 @@ public partial record UnityPipelineCloudBuildCredentialsIosUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "ios", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "ios", "upload");
 }
 
 /// <summary>
@@ -11250,7 +11249,7 @@ public partial record UnityPipelineCloudBuildCredentialsOsxUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "osx", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "osx", "upload");
 }
 
 /// <summary>
@@ -11315,7 +11314,7 @@ public partial record UnityPipelineCloudBuildCredentialsUwpUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "uwp", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload signing credentials to the project.", ShortName, "pipeline", "cloud-build", "credentials", "uwp", "upload");
 }
 
 /// <summary>
@@ -11395,7 +11394,7 @@ public partial record UnityPipelineCloudBuildConnectionsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Connect the project to a repository.", ShortName, "pipeline", "cloud-build", "connections", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Connect the project to a repository.", ShortName, "pipeline", "cloud-build", "connections", "create");
 }
 
 /// <summary>
@@ -11466,7 +11465,7 @@ public partial record UnityPipelineCloudBuildScmCheckUrl(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check that Build Automation can reach a repository.", ShortName, "pipeline", "cloud-build", "scm", "check-url");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check that Build Automation can reach a repository.", ShortName, "pipeline", "cloud-build", "scm", "check-url");
 }
 
 /// <summary>
@@ -11520,7 +11519,7 @@ public partial record UnityPipelineCloudBuildOrgFreeTier(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether the organization has reached its free tier build limit.", ShortName, "pipeline", "cloud-build", "org", "free-tier");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether the organization has reached its free tier build limit.", ShortName, "pipeline", "cloud-build", "org", "free-tier");
 }
 
 /// <summary>
@@ -11574,7 +11573,7 @@ public partial record UnityPipelineCloudBuildProjectGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the current projectтАЩs identity and status.", ShortName, "pipeline", "cloud-build", "project", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the current projectтАЩs identity and status.", ShortName, "pipeline", "cloud-build", "project", "get");
 }
 
 /// <summary>
@@ -11628,7 +11627,7 @@ public partial record UnityPipelineCloudBuildProjectStats(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show build statistics for the current project.", ShortName, "pipeline", "cloud-build", "project", "stats");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show build statistics for the current project.", ShortName, "pipeline", "cloud-build", "project", "stats");
 }
 
 /// <summary>
@@ -11685,7 +11684,7 @@ public partial record UnityPipelineCloudBuildToolingUnity(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Unity Editor versions.", ShortName, "pipeline", "cloud-build", "tooling", "unity");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Unity Editor versions.", ShortName, "pipeline", "cloud-build", "tooling", "unity");
 }
 
 /// <summary>
@@ -11742,7 +11741,7 @@ public partial record UnityPipelineCloudBuildToolingUnityGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one supported Unity Editor version.", ShortName, "pipeline", "cloud-build", "tooling", "unity", "get", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one supported Unity Editor version.", ShortName, "pipeline", "cloud-build", "tooling", "unity", "get", Version.ToArg());
 }
 
 /// <summary>
@@ -11796,7 +11795,7 @@ public partial record UnityPipelineCloudBuildToolingXcode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Xcode versions.", ShortName, "pipeline", "cloud-build", "tooling", "xcode");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Xcode versions.", ShortName, "pipeline", "cloud-build", "tooling", "xcode");
 }
 
 /// <summary>
@@ -11850,7 +11849,7 @@ public partial record UnityPipelineCloudBuildToolingVisualStudio(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Visual Studio versions.", ShortName, "pipeline", "cloud-build", "tooling", "visual-studio");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported Visual Studio versions.", ShortName, "pipeline", "cloud-build", "tooling", "visual-studio");
 }
 
 /// <summary>
@@ -11916,7 +11915,7 @@ public partial record UnityPipelineCloudBuildToolingOs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported operating system versions.", ShortName, "pipeline", "cloud-build", "tooling", "os");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up supported operating system versions.", ShortName, "pipeline", "cloud-build", "tooling", "os");
 }
 
 /// <summary>
@@ -11973,7 +11972,7 @@ public partial record UnityPipelineCloudBuildToolingOsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one supported operating system version.", ShortName, "pipeline", "cloud-build", "tooling", "os", "get", Value.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one supported operating system version.", ShortName, "pipeline", "cloud-build", "tooling", "os", "get", Value.ToArg());
 }
 
 /// <summary>
@@ -12033,7 +12032,7 @@ public partial record UnityPipelineCloudBuildToolingPlatforms(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up the platforms you can build for.", ShortName, "pipeline", "cloud-build", "tooling", "platforms");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up the platforms you can build for.", ShortName, "pipeline", "cloud-build", "tooling", "platforms");
 }
 
 /// <summary>
@@ -12093,7 +12092,7 @@ public partial record UnityPipelineCloudBuildToolingMachineTypes(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up the build machines available to this project.", ShortName, "pipeline", "cloud-build", "tooling", "machine-types");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Look up the build machines available to this project.", ShortName, "pipeline", "cloud-build", "tooling", "machine-types");
 }
 
 /// <summary>
@@ -12150,7 +12149,7 @@ public partial record UnityPipelineAutomation(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run and inspect Unity Pipeline Automation resources.", ShortName, "pipeline", "automation");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run and inspect Unity Pipeline Automation resources.", ShortName, "pipeline", "automation");
 }
 
 /// <summary>
@@ -12210,7 +12209,7 @@ public partial record UnityPipelineAutomationApps(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation apps.", ShortName, "pipeline", "automation", "apps");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation apps.", ShortName, "pipeline", "automation", "apps");
 }
 
 /// <summary>
@@ -12267,7 +12266,7 @@ public partial record UnityPipelineAutomationAppsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation app.", ShortName, "pipeline", "automation", "apps", "get", AppId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation app.", ShortName, "pipeline", "automation", "apps", "get", AppId.ToArg());
 }
 
 /// <summary>
@@ -12330,7 +12329,7 @@ public partial record UnityPipelineAutomationAppsVersions(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect an appтАЩs versions or create a new one.", ShortName, "pipeline", "automation", "apps", "versions", AppId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect an appтАЩs versions or create a new one.", ShortName, "pipeline", "automation", "apps", "versions", AppId.ToArg());
 }
 
 /// <summary>
@@ -12390,7 +12389,7 @@ public partial record UnityPipelineAutomationAppsVersionsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one version of one app.", ShortName, "pipeline", "automation", "apps", "versions", "get", AppId.ToArg(), Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one version of one app.", ShortName, "pipeline", "automation", "apps", "versions", "get", AppId.ToArg(), Version.ToArg());
 }
 
 /// <summary>
@@ -12453,7 +12452,7 @@ public partial record UnityPipelineAutomationAppsVersionsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new draft version of one app.", ShortName, "pipeline", "automation", "apps", "versions", "create", AppId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new draft version of one app.", ShortName, "pipeline", "automation", "apps", "versions", "create", AppId.ToArg());
 }
 
 /// <summary>
@@ -12522,7 +12521,7 @@ public partial record UnityPipelineAutomationAppsActionsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an action on a draft version of one app.", ShortName, "pipeline", "automation", "apps", "actions", "create", AppId.ToArg(), Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an action on a draft version of one app.", ShortName, "pipeline", "automation", "apps", "actions", "create", AppId.ToArg(), Version.ToArg());
 }
 
 /// <summary>
@@ -12603,7 +12602,7 @@ public partial record UnityPipelineAutomationAppsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Pipeline Automation app and its first version.", ShortName, "pipeline", "automation", "apps", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Pipeline Automation app and its first version.", ShortName, "pipeline", "automation", "apps", "create");
 }
 
 /// <summary>
@@ -12663,7 +12662,7 @@ public partial record UnityPipelineAutomationPipelines(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run and inspect Pipeline Automation pipelines.", ShortName, "pipeline", "automation", "pipelines");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run and inspect Pipeline Automation pipelines.", ShortName, "pipeline", "automation", "pipelines");
 }
 
 /// <summary>
@@ -12720,7 +12719,7 @@ public partial record UnityPipelineAutomationPipelinesGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation pipeline.", ShortName, "pipeline", "automation", "pipelines", "get", PipelineId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation pipeline.", ShortName, "pipeline", "automation", "pipelines", "get", PipelineId.ToArg());
 }
 
 /// <summary>
@@ -12783,7 +12782,7 @@ public partial record UnityPipelineAutomationPipelinesVersions(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect a pipelineтАЩs version history.", ShortName, "pipeline", "automation", "pipelines", "versions", PipelineId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect a pipelineтАЩs version history.", ShortName, "pipeline", "automation", "pipelines", "versions", PipelineId.ToArg());
 }
 
 /// <summary>
@@ -12843,7 +12842,7 @@ public partial record UnityPipelineAutomationPipelinesVersionsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one version of one pipeline.", ShortName, "pipeline", "automation", "pipelines", "versions", "get", PipelineId.ToArg(), Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one version of one pipeline.", ShortName, "pipeline", "automation", "pipelines", "versions", "get", PipelineId.ToArg(), Version.ToArg());
 }
 
 /// <summary>
@@ -12914,7 +12913,7 @@ public partial record UnityPipelineAutomationPipelinesTrigger(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a job from one version of a Pipeline Automation pipeline.", ShortName, "pipeline", "automation", "pipelines", "trigger", PipelineId.ToArg(), Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a job from one version of a Pipeline Automation pipeline.", ShortName, "pipeline", "automation", "pipelines", "trigger", PipelineId.ToArg(), Version.ToArg());
 }
 
 /// <summary>
@@ -12986,7 +12985,7 @@ public partial record UnityPipelineAutomationPipelinesCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Pipeline Automation pipeline and its first version.", ShortName, "pipeline", "automation", "pipelines", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a Pipeline Automation pipeline and its first version.", ShortName, "pipeline", "automation", "pipelines", "create");
 }
 
 /// <summary>
@@ -13046,7 +13045,7 @@ public partial record UnityPipelineAutomationJobs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Follow, act on and inspect Pipeline Automation jobs.", ShortName, "pipeline", "automation", "jobs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Follow, act on and inspect Pipeline Automation jobs.", ShortName, "pipeline", "automation", "jobs");
 }
 
 /// <summary>
@@ -13103,7 +13102,7 @@ public partial record UnityPipelineAutomationJobsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "get", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "get", JobId.ToArg());
 }
 
 /// <summary>
@@ -13157,7 +13156,7 @@ public partial record UnityPipelineAutomationJobsStats(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show running, queued, and concurrency-limit job counts.", ShortName, "pipeline", "automation", "jobs", "stats");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show running, queued, and concurrency-limit job counts.", ShortName, "pipeline", "automation", "jobs", "stats");
 }
 
 /// <summary>
@@ -13214,7 +13213,7 @@ public partial record UnityPipelineAutomationJobsWatch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Follow a Pipeline Automation job until it ends or waits on a person.", ShortName, "pipeline", "automation", "jobs", "watch", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Follow a Pipeline Automation job until it ends or waits on a person.", ShortName, "pipeline", "automation", "jobs", "watch", JobId.ToArg());
 }
 
 /// <summary>
@@ -13279,7 +13278,7 @@ public partial record UnityPipelineAutomationJobsLogs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a Pipeline Automation job's logs, or one step's.", ShortName, "pipeline", "automation", "jobs", "logs", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a Pipeline Automation job's logs, or one step's.", ShortName, "pipeline", "automation", "jobs", "logs", JobId.ToArg());
 }
 
 /// <summary>
@@ -13341,7 +13340,7 @@ public partial record UnityPipelineAutomationJobsTerminate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Terminate a running Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "terminate", JobId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Terminate a running Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "terminate", JobId.ToArg());
 }
 
 /// <summary>
@@ -13404,7 +13403,7 @@ public partial record UnityPipelineAutomationJobsResume(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resume a suspended step of a Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "resume", JobId.ToArg(), StepId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resume a suspended step of a Pipeline Automation job.", ShortName, "pipeline", "automation", "jobs", "resume", JobId.ToArg(), StepId.ToArg());
 }
 
 /// <summary>
@@ -13467,7 +13466,7 @@ public partial record UnityPipelineAutomationJobsApprove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Approve a step of a Pipeline Automation job that's waiting for approval.", ShortName, "pipeline", "automation", "jobs", "approve", JobId.ToArg(), StepId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Approve a step of a Pipeline Automation job that's waiting for approval.", ShortName, "pipeline", "automation", "jobs", "approve", JobId.ToArg(), StepId.ToArg());
 }
 
 /// <summary>
@@ -13535,7 +13534,7 @@ public partial record UnityPipelineAutomationJobsReject(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reject a step of a Pipeline Automation job that's waiting for approval.", ShortName, "pipeline", "automation", "jobs", "reject", JobId.ToArg(), StepId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reject a step of a Pipeline Automation job that's waiting for approval.", ShortName, "pipeline", "automation", "jobs", "reject", JobId.ToArg(), StepId.ToArg());
 }
 
 /// <summary>
@@ -13595,7 +13594,7 @@ public partial record UnityPipelineAutomationAutomations(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation automations.", ShortName, "pipeline", "automation", "automations");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation automations.", ShortName, "pipeline", "automation", "automations");
 }
 
 /// <summary>
@@ -13652,7 +13651,7 @@ public partial record UnityPipelineAutomationAutomationsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation automation.", ShortName, "pipeline", "automation", "automations", "get", AutomationId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation automation.", ShortName, "pipeline", "automation", "automations", "get", AutomationId.ToArg());
 }
 
 /// <summary>
@@ -13712,7 +13711,7 @@ public partial record UnityPipelineAutomationBots(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation bots.", ShortName, "pipeline", "automation", "bots");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation bots.", ShortName, "pipeline", "automation", "bots");
 }
 
 /// <summary>
@@ -13769,7 +13768,7 @@ public partial record UnityPipelineAutomationBotsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation bot.", ShortName, "pipeline", "automation", "bots", "get", BotId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation bot.", ShortName, "pipeline", "automation", "bots", "get", BotId.ToArg());
 }
 
 /// <summary>
@@ -13826,7 +13825,7 @@ public partial record UnityPipelineAutomationProfiles(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation configuration profiles.", ShortName, "pipeline", "automation", "profiles");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation configuration profiles.", ShortName, "pipeline", "automation", "profiles");
 }
 
 /// <summary>
@@ -13883,7 +13882,7 @@ public partial record UnityPipelineAutomationProfilesGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation configuration profile.", ShortName, "pipeline", "automation", "profiles", "get", ProfileId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation configuration profile.", ShortName, "pipeline", "automation", "profiles", "get", ProfileId.ToArg());
 }
 
 /// <summary>
@@ -13958,7 +13957,7 @@ public partial record UnityPipelineAutomationTemplates(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation pipeline templates.", ShortName, "pipeline", "automation", "templates");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect Pipeline Automation pipeline templates.", ShortName, "pipeline", "automation", "templates");
 }
 
 /// <summary>
@@ -14015,7 +14014,7 @@ public partial record UnityPipelineAutomationTemplatesGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation pipeline template.", ShortName, "pipeline", "automation", "templates", "get", TemplateId.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show one Pipeline Automation pipeline template.", ShortName, "pipeline", "automation", "templates", "get", TemplateId.ToArg());
 }
 
 /// <summary>
@@ -14077,7 +14076,7 @@ public partial record UnityPlugin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View and manage the external components Unity installs for you.", ShortName, "plugin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View and manage the external components Unity installs for you.", ShortName, "plugin");
 }
 
 /// <summary>
@@ -14137,7 +14136,7 @@ public partial record UnityPluginChangelog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the release notes for a tool.", ShortName, "plugin", "changelog", Id.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the release notes for a tool.", ShortName, "plugin", "changelog", Id.ToArg());
 }
 
 /// <summary>
@@ -14208,7 +14207,7 @@ public partial record UnityPluginInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download and install a managed tool.", ShortName, "plugin", "install", Id.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download and install a managed tool.", ShortName, "plugin", "install", Id.ToArg());
 }
 
 /// <summary>
@@ -14270,7 +14269,7 @@ public partial record UnityPluginRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the copy the Unity CLI installed.", ShortName, "plugin", "remove", Id.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the copy the Unity CLI installed.", ShortName, "plugin", "remove", Id.ToArg());
 }
 
 /// <summary>
@@ -14344,7 +14343,7 @@ public partial record UnityPluginUpgrade(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-install a managed tool when its pinned build changed.", ShortName, "plugin", "upgrade", Id.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-install a managed tool when its pinned build changed.", ShortName, "plugin", "upgrade", Id.ToArg());
 }
 
 /// <summary>
@@ -14430,7 +14429,7 @@ public partial record UnityProjects(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, open, upgrade, and link local Unity projects.", ShortName, "projects", Pattern.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, open, upgrade, and link local Unity projects.", ShortName, "projects", Pattern.ToArg());
 }
 
 /// <summary>
@@ -14487,7 +14486,7 @@ public partial record UnityProjectsAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Register existing Unity project folders in the Hub registry.", ShortName, "projects", "add", string.Join(" ", Paths));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Register existing Unity project folders in the Hub registry.", ShortName, "projects", "add", string.Join(" ", Paths));
 }
 
 /// <summary>
@@ -14555,7 +14554,7 @@ public partial record UnityProjectsClean(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a project's regenerable cache folders.", ShortName, "projects", "clean", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a project's regenerable cache folders.", ShortName, "projects", "clean", Project.ToArg());
 }
 
 /// <summary>
@@ -14617,7 +14616,7 @@ public partial record UnityProjectsRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove projects from the Hub registry.", ShortName, "projects", "remove", string.Join(" ", Paths));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove projects from the Hub registry.", ShortName, "projects", "remove", string.Join(" ", Paths));
 }
 
 /// <summary>
@@ -14674,7 +14673,7 @@ public partial record UnityProjectsInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show details for a local Unity project.", ShortName, "projects", "info", PathOrName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show details for a local Unity project.", ShortName, "projects", "info", PathOrName.ToArg());
 }
 
 /// <summary>
@@ -14811,7 +14810,7 @@ public partial record UnityProjectsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new Unity project and register it in the Hub.", ShortName, "projects", "create", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new Unity project and register it in the Hub.", ShortName, "projects", "create", Name.ToArg());
 }
 
 /// <summary>
@@ -14886,7 +14885,7 @@ public partial record UnityProjectsExec(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a command in every registered project that matches the filters.", ShortName, "projects", "exec");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a command in every registered project that matches the filters.", ShortName, "projects", "exec");
 }
 
 /// <summary>
@@ -14972,7 +14971,7 @@ public partial record UnityProjectsClone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a remote repository and register the Unity project it contains.", ShortName, "projects", "clone", Url.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a remote repository and register the Unity project it contains.", ShortName, "projects", "clone", Url.ToArg());
 }
 
 /// <summary>
@@ -15046,7 +15045,7 @@ public partial record UnityProjectsLinkCloud(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link or connect a local project to Unity Cloud.", ShortName, "projects", "link", "cloud", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link or connect a local project to Unity Cloud.", ShortName, "projects", "link", "cloud", Path.ToArg());
 }
 
 /// <summary>
@@ -15168,7 +15167,7 @@ public partial record UnityProjectsLinkVcs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publish a local project to a new GitHub or GitLab repository, or adopt one it already has.", ShortName, "projects", "link", "vcs", Path.ToArg(), Url.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publish a local project to a new GitHub or GitLab repository, or adopt one it already has.", ShortName, "projects", "link", "vcs", Path.ToArg(), Url.ToArg());
 }
 
 /// <summary>
@@ -15260,7 +15259,7 @@ public partial record UnityProjectsOpen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a Unity project by name, fuzzy title match, or path.", ShortName, "projects", "open", Pattern.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a Unity project by name, fuzzy title match, or path.", ShortName, "projects", "open", Pattern.ToArg());
 }
 
 /// <summary>
@@ -15317,7 +15316,7 @@ public partial record UnityProjectsPin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pin (favorite) one or more projects by name or path pattern.", ShortName, "projects", "pin", Pattern.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pin (favorite) one or more projects by name or path pattern.", ShortName, "projects", "pin", Pattern.ToArg());
 }
 
 /// <summary>
@@ -15374,7 +15373,7 @@ public partial record UnityProjectsUnpin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpin (unfavorite) one or more projects by name or path pattern.", ShortName, "projects", "unpin", Pattern.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpin (unfavorite) one or more projects by name or path pattern.", ShortName, "projects", "unpin", Pattern.ToArg());
 }
 
 /// <summary>
@@ -15442,7 +15441,7 @@ public partial record UnityProjectsRequire(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assert that the required editor version is installed, installing it if necessary.", ShortName, "projects", "require", PathOrName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assert that the required editor version is installed, installing it if necessary.", ShortName, "projects", "require", PathOrName.ToArg());
 }
 
 /// <summary>
@@ -15496,7 +15495,7 @@ public partial record UnityProjectsReport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Group registered projects by required editor version, and flag missing installs and non-LTS streams.", ShortName, "projects", "report");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Group registered projects by required editor version, and flag missing installs and non-LTS streams.", ShortName, "projects", "report");
 }
 
 /// <summary>
@@ -15558,7 +15557,7 @@ public partial record UnityProjectsSize(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report a project's disk usage by folder, or summarize every registered project.", ShortName, "projects", "size", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report a project's disk usage by folder, or summarize every registered project.", ShortName, "projects", "size", Project.ToArg());
 }
 
 /// <summary>
@@ -15626,7 +15625,7 @@ public partial record UnityProjectsVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a project for integrity problems that break a build, without launching the Editor.", ShortName, "projects", "verify", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a project for integrity problems that break a build, without launching the Editor.", ShortName, "projects", "verify", Project.ToArg());
 }
 
 /// <summary>
@@ -15694,7 +15693,7 @@ public partial record UnityProjectsUnlinkCloud(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable Unity Cloud for a local project.", ShortName, "projects", "unlink", "cloud", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable Unity Cloud for a local project.", ShortName, "projects", "unlink", "cloud", Path.ToArg());
 }
 
 /// <summary>
@@ -15759,7 +15758,7 @@ public partial record UnityProjectsUnlinkVcs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove all git remotes from a local project, including any you added yourself such as upstream.", ShortName, "projects", "unlink", "vcs", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove all git remotes from a local project, including any you added yourself such as upstream.", ShortName, "projects", "unlink", "vcs", Path.ToArg());
 }
 
 /// <summary>
@@ -15842,7 +15841,7 @@ public partial record UnityProjectsUpgrade(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade a Unity project to a different editor version.", ShortName, "projects", "upgrade", PathOrName.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade a Unity project to a different editor version.", ShortName, "projects", "upgrade", PathOrName.ToArg());
 }
 
 /// <summary>
@@ -15899,7 +15898,7 @@ public partial record UnityProjectsExport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export the Hub project list to a JSON file.", ShortName, "projects", "export");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export the Hub project list to a JSON file.", ShortName, "projects", "export");
 }
 
 /// <summary>
@@ -15959,7 +15958,7 @@ public partial record UnityProjectsImport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import a Hub project list from a previously exported JSON file.", ShortName, "projects", "import", File.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import a Hub project list from a previously exported JSON file.", ShortName, "projects", "import", File.ToArg());
 }
 
 /// <summary>
@@ -16027,7 +16026,7 @@ public partial record UnityProjectsClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close the Unity editor that has a project open.", ShortName, "projects", "close", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close the Unity editor that has a project open.", ShortName, "projects", "close", Project.ToArg());
 }
 
 /// <summary>
@@ -16093,7 +16092,7 @@ public partial record UnityProjectsAudit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open Project Auditor in the project's running Editor, ready for you to run an analysis.", ShortName, "projects", "audit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open Project Auditor in the project's running Editor, ready for you to run an analysis.", ShortName, "projects", "audit");
 }
 
 /// <summary>
@@ -16212,7 +16211,7 @@ public partial record UnityCommand(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute commands on connected Unity Editor instances, or list available commands.", ShortName, "command", Command.ToArg(), string.Join(" ", EditorArgs));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute commands on connected Unity Editor instances, or list available commands.", ShortName, "command", Command.ToArg(), string.Join(" ", EditorArgs));
 }
 
 /// <summary>
@@ -16274,7 +16273,7 @@ public partial record UnityCommands(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List every command and subcommand as a machine-readable manifest.", ShortName, "commands");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List every command and subcommand as a machine-readable manifest.", ShortName, "commands");
 }
 
 /// <summary>
@@ -16345,7 +16344,7 @@ public partial record UnityTemplates(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Browse, inspect, create, edit, and delete Unity project templates.", ShortName, "templates");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Browse, inspect, create, edit, and delete Unity project templates.", ShortName, "templates");
 }
 
 /// <summary>
@@ -16405,7 +16404,7 @@ public partial record UnityTemplatesInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show detailed information about a Unity project template.", ShortName, "templates", "info", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show detailed information about a Unity project template.", ShortName, "templates", "info", Name.ToArg());
 }
 
 /// <summary>
@@ -16488,7 +16487,7 @@ public partial record UnityTemplatesCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a custom template from an existing Unity project.", ShortName, "templates", "create", ProjectPath.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a custom template from an existing Unity project.", ShortName, "templates", "create", ProjectPath.ToArg());
 }
 
 /// <summary>
@@ -16571,7 +16570,7 @@ public partial record UnityTemplatesPack(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pack a Unity project into a portable template archive.", ShortName, "templates", "pack", ProjectPath.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pack a Unity project into a portable template archive.", ShortName, "templates", "pack", ProjectPath.ToArg());
 }
 
 /// <summary>
@@ -16636,7 +16635,7 @@ public partial record UnityTemplatesDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a user-generated custom template.", ShortName, "templates", "delete", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a user-generated custom template.", ShortName, "templates", "delete", Name.ToArg());
 }
 
 /// <summary>
@@ -16698,7 +16697,7 @@ public partial record UnityTemplatesLocation(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get, set, or reset the default storage path for custom templates.", ShortName, "templates", "location");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get, set, or reset the default storage path for custom templates.", ShortName, "templates", "location");
 }
 
 /// <summary>
@@ -16778,7 +16777,7 @@ public partial record UnityTemplatesEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a custom.", ShortName, "templates", "edit", Name.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a custom.", ShortName, "templates", "edit", Name.ToArg());
 }
 
 /// <summary>
@@ -16843,7 +16842,7 @@ public partial record UnityTermsAccept(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Accept the Unity Editor Software Terms for an installed Editor, so it opens without the terms dialog.", ShortName, "terms", "accept", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Accept the Unity Editor Software Terms for an installed Editor, so it opens without the terms dialog.", ShortName, "terms", "accept", Version.ToArg());
 }
 
 /// <summary>
@@ -16903,7 +16902,7 @@ public partial record UnityTermsStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether the Unity Editor Software Terms are accepted for each installed Editor.", ShortName, "terms", "status", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show whether the Unity Editor Software Terms are accepted for each installed Editor.", ShortName, "terms", "status", Version.ToArg());
 }
 
 /// <summary>
@@ -17028,7 +17027,7 @@ public partial record UnityTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a project's EditMode/PlayMode tests in the editor and write a results report.", ShortName, "test", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a project's EditMode/PlayMode tests in the editor and write a results report.", ShortName, "test", Project.ToArg());
 }
 
 /// <summary>
@@ -17099,7 +17098,7 @@ public partial record UnityRecompile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Recompile a running Editor's scripts and report compile errors.", ShortName, "recompile", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Recompile a running Editor's scripts and report compile errors.", ShortName, "recompile", Path.ToArg());
 }
 
 /// <summary>
@@ -17191,7 +17190,7 @@ public partial record UnityOpen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a Unity project with the correct Editor version.", ShortName, "open", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a Unity project with the correct Editor version.", ShortName, "open", Project.ToArg());
 }
 
 /// <summary>
@@ -17259,7 +17258,7 @@ public partial record UnityClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close the Unity editor that has a project open.", ShortName, "close", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close the Unity editor that has a project open.", ShortName, "close", Project.ToArg());
 }
 
 /// <summary>
@@ -17348,7 +17347,7 @@ public partial record UnityRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a Unity project in batch mode and forward args to the editor.", ShortName, "run", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a Unity project in batch mode and forward args to the editor.", ShortName, "run", Project.ToArg());
 }
 
 /// <summary>
@@ -17422,7 +17421,7 @@ public partial record UnityReleases(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List available Unity releases.", ShortName, "releases");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List available Unity releases.", ShortName, "releases");
 }
 
 /// <summary>
@@ -17487,7 +17486,7 @@ public partial record UnitySelfUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstall the unity CLI.", ShortName, "self-uninstall");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstall the unity CLI.", ShortName, "self-uninstall");
 }
 
 /// <summary>
@@ -17546,7 +17545,7 @@ public partial record UnitySetupAll(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set up every coding agent found on this machine to work with Unity.", ShortName, "setup", "all");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set up every coding agent found on this machine to work with Unity.", ShortName, "setup", "all");
 }
 
 /// <summary>
@@ -17605,7 +17604,7 @@ public partial record UnitySetupAntigravity(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Antigravity.", ShortName, "setup", "antigravity");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Antigravity.", ShortName, "setup", "antigravity");
 }
 
 /// <summary>
@@ -17667,7 +17666,7 @@ public partial record UnitySetupClaude(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Claude Code.", ShortName, "setup", "claude");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Claude Code.", ShortName, "setup", "claude");
 }
 
 /// <summary>
@@ -17729,7 +17728,7 @@ public partial record UnitySetupCodex(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Codex.", ShortName, "setup", "codex");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Codex.", ShortName, "setup", "codex");
 }
 
 /// <summary>
@@ -17791,7 +17790,7 @@ public partial record UnitySetupCopilot(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into GitHub Copilot.", ShortName, "setup", "copilot");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into GitHub Copilot.", ShortName, "setup", "copilot");
 }
 
 /// <summary>
@@ -17853,7 +17852,7 @@ public partial record UnitySetupGrok(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Grok Build.", ShortName, "setup", "grok");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Grok Build.", ShortName, "setup", "grok");
 }
 
 /// <summary>
@@ -17915,7 +17914,7 @@ public partial record UnitySetupOpencode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills for OpenCode and a plugin that keeps them current.", ShortName, "setup", "opencode");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills for OpenCode and a plugin that keeps them current.", ShortName, "setup", "opencode");
 }
 
 /// <summary>
@@ -17974,7 +17973,7 @@ public partial record UnitySetupQwen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Qwen Code.", ShortName, "setup", "qwen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity plugin, with its Unity skills, into Qwen Code.", ShortName, "setup", "qwen");
 }
 
 /// <summary>
@@ -18033,7 +18032,7 @@ public partial record UnitySetupVscode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills for VS Code and show how to add the Unity plugin.", ShortName, "setup", "vscode");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills for VS Code and show how to add the Unity plugin.", ShortName, "setup", "vscode");
 }
 
 /// <summary>
@@ -18090,7 +18089,7 @@ public partial record UnityShell(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start an interactive shell.", ShortName, "shell");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start an interactive shell.", ShortName, "shell");
 }
 
 /// <summary>
@@ -18155,7 +18154,7 @@ public partial record UnitySkillShow(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the embedded Unity CLI agent skill to stdout without installing it.", ShortName, "skill", "show");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the embedded Unity CLI agent skill to stdout without installing it.", ShortName, "skill", "show");
 }
 
 /// <summary>
@@ -18235,7 +18234,7 @@ public partial record UnitySkillInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills into a specific AI client.", ShortName, "skill", "install", Client.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install the Unity skills into a specific AI client.", ShortName, "skill", "install", Client.ToArg());
 }
 
 /// <summary>
@@ -18300,7 +18299,7 @@ public partial record UnitySkillRefresh(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-render every previously installed Unity CLI skill against the currently-embedded tree.", ShortName, "skill", "refresh");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-render every previously installed Unity CLI skill against the currently-embedded tree.", ShortName, "skill", "refresh");
 }
 
 /// <summary>
@@ -18365,7 +18364,7 @@ public partial record UnitySkillSync(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or update the Unity skills for one AI client, without prompting; copies you edited are kept.", ShortName, "skill", "sync", Client.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or update the Unity skills for one AI client, without prompting; copies you edited are kept.", ShortName, "skill", "sync", Client.ToArg());
 }
 
 /// <summary>
@@ -18430,7 +18429,7 @@ public partial record UnitySkillDisable(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Turn off an installed skill without uninstalling it.", ShortName, "skill", "disable", Skill.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Turn off an installed skill without uninstalling it.", ShortName, "skill", "disable", Skill.ToArg());
 }
 
 /// <summary>
@@ -18495,7 +18494,7 @@ public partial record UnitySkillEnable(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Turn a disabled skill back on.", ShortName, "skill", "enable", Skill.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Turn a disabled skill back on.", ShortName, "skill", "enable", Skill.ToArg());
 }
 
 /// <summary>
@@ -18563,7 +18562,7 @@ public partial record UnityStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show live state of every connected Unity Editor.", ShortName, "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show live state of every connected Unity Editor.", ShortName, "status");
 }
 
 /// <summary>
@@ -18628,7 +18627,7 @@ public partial record UnityUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstall an installed Unity editor.", ShortName, "uninstall", Version.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstall an installed Unity editor.", ShortName, "uninstall", Version.ToArg());
 }
 
 /// <summary>
@@ -18705,7 +18704,7 @@ public partial record UnitySelfUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the unity CLI to the latest version.", ShortName, "self-update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the unity CLI to the latest version.", ShortName, "self-update");
 }
 
 /// <summary>
@@ -18821,7 +18820,7 @@ public partial record UnityVcsSetup(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get this project into version control and push a first commit, asking only what cannot be detected.", ShortName, "vcs", "setup", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get this project into version control and push a first commit, asking only what cannot be detected.", ShortName, "vcs", "setup", Path.ToArg());
 }
 
 /// <summary>
@@ -18881,7 +18880,7 @@ public partial record UnityVcsStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show what changed, grouped by what it means to Unity, with meta-file pairing problems.", ShortName, "vcs", "status", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show what changed, grouped by what it means to Unity, with meta-file pairing problems.", ShortName, "vcs", "status", Path.ToArg());
 }
 
 /// <summary>
@@ -18955,7 +18954,7 @@ public partial record UnityVcsSync(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pull safely: refuse while an Editor holds the project, pull the commits and the LFS objects, then report the reimport.", ShortName, "vcs", "sync", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pull safely: refuse while an Editor holds the project, pull the commits and the LFS objects, then report the reimport.", ShortName, "vcs", "sync", Path.ToArg());
 }
 
 /// <summary>
@@ -19023,7 +19022,7 @@ public partial record UnityVcsDoctor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the repository settings, ignore rules, LFS patterns, and package pinning a Unity project needs under version control.", ShortName, "vcs", "doctor", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the repository settings, ignore rules, LFS patterns, and package pinning a Unity project needs under version control.", ShortName, "vcs", "doctor", Path.ToArg());
 }
 
 /// <summary>
@@ -19080,7 +19079,7 @@ public partial record UnityVcsProviders(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report this machine's version control tools, which git providers it can reach and as whom, and what each host allows.", ShortName, "vcs", "providers");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report this machine's version control tools, which git providers it can reach and as whom, and what each host allows.", ShortName, "vcs", "providers");
 }
 
 /// <summary>
@@ -19154,7 +19153,7 @@ public partial record UnityVcsMergeSetup(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make Unity scene and prefab merges work in this repository, using the editor's UnityYAMLMerge tool.", ShortName, "vcs", "merge-setup", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make Unity scene and prefab merges work in this repository, using the editor's UnityYAMLMerge tool.", ShortName, "vcs", "merge-setup", Path.ToArg());
 }
 
 /// <summary>
@@ -19237,7 +19236,7 @@ public partial record UnityVcsSwitch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch branches safely.", ShortName, "vcs", "switch", Branch.ToArg(), Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch branches safely.", ShortName, "vcs", "switch", Branch.ToArg(), Path.ToArg());
 }
 
 /// <summary>
@@ -19297,7 +19296,7 @@ public partial record UnityVcsConflicts(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List unresolved merge conflicts, classified by Unity type, with whether each one can merge automatically.", ShortName, "vcs", "conflicts", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List unresolved merge conflicts, classified by Unity type, with whether each one can merge automatically.", ShortName, "vcs", "conflicts", Path.ToArg());
 }
 
 /// <summary>
@@ -19354,7 +19353,7 @@ public partial record UnityVcsExplain(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain in plain language what each branch changed in a conflicted Unity asset.", ShortName, "vcs", "explain", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain in plain language what each branch changed in a conflicted Unity asset.", ShortName, "vcs", "explain", Path.ToArg());
 }
 
 /// <summary>
@@ -19431,7 +19430,7 @@ public partial record UnityVcsResolve(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resolve a conflicted Unity asset with UnityYAMLMerge, or by taking one side.", ShortName, "vcs", "resolve", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resolve a conflicted Unity asset with UnityYAMLMerge, or by taking one side.", ShortName, "vcs", "resolve", Path.ToArg());
 }
 
 /// <summary>
@@ -19499,7 +19498,7 @@ public partial record UnityVcsDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Diff a scene or prefab by object and component name instead of by file id.", ShortName, "vcs", "diff", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Diff a scene or prefab by object and component name instead of by file id.", ShortName, "vcs", "diff", Path.ToArg());
 }
 
 /// <summary>
@@ -19568,7 +19567,7 @@ public partial record UnityVcsBlame(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show who last changed each GameObject and component in a scene or prefab.", ShortName, "vcs", "blame", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show who last changed each GameObject and component in a scene or prefab.", ShortName, "vcs", "blame", Path.ToArg());
 }
 
 /// <summary>
@@ -19628,7 +19627,7 @@ public partial record UnityVcsGuid(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show which asset each guid names, at a commit or in your working tree.", ShortName, "vcs", "guid", string.Join(" ", Guid));
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show which asset each guid names, at a commit or in your working tree.", ShortName, "vcs", "guid", string.Join(" ", Guid));
 }
 
 /// <summary>
@@ -19699,7 +19698,7 @@ public partial record UnityVcsSummarize(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize what a branch changed, ready to paste into a pull request.", ShortName, "vcs", "summarize", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize what a branch changed, ready to paste into a pull request.", ShortName, "vcs", "summarize", Path.ToArg());
 }
 
 /// <summary>
@@ -19762,7 +19761,7 @@ public partial record UnityVcsAffected(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report which assets, assemblies, and tests a change affects.", ShortName, "vcs", "affected", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report which assets, assemblies, and tests a change affects.", ShortName, "vcs", "affected", Path.ToArg());
 }
 
 /// <summary>
@@ -19822,7 +19821,7 @@ public partial record UnityVcsHooksInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or upgrade the managed pre-commit, post-checkout, and post-merge hooks.", ShortName, "vcs", "hooks", "install", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install or upgrade the managed pre-commit, post-checkout, and post-merge hooks.", ShortName, "vcs", "hooks", "install", Path.ToArg());
 }
 
 /// <summary>
@@ -19882,7 +19881,7 @@ public partial record UnityVcsHooksUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the managed hooks, leaving anything else in the file alone.", ShortName, "vcs", "hooks", "uninstall", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the managed hooks, leaving anything else in the file alone.", ShortName, "vcs", "hooks", "uninstall", Path.ToArg());
 }
 
 /// <summary>
@@ -19942,7 +19941,7 @@ public partial record UnityVcsHooksStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report which managed hooks are installed, and at which version.", ShortName, "vcs", "hooks", "status", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report which managed hooks are installed, and at which version.", ShortName, "vcs", "hooks", "status", Path.ToArg());
 }
 
 /// <summary>
@@ -20008,7 +20007,7 @@ public partial record UnityVcsGitMigrateLfs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find binaries already committed to git history and print the LFS migration command for them.", ShortName, "vcs", "git", "migrate-lfs", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find binaries already committed to git history and print the LFS migration command for them.", ShortName, "vcs", "git", "migrate-lfs", Path.ToArg());
 }
 
 /// <summary>
@@ -20091,7 +20090,7 @@ public partial record UnityVcsGitWorktreeAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a worktree for a branch, seed its Library from this one, and register it with the Hub.", ShortName, "vcs", "git", "worktree", "add", Branch.ToArg(), Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a worktree for a branch, seed its Library from this one, and register it with the Hub.", ShortName, "vcs", "git", "worktree", "add", Branch.ToArg(), Path.ToArg());
 }
 
 /// <summary>
@@ -20162,7 +20161,7 @@ public partial record UnityVcsGitWorktreeRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a worktree and drop its row from the Hub project registry.", ShortName, "vcs", "git", "worktree", "remove", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a worktree and drop its row from the Hub project registry.", ShortName, "vcs", "git", "worktree", "remove", Path.ToArg());
 }
 
 /// <summary>
@@ -20222,7 +20221,7 @@ public partial record UnityVcsUvcsLocks(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show who holds a lock, and which locks cover files you have changed.", ShortName, "vcs", "uvcs", "locks", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show who holds a lock, and which locks cover files you have changed.", ShortName, "vcs", "uvcs", "locks", Path.ToArg());
 }
 
 /// <summary>
@@ -20285,7 +20284,7 @@ public partial record UnityVcsUvcsChangesets(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List recent changesets in a stable shape for scripts and agents.", ShortName, "vcs", "uvcs", "changesets", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List recent changesets in a stable shape for scripts and agents.", ShortName, "vcs", "uvcs", "changesets", Path.ToArg());
 }
 
 /// <summary>
@@ -20357,7 +20356,7 @@ public partial record UnityVcsUvcsReview(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, read, answer, and resolve Unity Version Control code reviews.", ShortName, "vcs", "uvcs", "review", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, read, answer, and resolve Unity Version Control code reviews.", ShortName, "vcs", "uvcs", "review", Path.ToArg());
 }
 
 /// <summary>
@@ -20434,7 +20433,7 @@ public partial record UnityVcsUvcsReviewComments(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read a review's comments with the file and line each one is anchored to.", ShortName, "vcs", "uvcs", "review", "comments", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Read a review's comments with the file and line each one is anchored to.", ShortName, "vcs", "uvcs", "review", "comments", Path.ToArg());
 }
 
 /// <summary>
@@ -20503,7 +20502,7 @@ public partial record UnityVcsUvcsReviewReply(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reply to a review comment.", ShortName, "vcs", "uvcs", "review", "reply", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reply to a review comment.", ShortName, "vcs", "uvcs", "review", "reply", Path.ToArg());
 }
 
 /// <summary>
@@ -20572,7 +20571,7 @@ public partial record UnityVcsUvcsReviewResolve(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a review comment as applied in a changeset.", ShortName, "vcs", "uvcs", "review", "resolve", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a review comment as applied in a changeset.", ShortName, "vcs", "uvcs", "review", "resolve", Path.ToArg());
 }
 
 /// <summary>
@@ -20644,7 +20643,7 @@ public partial record UnityVcsUvcsReviewCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a code review of a changeset or a branch.", ShortName, "vcs", "uvcs", "review", "create", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a code review of a changeset or a branch.", ShortName, "vcs", "uvcs", "review", "create", Path.ToArg());
 }
 
 /// <summary>
@@ -20707,7 +20706,7 @@ public partial record UnityVcsUvcsReviewReviewers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List who is asked to review a code review, and where each one stands.", ShortName, "vcs", "uvcs", "review", "reviewers", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List who is asked to review a code review, and where each one stands.", ShortName, "vcs", "uvcs", "review", "reviewers", Path.ToArg());
 }
 
 /// <summary>
@@ -20773,7 +20772,7 @@ public partial record UnityVcsUvcsReviewRequest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Ask more people to review a code review.", ShortName, "vcs", "uvcs", "review", "request", Path.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Ask more people to review a code review.", ShortName, "vcs", "uvcs", "review", "request", Path.ToArg());
 }
 
 /// <summary>
@@ -20856,7 +20855,7 @@ public partial record UnityWatchTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-run unity test --affected each time a project file changes.", ShortName, "watch", "test", Project.ToArg());
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Re-run unity test --affected each time a project file changes.", ShortName, "watch", "test", Project.ToArg());
 }
 
 /// <summary>
@@ -20910,5 +20909,5 @@ public partial record UnityVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Unity CLI version and build information.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Unity CLI version and build information.", ShortName, "version");
 }

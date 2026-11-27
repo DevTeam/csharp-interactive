@@ -31,10 +31,7 @@ internal class ScriptStatePresenter(ILog<ScriptStatePresenter> log, IProperties 
                     "Properties",
                     properties.Select(i => $"{Tab}Props[\"{i.Key}\"] = \"{i.Value}\""));
 
-                return EmptyLine
-                    .Concat(vars)
-                    .Concat(EmptyLine)
-                    .Concat(props).ToArray();
+                return [.. EmptyLine, .. vars, .. EmptyLine, .. props];
             });
         }
         else

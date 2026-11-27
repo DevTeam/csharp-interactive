@@ -1,3 +1,5 @@
+namespace Build.Core;
+
 internal static class PackageLayout
 {
     public const string LibraryId = "CSharpInteractive";

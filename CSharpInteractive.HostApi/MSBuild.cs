@@ -114,7 +114,7 @@ public partial record MSBuild(
                 ("-target", Target),
                 ("-maxCpuCount", MaxCpuCount?.ToString()),
                 ("-toolsVersion", ToolsVersion),
-                ("-verbosity", Verbosity?.ToString().ToLower()),
+                ("-verbosity", Verbosity?.ToString().ToLowerInvariant()),
                 ("-warnAsError", JoinWithSemicolons(WarnAsError)),
                 ("-warnAsMessage", JoinWithSemicolons(WarnAsMessage)),
                 ("-ignoreProjectExtensions", JoinWithSemicolons(IgnoreProjectExtensions)),

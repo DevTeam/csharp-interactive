@@ -28,7 +28,7 @@ internal class LoadFileCodeSource : ICodeSource
     public IEnumerator<string> GetEnumerator()
     {
         var scope = _scriptContext.CreateScope(this);
-        return new LinesEnumerator(new List<string> {$"#load \"{Name}\""}, () => scope.Dispose());
+        return new LinesEnumerator(new List<string> {$"#load \"{Name}\""}, scope.Dispose);
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();

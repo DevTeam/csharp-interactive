@@ -2,7 +2,6 @@
 // ReSharper disable InconsistentNaming
 namespace HostApi;
 using Internal.Git;
-using Internal;
 
 /// <summary>
 /// Display version information about Git.
@@ -73,7 +72,7 @@ public partial record GitVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display version information about Git.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display version information about Git.", ShortName, "version");
 }
 
 /// <summary>
@@ -464,7 +463,7 @@ public partial record GitAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the file contents to the index.", ShortName, "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the file contents to the index.", ShortName, "add");
 }
 
 /// <summary>
@@ -564,7 +563,7 @@ public partial record GitRm(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the files from the working tree and from the index.", ShortName, "rm");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the files from the working tree and from the index.", ShortName, "rm");
 }
 
 /// <summary>
@@ -654,7 +653,7 @@ public partial record GitMv(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move or rename a file, a directory, or a symlink.", ShortName, "mv");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move or rename a file, a directory, or a symlink.", ShortName, "mv");
 }
 
 /// <summary>
@@ -817,7 +816,7 @@ public partial record GitCommit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Record the changes to the repository.", ShortName, "commit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Record the changes to the repository.", ShortName, "commit");
 }
 
 /// <summary>
@@ -932,7 +931,7 @@ public partial record GitStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the working tree status.", ShortName, "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the working tree status.", ShortName, "status");
 }
 
 /// <summary>
@@ -1146,7 +1145,7 @@ public partial record GitDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the changes between the commits, the commit and the working tree, and so on.", ShortName, "diff");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the changes between the commits, the commit and the working tree, and so on.", ShortName, "diff");
 }
 
 /// <summary>
@@ -1333,7 +1332,7 @@ public partial record GitLog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the commit logs.", ShortName, "log");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the commit logs.", ShortName, "log");
 }
 
 /// <summary>
@@ -1436,7 +1435,7 @@ public partial record GitShow(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show various types of objects.", ShortName, "show");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show various types of objects.", ShortName, "show");
 }
 
 /// <summary>
@@ -1616,7 +1615,7 @@ public partial record GitRevParse(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pick out and massage the parameters.", ShortName, "rev-parse");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pick out and massage the parameters.", ShortName, "rev-parse");
 }
 
 /// <summary>
@@ -1784,7 +1783,7 @@ public partial record GitRevList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the commit objects in the reverse chronological order.", ShortName, "rev-list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the commit objects in the reverse chronological order.", ShortName, "rev-list");
 }
 
 /// <summary>
@@ -1898,7 +1897,7 @@ public partial record GitDescribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Give an object a human-readable name based on an available ref.", ShortName, "describe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Give an object a human-readable name based on an available ref.", ShortName, "describe");
 }
 
 /// <summary>
@@ -2037,7 +2036,7 @@ public partial record GitLsFiles(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the information about the files in the index and the working tree.", ShortName, "ls-files");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the information about the files in the index and the working tree.", ShortName, "ls-files");
 }
 
 /// <summary>
@@ -2224,7 +2223,7 @@ public partial record GitGrep(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the lines that match a pattern.", ShortName, "grep");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the lines that match a pattern.", ShortName, "grep");
 }
 
 /// <summary>
@@ -2341,7 +2340,7 @@ public partial record GitBlame(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show what revision and author last modified each line of a file.", ShortName, "blame");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show what revision and author last modified each line of a file.", ShortName, "blame");
 }
 
 /// <summary>
@@ -2435,7 +2434,7 @@ public partial record GitShortlog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize the <c>git log</c> output.", ShortName, "shortlog");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize the <c>git log</c> output.", ShortName, "shortlog");
 }
 
 /// <summary>
@@ -2576,7 +2575,7 @@ public partial record GitTag(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, list, delete or verify a tag object.", ShortName, "tag");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, list, delete or verify a tag object.", ShortName, "tag");
 }
 
 /// <summary>
@@ -2729,7 +2728,7 @@ public partial record GitBranch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List, create, or delete the branches.", ShortName, "branch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List, create, or delete the branches.", ShortName, "branch");
 }
 
 /// <summary>
@@ -2862,7 +2861,7 @@ public partial record GitCheckout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the branches or restore the working tree files.", ShortName, "checkout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the branches or restore the working tree files.", ShortName, "checkout");
 }
 
 /// <summary>
@@ -2976,7 +2975,7 @@ public partial record GitSwitch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the branches.", ShortName, "switch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the branches.", ShortName, "switch");
 }
 
 /// <summary>
@@ -3129,7 +3128,7 @@ public partial record GitMerge(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Join two or more development histories together.", ShortName, "merge");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Join two or more development histories together.", ShortName, "merge");
 }
 
 /// <summary>
@@ -3315,7 +3314,7 @@ public partial record GitRebase(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reapply the commits on top of another base tip.", ShortName, "rebase");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reapply the commits on top of another base tip.", ShortName, "rebase");
 }
 
 /// <summary>
@@ -3424,7 +3423,7 @@ public partial record GitReset(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reset the current <c>HEAD</c> to the specified state.", ShortName, "reset");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reset the current <c>HEAD</c> to the specified state.", ShortName, "reset");
 }
 
 /// <summary>
@@ -3545,7 +3544,7 @@ public partial record GitRestore(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restore the working tree files.", ShortName, "restore");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restore the working tree files.", ShortName, "restore");
 }
 
 /// <summary>
@@ -3659,7 +3658,7 @@ public partial record GitRevert(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revert some existing commits.", ShortName, "revert");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revert some existing commits.", ShortName, "revert");
 }
 
 /// <summary>
@@ -3785,7 +3784,7 @@ public partial record GitCherryPick(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply the changes that some existing commits introduce.", ShortName, "cherry-pick");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply the changes that some existing commits introduce.", ShortName, "cherry-pick");
 }
 
 /// <summary>
@@ -3935,7 +3934,7 @@ public partial record GitApply(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a patch to the files and to the index.", ShortName, "apply");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a patch to the files and to the index.", ShortName, "apply");
 }
 
 /// <summary>
@@ -4094,7 +4093,7 @@ public partial record GitAm(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a series of the patches from a mailbox.", ShortName, "am");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply a series of the patches from a mailbox.", ShortName, "am");
 }
 
 /// <summary>
@@ -4259,7 +4258,7 @@ public partial record GitFormatPatch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Prepare the patches for the e-mail submission.", ShortName, "format-patch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Prepare the patches for the e-mail submission.", ShortName, "format-patch");
 }
 
 /// <summary>
@@ -4382,7 +4381,7 @@ public partial record GitRangeDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compare two commit ranges.", ShortName, "range-diff");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compare two commit ranges.", ShortName, "range-diff");
 }
 
 /// <summary>
@@ -4491,7 +4490,7 @@ public partial record GitArchive(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an archive of the files from a named tree.", ShortName, "archive");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an archive of the files from a named tree.", ShortName, "archive");
 }
 
 /// <summary>
@@ -4588,7 +4587,7 @@ public partial record GitClean(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the untracked files from the working tree.", ShortName, "clean");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the untracked files from the working tree.", ShortName, "clean");
 }
 
 /// <summary>
@@ -4681,7 +4680,7 @@ public partial record GitGc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cleanup the unnecessary files and optimize the local repository.", ShortName, "gc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cleanup the unnecessary files and optimize the local repository.", ShortName, "gc");
 }
 
 /// <summary>
@@ -4873,7 +4872,7 @@ public partial record GitFetch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the objects and the refs from another repository.", ShortName, "fetch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the objects and the refs from another repository.", ShortName, "fetch");
 }
 
 /// <summary>
@@ -5083,7 +5082,7 @@ public partial record GitPull(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetch from and integrate with another repository or a local branch.", ShortName, "pull");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetch from and integrate with another repository or a local branch.", ShortName, "pull");
 }
 
 /// <summary>
@@ -5239,7 +5238,7 @@ public partial record GitPush(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the remote refs along with the associated objects.", ShortName, "push");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the remote refs along with the associated objects.", ShortName, "push");
 }
 
 /// <summary>
@@ -5311,7 +5310,7 @@ public partial record GitRemote(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the set of the tracked repositories.", ShortName, "remote");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the set of the tracked repositories.", ShortName, "remote");
 }
 
 /// <summary>
@@ -5473,7 +5472,7 @@ public partial record GitConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get and set the repository or the global options.", ShortName, "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get and set the repository or the global options.", ShortName, "config");
 }
 
 /// <summary>
@@ -5545,7 +5544,7 @@ public partial record GitStash(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stash the changes in a dirty working directory away.", ShortName, "stash");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stash the changes in a dirty working directory away.", ShortName, "stash");
 }
 
 /// <summary>
@@ -5617,7 +5616,7 @@ public partial record GitWorktree(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage multiple working trees.", ShortName, "worktree");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage multiple working trees.", ShortName, "worktree");
 }
 
 /// <summary>
@@ -5689,7 +5688,7 @@ public partial record GitSubmodule(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize, update or inspect the submodules.", ShortName, "submodule");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize, update or inspect the submodules.", ShortName, "submodule");
 }
 
 /// <summary>
@@ -5773,7 +5772,7 @@ public partial record GitSparseCheckout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reduce the working tree to a subset of the tracked files.", ShortName, "sparse-checkout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reduce the working tree to a subset of the tracked files.", ShortName, "sparse-checkout");
 }
 
 /// <summary>
@@ -5840,7 +5839,7 @@ public partial record GitBisect(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Use the binary search to find the commit that introduced a bug.", ShortName, "bisect");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Use the binary search to find the commit that introduced a bug.", ShortName, "bisect");
 }
 
 /// <summary>
@@ -5924,7 +5923,7 @@ public partial record GitNotes(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add or inspect the object notes.", ShortName, "notes");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add or inspect the object notes.", ShortName, "notes");
 }
 
 /// <summary>
@@ -6005,7 +6004,7 @@ public partial record GitMaintenance(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the tasks to optimize the git repository data.", ShortName, "maintenance");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the tasks to optimize the git repository data.", ShortName, "maintenance");
 }
 
 /// <summary>
@@ -6083,5 +6082,5 @@ public partial record GitBundle(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "git" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move the objects and the refs by archive.", ShortName, "bundle");
+    public override string ToString() => (ExecutablePath == string.Empty ? "git" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move the objects and the refs by archive.", ShortName, "bundle");
 }

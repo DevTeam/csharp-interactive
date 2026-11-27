@@ -2,7 +2,6 @@
 // ReSharper disable InconsistentNaming
 namespace HostApi;
 using Internal.Gh;
-using Internal;
 
 /// <summary>
 /// Create an agent task (preview).
@@ -75,7 +74,7 @@ public partial record GhAgentTaskCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an agent task (preview).", ShortName, "agent-task", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an agent task (preview).", ShortName, "agent-task", "create");
 }
 
 /// <summary>
@@ -146,7 +145,7 @@ public partial record GhAgentTaskList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List agent tasks (preview).", ShortName, "agent-task", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List agent tasks (preview).", ShortName, "agent-task", "list");
 }
 
 /// <summary>
@@ -226,7 +225,7 @@ public partial record GhAgentTaskView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an agent task session.", ShortName, "agent-task", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an agent task session.", ShortName, "agent-task", "view");
 }
 
 /// <summary>
@@ -288,7 +287,7 @@ public partial record GhAliasDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete set aliases.", ShortName, "alias", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete set aliases.", ShortName, "alias", "delete");
 }
 
 /// <summary>
@@ -350,7 +349,7 @@ public partial record GhAliasImport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import aliases from the contents of a YAML file.", ShortName, "alias", "import");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import aliases from the contents of a YAML file.", ShortName, "alias", "import");
 }
 
 /// <summary>
@@ -404,7 +403,7 @@ public partial record GhAliasList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command prints out all of the aliases gh is configured to use.", ShortName, "alias", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command prints out all of the aliases gh is configured to use.", ShortName, "alias", "list");
 }
 
 /// <summary>
@@ -472,7 +471,7 @@ public partial record GhAliasSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Define a word that will expand to a full gh command when invoked.", ShortName, "alias", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Define a word that will expand to a full gh command when invoked.", ShortName, "alias", "set");
 }
 
 /// <summary>
@@ -579,7 +578,7 @@ public partial record GhApi(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Makes an authenticated HTTP request to the GitHub API and prints the response.", ShortName, "api");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Makes an authenticated HTTP request to the GitHub API and prints the response.", ShortName, "api");
 }
 
 /// <summary>
@@ -654,7 +653,7 @@ public partial record GhAttestationDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download an artifact's attestations for offline use.", ShortName, "attestation", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download an artifact's attestations for offline use.", ShortName, "attestation", "download");
 }
 
 /// <summary>
@@ -722,7 +721,7 @@ public partial record GhAttestationTrustedRoot(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Output the contents of a trusted_root.jsonl file, likely for offline verification.", ShortName, "attestation", "trusted-root");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Output the contents of a trusted_root.jsonl file, likely for offline verification.", ShortName, "attestation", "trusted-root");
 }
 
 /// <summary>
@@ -847,7 +846,7 @@ public partial record GhAttestationVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify the integrity and provenance of an artifact using its cryptographically signed attestations.", ShortName, "attestation", "verify");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify the integrity and provenance of an artifact using its cryptographically signed attestations.", ShortName, "attestation", "verify");
 }
 
 /// <summary>
@@ -927,7 +926,7 @@ public partial record GhAuthLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with a GitHub host.", ShortName, "auth", "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with a GitHub host.", ShortName, "auth", "login");
 }
 
 /// <summary>
@@ -987,7 +986,7 @@ public partial record GhAuthLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove authentication for a GitHub account.", ShortName, "auth", "logout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove authentication for a GitHub account.", ShortName, "auth", "logout");
 }
 
 /// <summary>
@@ -1061,7 +1060,7 @@ public partial record GhAuthRefresh(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Expand or fix the permission scopes for stored credentials for active account.", ShortName, "auth", "refresh");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Expand or fix the permission scopes for stored credentials for active account.", ShortName, "auth", "refresh");
 }
 
 /// <summary>
@@ -1123,7 +1122,7 @@ public partial record GhAuthSetupGit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command configures `git` to use GitHub CLI as a credential helper.", ShortName, "auth", "setup-git");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command configures `git` to use GitHub CLI as a credential helper.", ShortName, "auth", "setup-git");
 }
 
 /// <summary>
@@ -1197,7 +1196,7 @@ public partial record GhAuthStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display active account and authentication state on each known GitHub host.", ShortName, "auth", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display active account and authentication state on each known GitHub host.", ShortName, "auth", "status");
 }
 
 /// <summary>
@@ -1257,7 +1256,7 @@ public partial record GhAuthSwitch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the active account for a GitHub host.", ShortName, "auth", "switch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch the active account for a GitHub host.", ShortName, "auth", "switch");
 }
 
 /// <summary>
@@ -1317,7 +1316,7 @@ public partial record GhAuthToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command outputs the authentication token for an account on a given GitHub host.", ShortName, "auth", "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command outputs the authentication token for an account on a given GitHub host.", ShortName, "auth", "token");
 }
 
 /// <summary>
@@ -1406,7 +1405,7 @@ public partial record GhBrowse(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transition from the terminal to the web browser to view and interact with:.", ShortName, "browse");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transition from the terminal to the web browser to view and interact with:.", ShortName, "browse");
 }
 
 /// <summary>
@@ -1477,7 +1476,7 @@ public partial record GhCacheDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete GitHub Actions caches.", ShortName, "cache", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete GitHub Actions caches.", ShortName, "cache", "delete");
 }
 
 /// <summary>
@@ -1558,7 +1557,7 @@ public partial record GhCacheList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List GitHub Actions caches.", ShortName, "cache", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List GitHub Actions caches.", ShortName, "cache", "list");
 }
 
 /// <summary>
@@ -1629,7 +1628,7 @@ public partial record GhCodespaceCode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a codespace in Visual Studio Code.", ShortName, "codespace", "code");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a codespace in Visual Studio Code.", ShortName, "codespace", "code");
 }
 
 /// <summary>
@@ -1709,7 +1708,7 @@ public partial record GhCodespaceCp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The `cp` command copies files between the local and remote file systems.", ShortName, "codespace", "cp");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The `cp` command copies files between the local and remote file systems.", ShortName, "codespace", "cp");
 }
 
 /// <summary>
@@ -1798,7 +1797,7 @@ public partial record GhCodespaceCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a codespace.", ShortName, "codespace", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a codespace.", ShortName, "codespace", "create");
 }
 
 /// <summary>
@@ -1878,7 +1877,7 @@ public partial record GhCodespaceDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete codespaces based on selection criteria.", ShortName, "codespace", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete codespaces based on selection criteria.", ShortName, "codespace", "delete");
 }
 
 /// <summary>
@@ -1947,7 +1946,7 @@ public partial record GhCodespaceEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a codespace.", ShortName, "codespace", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a codespace.", ShortName, "codespace", "edit");
 }
 
 /// <summary>
@@ -2010,7 +2009,7 @@ public partial record GhCodespaceJupyter(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a codespace in JupyterLab.", ShortName, "codespace", "jupyter");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open a codespace in JupyterLab.", ShortName, "codespace", "jupyter");
 }
 
 /// <summary>
@@ -2090,7 +2089,7 @@ public partial record GhCodespaceList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List codespaces of the authenticated user.", ShortName, "codespace", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List codespaces of the authenticated user.", ShortName, "codespace", "list");
 }
 
 /// <summary>
@@ -2158,7 +2157,7 @@ public partial record GhCodespaceLogs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Access codespace logs.", ShortName, "codespace", "logs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Access codespace logs.", ShortName, "codespace", "logs");
 }
 
 /// <summary>
@@ -2224,7 +2223,7 @@ public partial record GhCodespacePortsForward(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Forward ports.", ShortName, "codespace", "ports", "forward");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Forward ports.", ShortName, "codespace", "ports", "forward");
 }
 
 /// <summary>
@@ -2290,7 +2289,7 @@ public partial record GhCodespacePortsVisibility(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change the visibility of the forwarded port.", ShortName, "codespace", "ports", "visibility");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change the visibility of the forwarded port.", ShortName, "codespace", "ports", "visibility");
 }
 
 /// <summary>
@@ -2358,7 +2357,7 @@ public partial record GhCodespaceRebuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebuilding recreates your codespace.", ShortName, "codespace", "rebuild");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebuilding recreates your codespace.", ShortName, "codespace", "rebuild");
 }
 
 /// <summary>
@@ -2427,7 +2426,7 @@ public partial record GhCodespaceStop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop a running codespace.", ShortName, "codespace", "stop");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop a running codespace.", ShortName, "codespace", "stop");
 }
 
 /// <summary>
@@ -2499,7 +2498,7 @@ public partial record GhCodespaceView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View details about a codespace.", ShortName, "codespace", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View details about a codespace.", ShortName, "codespace", "view");
 }
 
 /// <summary>
@@ -2556,7 +2555,7 @@ public partial record GhCompletion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate shell completion scripts for GitHub CLI commands.", ShortName, "completion");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate shell completion scripts for GitHub CLI commands.", ShortName, "completion");
 }
 
 /// <summary>
@@ -2610,7 +2609,7 @@ public partial record GhConfigClearCache(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the cli cache.", ShortName, "config", "clear-cache");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clear the cli cache.", ShortName, "config", "clear-cache");
 }
 
 /// <summary>
@@ -2670,7 +2669,7 @@ public partial record GhConfigGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the value of a given configuration key.", ShortName, "config", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the value of a given configuration key.", ShortName, "config", "get");
 }
 
 /// <summary>
@@ -2727,7 +2726,7 @@ public partial record GhConfigList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a list of configuration keys and values.", ShortName, "config", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a list of configuration keys and values.", ShortName, "config", "list");
 }
 
 /// <summary>
@@ -2790,7 +2789,7 @@ public partial record GhConfigSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update configuration with a value for the given key.", ShortName, "config", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update configuration with a value for the given key.", ShortName, "config", "set");
 }
 
 /// <summary>
@@ -2852,7 +2851,7 @@ public partial record GhCopilot(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs the GitHub Copilot CLI.", ShortName, "copilot");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs the GitHub Copilot CLI.", ShortName, "copilot");
 }
 
 /// <summary>
@@ -2929,7 +2928,7 @@ public partial record GhDiscussionComment(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage comments or replies on a GitHub discussion.", ShortName, "discussion", "comment");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage comments or replies on a GitHub discussion.", ShortName, "discussion", "comment");
 }
 
 /// <summary>
@@ -3001,7 +3000,7 @@ public partial record GhDiscussionCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub Discussion in a repository.", ShortName, "discussion", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub Discussion in a repository.", ShortName, "discussion", "create");
 }
 
 /// <summary>
@@ -3079,7 +3078,7 @@ public partial record GhDiscussionEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a GitHub Discussion.", ShortName, "discussion", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a GitHub Discussion.", ShortName, "discussion", "edit");
 }
 
 /// <summary>
@@ -3180,7 +3179,7 @@ public partial record GhDiscussionList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List discussions in a GitHub repository. By default, only open discussions are shown.", ShortName, "discussion", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List discussions in a GitHub repository. By default, only open discussions are shown.", ShortName, "discussion", "list");
 }
 
 /// <summary>
@@ -3266,7 +3265,7 @@ public partial record GhDiscussionView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a discussion.", ShortName, "discussion", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a discussion.", ShortName, "discussion", "view");
 }
 
 /// <summary>
@@ -3328,7 +3327,7 @@ public partial record GhExtensionBrowse(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command will take over your terminal and run a fully interactive interface for browsing, adding, and removing gh extensions. A terminal width greater than 100 columns is recommended.", ShortName, "extension", "browse");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command will take over your terminal and run a fully interactive interface for browsing, adding, and removing gh extensions. A terminal width greater than 100 columns is recommended.", ShortName, "extension", "browse");
 }
 
 /// <summary>
@@ -3388,7 +3387,7 @@ public partial record GhExtensionCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new extension.", ShortName, "extension", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new extension.", ShortName, "extension", "create");
 }
 
 /// <summary>
@@ -3453,7 +3452,7 @@ public partial record GhExtensionInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a GitHub CLI extension from a GitHub or local repository.", ShortName, "extension", "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a GitHub CLI extension from a GitHub or local repository.", ShortName, "extension", "install");
 }
 
 /// <summary>
@@ -3507,7 +3506,7 @@ public partial record GhExtensionList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed extension commands.", ShortName, "extension", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed extension commands.", ShortName, "extension", "list");
 }
 
 /// <summary>
@@ -3564,7 +3563,7 @@ public partial record GhExtensionRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an installed extension.", ShortName, "extension", "remove");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an installed extension.", ShortName, "extension", "remove");
 }
 
 /// <summary>
@@ -3650,7 +3649,7 @@ public partial record GhExtensionSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for gh extensions.", ShortName, "extension", "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for gh extensions.", ShortName, "extension", "search");
 }
 
 /// <summary>
@@ -3718,7 +3717,7 @@ public partial record GhExtensionUpgrade(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade installed extensions.", ShortName, "extension", "upgrade");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upgrade installed extensions.", ShortName, "extension", "upgrade");
 }
 
 /// <summary>
@@ -3778,7 +3777,7 @@ public partial record GhGistClone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitHub gist locally.", ShortName, "gist", "clone");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitHub gist locally.", ShortName, "gist", "clone");
 }
 
 /// <summary>
@@ -3849,7 +3848,7 @@ public partial record GhGistCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub gist with given contents.", ShortName, "gist", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub gist with given contents.", ShortName, "gist", "create");
 }
 
 /// <summary>
@@ -3911,7 +3910,7 @@ public partial record GhGistDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitHub gist.", ShortName, "gist", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitHub gist.", ShortName, "gist", "delete");
 }
 
 /// <summary>
@@ -3983,7 +3982,7 @@ public partial record GhGistEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit one of your gists.", ShortName, "gist", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit one of your gists.", ShortName, "gist", "edit");
 }
 
 /// <summary>
@@ -4054,7 +4053,7 @@ public partial record GhGistList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List gists from your user account.", ShortName, "gist", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List gists from your user account.", ShortName, "gist", "list");
 }
 
 /// <summary>
@@ -4117,7 +4116,7 @@ public partial record GhGistRename(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rename a file in the given gist ID / URL.", ShortName, "gist", "rename");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rename a file in the given gist ID / URL.", ShortName, "gist", "rename");
 }
 
 /// <summary>
@@ -4191,7 +4190,7 @@ public partial record GhGistView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View the given gist or select from recent gists.", ShortName, "gist", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View the given gist or select from recent gists.", ShortName, "gist", "view");
 }
 
 /// <summary>
@@ -4251,7 +4250,7 @@ public partial record GhGpgKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a GPG key to your GitHub account.", ShortName, "gpg-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a GPG key to your GitHub account.", ShortName, "gpg-key", "add");
 }
 
 /// <summary>
@@ -4313,7 +4312,7 @@ public partial record GhGpgKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GPG key from your GitHub account.", ShortName, "gpg-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GPG key from your GitHub account.", ShortName, "gpg-key", "delete");
 }
 
 /// <summary>
@@ -4367,7 +4366,7 @@ public partial record GhGpgKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists GPG keys in your GitHub account.", ShortName, "gpg-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists GPG keys in your GitHub account.", ShortName, "gpg-key", "list");
 }
 
 /// <summary>
@@ -4436,7 +4435,7 @@ public partial record GhIssueClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close issue.", ShortName, "issue", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close issue.", ShortName, "issue", "close");
 }
 
 /// <summary>
@@ -4522,7 +4521,7 @@ public partial record GhIssueComment(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a comment to a GitHub issue.", ShortName, "issue", "comment");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a comment to a GitHub issue.", ShortName, "issue", "comment");
 }
 
 /// <summary>
@@ -4626,7 +4625,7 @@ public partial record GhIssueCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an issue on GitHub.", ShortName, "issue", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an issue on GitHub.", ShortName, "issue", "create");
 }
 
 /// <summary>
@@ -4691,7 +4690,7 @@ public partial record GhIssueDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete issue.", ShortName, "issue", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete issue.", ShortName, "issue", "delete");
 }
 
 /// <summary>
@@ -4768,7 +4767,7 @@ public partial record GhIssueDevelop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage linked branches for an issue.", ShortName, "issue", "develop");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage linked branches for an issue.", ShortName, "issue", "develop");
 }
 
 /// <summary>
@@ -4893,7 +4892,7 @@ public partial record GhIssueEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit one or more issues within the same repository.", ShortName, "issue", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit one or more issues within the same repository.", ShortName, "issue", "edit");
 }
 
 /// <summary>
@@ -4994,7 +4993,7 @@ public partial record GhIssueList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List issues in a GitHub repository. By default, this only lists open issues.", ShortName, "issue", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List issues in a GitHub repository. By default, this only lists open issues.", ShortName, "issue", "list");
 }
 
 /// <summary>
@@ -5057,7 +5056,7 @@ public partial record GhIssueLock(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock issue conversation.", ShortName, "issue", "lock");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock issue conversation.", ShortName, "issue", "lock");
 }
 
 /// <summary>
@@ -5117,7 +5116,7 @@ public partial record GhIssuePin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pin an issue to a repository.", ShortName, "issue", "pin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Pin an issue to a repository.", ShortName, "issue", "pin");
 }
 
 /// <summary>
@@ -5180,7 +5179,7 @@ public partial record GhIssueReopen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen issue.", ShortName, "issue", "reopen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen issue.", ShortName, "issue", "reopen");
 }
 
 /// <summary>
@@ -5246,7 +5245,7 @@ public partial record GhIssueStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show status of relevant issues.", ShortName, "issue", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show status of relevant issues.", ShortName, "issue", "status");
 }
 
 /// <summary>
@@ -5309,7 +5308,7 @@ public partial record GhIssueTransfer(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transfer issue to another repository.", ShortName, "issue", "transfer");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transfer issue to another repository.", ShortName, "issue", "transfer");
 }
 
 /// <summary>
@@ -5369,7 +5368,7 @@ public partial record GhIssueUnlock(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlock issue conversation.", ShortName, "issue", "unlock");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlock issue conversation.", ShortName, "issue", "unlock");
 }
 
 /// <summary>
@@ -5429,7 +5428,7 @@ public partial record GhIssueUnpin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpin an issue from a repository.", ShortName, "issue", "unpin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unpin an issue from a repository.", ShortName, "issue", "unpin");
 }
 
 /// <summary>
@@ -5506,7 +5505,7 @@ public partial record GhIssueView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an issue.", ShortName, "issue", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an issue.", ShortName, "issue", "view");
 }
 
 /// <summary>
@@ -5571,7 +5570,7 @@ public partial record GhLabelClone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clones labels from a source repository to a destination repository on GitHub. By default, the destination repository is the current repository.", ShortName, "label", "clone");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clones labels from a source repository to a destination repository on GitHub. By default, the destination repository is the current repository.", ShortName, "label", "clone");
 }
 
 /// <summary>
@@ -5642,7 +5641,7 @@ public partial record GhLabelCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new label on GitHub, or update an existing one with `--force`.", ShortName, "label", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new label on GitHub, or update an existing one with `--force`.", ShortName, "label", "create");
 }
 
 /// <summary>
@@ -5707,7 +5706,7 @@ public partial record GhLabelDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a label from a repository.", ShortName, "label", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a label from a repository.", ShortName, "label", "delete");
 }
 
 /// <summary>
@@ -5776,7 +5775,7 @@ public partial record GhLabelEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a label on GitHub.", ShortName, "label", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a label on GitHub.", ShortName, "label", "edit");
 }
 
 /// <summary>
@@ -5859,7 +5858,7 @@ public partial record GhLabelList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display labels in a GitHub repository.", ShortName, "label", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display labels in a GitHub repository.", ShortName, "label", "list");
 }
 
 /// <summary>
@@ -5913,7 +5912,7 @@ public partial record GhLicenses(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View license information for third-party libraries used in this build of the GitHub CLI.", ShortName, "licenses");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View license information for third-party libraries used in this build of the GitHub CLI.", ShortName, "licenses");
 }
 
 /// <summary>
@@ -5970,7 +5969,7 @@ public partial record GhOrgList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List organizations for the authenticated user.", ShortName, "org", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List organizations for the authenticated user.", ShortName, "org", "list");
 }
 
 /// <summary>
@@ -6044,7 +6043,7 @@ public partial record GhPrCheckout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check out a pull request in git.", ShortName, "pr", "checkout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check out a pull request in git.", ShortName, "pr", "checkout");
 }
 
 /// <summary>
@@ -6130,7 +6129,7 @@ public partial record GhPrChecks(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show CI status for a single pull request.", ShortName, "pr", "checks");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show CI status for a single pull request.", ShortName, "pr", "checks");
 }
 
 /// <summary>
@@ -6198,7 +6197,7 @@ public partial record GhPrClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a pull request.", ShortName, "pr", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a pull request.", ShortName, "pr", "close");
 }
 
 /// <summary>
@@ -6284,7 +6283,7 @@ public partial record GhPrComment(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a comment to a GitHub pull request.", ShortName, "pr", "comment");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a comment to a GitHub pull request.", ShortName, "pr", "comment");
 }
 
 /// <summary>
@@ -6403,7 +6402,7 @@ public partial record GhPrCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a pull request on GitHub.", ShortName, "pr", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a pull request on GitHub.", ShortName, "pr", "create");
 }
 
 /// <summary>
@@ -6483,7 +6482,7 @@ public partial record GhPrDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View changes in a pull request.", ShortName, "pr", "diff");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View changes in a pull request.", ShortName, "pr", "diff");
 }
 
 /// <summary>
@@ -6587,7 +6586,7 @@ public partial record GhPrEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a pull request.", ShortName, "pr", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a pull request.", ShortName, "pr", "edit");
 }
 
 /// <summary>
@@ -6688,7 +6687,7 @@ public partial record GhPrList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List pull requests in a GitHub repository. By default, this only lists open PRs.", ShortName, "pr", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List pull requests in a GitHub repository. By default, this only lists open PRs.", ShortName, "pr", "list");
 }
 
 /// <summary>
@@ -6751,7 +6750,7 @@ public partial record GhPrLock(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock pull request conversation.", ShortName, "pr", "lock");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock pull request conversation.", ShortName, "pr", "lock");
 }
 
 /// <summary>
@@ -6849,7 +6848,7 @@ public partial record GhPrMerge(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Merge a pull request on GitHub.", ShortName, "pr", "merge");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Merge a pull request on GitHub.", ShortName, "pr", "merge");
 }
 
 /// <summary>
@@ -6914,7 +6913,7 @@ public partial record GhPrReady(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a pull request as ready for review.", ShortName, "pr", "ready");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a pull request as ready for review.", ShortName, "pr", "ready");
 }
 
 /// <summary>
@@ -6977,7 +6976,7 @@ public partial record GhPrReopen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a pull request.", ShortName, "pr", "reopen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a pull request.", ShortName, "pr", "reopen");
 }
 
 /// <summary>
@@ -7051,7 +7050,7 @@ public partial record GhPrRevert(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revert a pull request.", ShortName, "pr", "revert");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revert a pull request.", ShortName, "pr", "revert");
 }
 
 /// <summary>
@@ -7128,7 +7127,7 @@ public partial record GhPrReview(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a review to a pull request.", ShortName, "pr", "review");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a review to a pull request.", ShortName, "pr", "review");
 }
 
 /// <summary>
@@ -7199,7 +7198,7 @@ public partial record GhPrStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show status of relevant pull requests.", ShortName, "pr", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show status of relevant pull requests.", ShortName, "pr", "status");
 }
 
 /// <summary>
@@ -7259,7 +7258,7 @@ public partial record GhPrUnlock(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlock pull request conversation.", ShortName, "pr", "unlock");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlock pull request conversation.", ShortName, "pr", "unlock");
 }
 
 /// <summary>
@@ -7324,7 +7323,7 @@ public partial record GhPrUpdateBranch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a pull request branch with latest changes of the base branch.", ShortName, "pr", "update-branch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a pull request branch with latest changes of the base branch.", ShortName, "pr", "update-branch");
 }
 
 /// <summary>
@@ -7401,7 +7400,7 @@ public partial record GhPrView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a pull request.", ShortName, "pr", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a pull request.", ShortName, "pr", "view");
 }
 
 /// <summary>
@@ -7458,7 +7457,7 @@ public partial record GhPreviewPrompter(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute a test program to preview the prompter. Without an argument, all prompts will be run.", ShortName, "preview", "prompter");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute a test program to preview the prompter. Without an argument, all prompts will be run.", ShortName, "preview", "prompter");
 }
 
 /// <summary>
@@ -7532,7 +7531,7 @@ public partial record GhProjectClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a project.", ShortName, "project", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a project.", ShortName, "project", "close");
 }
 
 /// <summary>
@@ -7612,7 +7611,7 @@ public partial record GhProjectCopy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copy a project.", ShortName, "project", "copy");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copy a project.", ShortName, "project", "copy");
 }
 
 /// <summary>
@@ -7681,7 +7680,7 @@ public partial record GhProjectCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a project.", ShortName, "project", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a project.", ShortName, "project", "create");
 }
 
 /// <summary>
@@ -7750,7 +7749,7 @@ public partial record GhProjectDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a project.", ShortName, "project", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a project.", ShortName, "project", "delete");
 }
 
 /// <summary>
@@ -7831,7 +7830,7 @@ public partial record GhProjectEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a project.", ShortName, "project", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a project.", ShortName, "project", "edit");
 }
 
 /// <summary>
@@ -7909,7 +7908,7 @@ public partial record GhProjectFieldCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a field in a project.", ShortName, "project", "field-create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a field in a project.", ShortName, "project", "field-create");
 }
 
 /// <summary>
@@ -7975,7 +7974,7 @@ public partial record GhProjectFieldDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a field in a project.", ShortName, "project", "field-delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a field in a project.", ShortName, "project", "field-delete");
 }
 
 /// <summary>
@@ -8047,7 +8046,7 @@ public partial record GhProjectFieldList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the fields in a project.", ShortName, "project", "field-list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the fields in a project.", ShortName, "project", "field-list");
 }
 
 /// <summary>
@@ -8119,7 +8118,7 @@ public partial record GhProjectItemAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a pull request or an issue to a project.", ShortName, "project", "item-add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a pull request or an issue to a project.", ShortName, "project", "item-add");
 }
 
 /// <summary>
@@ -8196,7 +8195,7 @@ public partial record GhProjectItemArchive(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Archive an item in a project.", ShortName, "project", "item-archive");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Archive an item in a project.", ShortName, "project", "item-archive");
 }
 
 /// <summary>
@@ -8271,7 +8270,7 @@ public partial record GhProjectItemCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a draft issue item in a project.", ShortName, "project", "item-create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a draft issue item in a project.", ShortName, "project", "item-create");
 }
 
 /// <summary>
@@ -8343,7 +8342,7 @@ public partial record GhProjectItemDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an item from a project by ID.", ShortName, "project", "item-delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an item from a project by ID.", ShortName, "project", "item-delete");
 }
 
 /// <summary>
@@ -8456,7 +8455,7 @@ public partial record GhProjectItemEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a draft issue or a project item.", ShortName, "project", "item-edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a draft issue or a project item.", ShortName, "project", "item-edit");
 }
 
 /// <summary>
@@ -8537,7 +8536,7 @@ public partial record GhProjectItemList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the items in a project.", ShortName, "project", "item-list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the items in a project.", ShortName, "project", "item-list");
 }
 
 /// <summary>
@@ -8603,7 +8602,7 @@ public partial record GhProjectLink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link a project to a repository or a team.", ShortName, "project", "link");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Link a project to a repository or a team.", ShortName, "project", "link");
 }
 
 /// <summary>
@@ -8680,7 +8679,7 @@ public partial record GhProjectList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the projects for an owner.", ShortName, "project", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the projects for an owner.", ShortName, "project", "list");
 }
 
 /// <summary>
@@ -8754,7 +8753,7 @@ public partial record GhProjectMarkTemplate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a project as a template.", ShortName, "project", "mark-template");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a project as a template.", ShortName, "project", "mark-template");
 }
 
 /// <summary>
@@ -8820,7 +8819,7 @@ public partial record GhProjectUnlink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a project from a repository or a team.", ShortName, "project", "unlink");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unlink a project from a repository or a team.", ShortName, "project", "unlink");
 }
 
 /// <summary>
@@ -8894,7 +8893,7 @@ public partial record GhProjectView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a project.", ShortName, "project", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a project.", ShortName, "project", "view");
 }
 
 /// <summary>
@@ -8998,7 +8997,7 @@ public partial record GhReleaseCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub Release for a repository.", ShortName, "release", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub Release for a repository.", ShortName, "release", "create");
 }
 
 /// <summary>
@@ -9066,7 +9065,7 @@ public partial record GhReleaseDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a release.", ShortName, "release", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a release.", ShortName, "release", "delete");
 }
 
 /// <summary>
@@ -9134,7 +9133,7 @@ public partial record GhReleaseDeleteAsset(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an asset from a release.", ShortName, "release", "delete-asset");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an asset from a release.", ShortName, "release", "delete-asset");
 }
 
 /// <summary>
@@ -9217,7 +9216,7 @@ public partial record GhReleaseDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download assets from a GitHub release.", ShortName, "release", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download assets from a GitHub release.", ShortName, "release", "download");
 }
 
 /// <summary>
@@ -9309,7 +9308,7 @@ public partial record GhReleaseEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a release.", ShortName, "release", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a release.", ShortName, "release", "edit");
 }
 
 /// <summary>
@@ -9389,7 +9388,7 @@ public partial record GhReleaseList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List releases in a repository.", ShortName, "release", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List releases in a repository.", ShortName, "release", "list");
 }
 
 /// <summary>
@@ -9457,7 +9456,7 @@ public partial record GhReleaseUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload asset files to a GitHub Release.", ShortName, "release", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload asset files to a GitHub Release.", ShortName, "release", "upload");
 }
 
 /// <summary>
@@ -9526,7 +9525,7 @@ public partial record GhReleaseVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that a GitHub Release is accompanied by a valid cryptographically signed attestation.", ShortName, "release", "verify");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that a GitHub Release is accompanied by a valid cryptographically signed attestation.", ShortName, "release", "verify");
 }
 
 /// <summary>
@@ -9598,7 +9597,7 @@ public partial record GhReleaseVerifyAsset(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that a given asset file originated from a specific GitHub Release using cryptographically signed attestations.", ShortName, "release", "verify-asset");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that a given asset file originated from a specific GitHub Release using cryptographically signed attestations.", ShortName, "release", "verify-asset");
 }
 
 /// <summary>
@@ -9672,7 +9671,7 @@ public partial record GhReleaseView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitHub Release.", ShortName, "release", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitHub Release.", ShortName, "release", "view");
 }
 
 /// <summary>
@@ -9734,7 +9733,7 @@ public partial record GhRepoArchive(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Archive a GitHub repository.", ShortName, "repo", "archive");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Archive a GitHub repository.", ShortName, "repo", "archive");
 }
 
 /// <summary>
@@ -9802,7 +9801,7 @@ public partial record GhRepoAutolinkCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new autolink reference for a repository.", ShortName, "repo", "autolink", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new autolink reference for a repository.", ShortName, "repo", "autolink", "create");
 }
 
 /// <summary>
@@ -9867,7 +9866,7 @@ public partial record GhRepoAutolinkDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an autolink reference for a repository.", ShortName, "repo", "autolink", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an autolink reference for a repository.", ShortName, "repo", "autolink", "delete");
 }
 
 /// <summary>
@@ -9938,7 +9937,7 @@ public partial record GhRepoAutolinkList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Gets all autolink references that are configured for a repository.", ShortName, "repo", "autolink", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Gets all autolink references that are configured for a repository.", ShortName, "repo", "autolink", "list");
 }
 
 /// <summary>
@@ -10007,7 +10006,7 @@ public partial record GhRepoAutolinkView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an autolink reference for a repository.", ShortName, "repo", "autolink", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an autolink reference for a repository.", ShortName, "repo", "autolink", "view");
 }
 
 /// <summary>
@@ -10075,7 +10074,7 @@ public partial record GhRepoClone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitHub repository locally. Pass additional `git clone` flags by listing them after `--`.", ShortName, "repo", "clone");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitHub repository locally. Pass additional `git clone` flags by listing them after `--`.", ShortName, "repo", "clone");
 }
 
 /// <summary>
@@ -10185,7 +10184,7 @@ public partial record GhRepoCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub repository.", ShortName, "repo", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitHub repository.", ShortName, "repo", "create");
 }
 
 /// <summary>
@@ -10247,7 +10246,7 @@ public partial record GhRepoDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitHub repository.", ShortName, "repo", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitHub repository.", ShortName, "repo", "delete");
 }
 
 /// <summary>
@@ -10315,7 +10314,7 @@ public partial record GhRepoDeployKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a deploy key to a GitHub repository.", ShortName, "repo", "deploy-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a deploy key to a GitHub repository.", ShortName, "repo", "deploy-key", "add");
 }
 
 /// <summary>
@@ -10375,7 +10374,7 @@ public partial record GhRepoDeployKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a deploy key from a GitHub repository.", ShortName, "repo", "deploy-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a deploy key from a GitHub repository.", ShortName, "repo", "deploy-key", "delete");
 }
 
 /// <summary>
@@ -10441,7 +10440,7 @@ public partial record GhRepoDeployKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List deploy keys in a GitHub repository.", ShortName, "repo", "deploy-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List deploy keys in a GitHub repository.", ShortName, "repo", "deploy-key", "list");
 }
 
 /// <summary>
@@ -10569,7 +10568,7 @@ public partial record GhRepoEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit repository settings.", ShortName, "repo", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit repository settings.", ShortName, "repo", "edit");
 }
 
 /// <summary>
@@ -10646,7 +10645,7 @@ public partial record GhRepoFork(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a fork of a repository.", ShortName, "repo", "fork");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a fork of a repository.", ShortName, "repo", "fork");
 }
 
 /// <summary>
@@ -10700,7 +10699,7 @@ public partial record GhRepoGitignoreList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List available repository gitignore templates.", ShortName, "repo", "gitignore", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List available repository gitignore templates.", ShortName, "repo", "gitignore", "list");
 }
 
 /// <summary>
@@ -10757,7 +10756,7 @@ public partial record GhRepoGitignoreView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an available repository `.gitignore` template.", ShortName, "repo", "gitignore", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View an available repository `.gitignore` template.", ShortName, "repo", "gitignore", "view");
 }
 
 /// <summary>
@@ -10811,7 +10810,7 @@ public partial record GhRepoLicenseList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List common repository licenses.", ShortName, "repo", "license", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List common repository licenses.", ShortName, "repo", "license", "list");
 }
 
 /// <summary>
@@ -10873,7 +10872,7 @@ public partial record GhRepoLicenseView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a specific repository license by license key or SPDX ID.", ShortName, "repo", "license", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a specific repository license by license key or SPDX ID.", ShortName, "repo", "license", "view");
 }
 
 /// <summary>
@@ -10965,7 +10964,7 @@ public partial record GhRepoList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List repositories owned by a user or organization.", ShortName, "repo", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List repositories owned by a user or organization.", ShortName, "repo", "list");
 }
 
 /// <summary>
@@ -11185,7 +11184,7 @@ public partial record GhRepoRename(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rename a GitHub repository.", ShortName, "repo", "rename");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rename a GitHub repository.", ShortName, "repo", "rename");
 }
 
 /// <summary>
@@ -11250,7 +11249,7 @@ public partial record GhRepoSetDefault(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command sets the default remote repository to use when querying the GitHub API for the locally cloned repository.", ShortName, "repo", "set-default");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("This command sets the default remote repository to use when querying the GitHub API for the locally cloned repository.", ShortName, "repo", "set-default");
 }
 
 /// <summary>
@@ -11318,7 +11317,7 @@ public partial record GhRepoSync(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sync destination repository from source repository. Syncing uses the default branch of the source repository to update the matching branch on the destination repository so they are…", ShortName, "repo", "sync");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sync destination repository from source repository. Syncing uses the default branch of the source repository to update the matching branch on the destination repository so they are…", ShortName, "repo", "sync");
 }
 
 /// <summary>
@@ -11380,7 +11379,7 @@ public partial record GhRepoUnarchive(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unarchive a GitHub repository.", ShortName, "repo", "unarchive");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unarchive a GitHub repository.", ShortName, "repo", "unarchive");
 }
 
 /// <summary>
@@ -11454,7 +11453,7 @@ public partial record GhRepoView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the description and the README of a GitHub repository.", ShortName, "repo", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the description and the README of a GitHub repository.", ShortName, "repo", "view");
 }
 
 /// <summary>
@@ -11522,7 +11521,7 @@ public partial record GhRulesetCheck(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about GitHub rules that apply to a given branch.", ShortName, "ruleset", "check");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about GitHub rules that apply to a given branch.", ShortName, "ruleset", "check");
 }
 
 /// <summary>
@@ -11593,7 +11592,7 @@ public partial record GhRulesetList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List GitHub rulesets for a repository or organization.", ShortName, "ruleset", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List GitHub rulesets for a repository or organization.", ShortName, "ruleset", "list");
 }
 
 /// <summary>
@@ -11664,7 +11663,7 @@ public partial record GhRulesetView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitHub ruleset.", ShortName, "ruleset", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitHub ruleset.", ShortName, "ruleset", "view");
 }
 
 /// <summary>
@@ -11729,7 +11728,7 @@ public partial record GhRunCancel(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a workflow run.", ShortName, "run", "cancel");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a workflow run.", ShortName, "run", "cancel");
 }
 
 /// <summary>
@@ -11789,7 +11788,7 @@ public partial record GhRunDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a workflow run.", ShortName, "run", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a workflow run.", ShortName, "run", "delete");
 }
 
 /// <summary>
@@ -11858,7 +11857,7 @@ public partial record GhRunDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download artifacts generated by a GitHub Actions workflow run.", ShortName, "run", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download artifacts generated by a GitHub Actions workflow run.", ShortName, "run", "download");
 }
 
 /// <summary>
@@ -11953,7 +11952,7 @@ public partial record GhRunList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List recent workflow runs.", ShortName, "run", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List recent workflow runs.", ShortName, "run", "list");
 }
 
 /// <summary>
@@ -12024,7 +12023,7 @@ public partial record GhRunRerun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rerun an entire run, only failed jobs, or a specific job from a run.", ShortName, "run", "rerun");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rerun an entire run, only failed jobs, or a specific job from a run.", ShortName, "run", "rerun");
 }
 
 /// <summary>
@@ -12116,7 +12115,7 @@ public partial record GhRunView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a summary of a workflow run.", ShortName, "run", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a summary of a workflow run.", ShortName, "run", "view");
 }
 
 /// <summary>
@@ -12187,7 +12186,7 @@ public partial record GhRunWatch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Watch a run until it completes, showing its progress.", ShortName, "run", "watch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Watch a run until it completes, showing its progress.", ShortName, "run", "watch");
 }
 
 /// <summary>
@@ -12282,7 +12281,7 @@ public partial record GhSearchCode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search within code in GitHub repositories.", ShortName, "search", "code");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search within code in GitHub repositories.", ShortName, "search", "code");
 }
 
 /// <summary>
@@ -12407,7 +12406,7 @@ public partial record GhSearchCommits(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for commits on GitHub.", ShortName, "search", "commits");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for commits on GitHub.", ShortName, "search", "commits");
 }
 
 /// <summary>
@@ -12574,7 +12573,7 @@ public partial record GhSearchIssues(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for issues on GitHub.", ShortName, "search", "issues");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for issues on GitHub.", ShortName, "search", "issues");
 }
 
 /// <summary>
@@ -12765,7 +12764,7 @@ public partial record GhSearchPrs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for pull requests on GitHub.", ShortName, "search", "prs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for pull requests on GitHub.", ShortName, "search", "prs");
 }
 
 /// <summary>
@@ -12896,7 +12895,7 @@ public partial record GhSearchRepos(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for repositories on GitHub.", ShortName, "search", "repos");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for repositories on GitHub.", ShortName, "search", "repos");
 }
 
 /// <summary>
@@ -12970,7 +12969,7 @@ public partial record GhSecretDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a secret on one of the following levels:.", ShortName, "secret", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a secret on one of the following levels:.", ShortName, "secret", "delete");
 }
 
 /// <summary>
@@ -13050,7 +13049,7 @@ public partial record GhSecretList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List secrets on one of the following levels:.", ShortName, "secret", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List secrets on one of the following levels:.", ShortName, "secret", "list");
 }
 
 /// <summary>
@@ -13142,7 +13141,7 @@ public partial record GhSecretSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set a value for a secret on one of the following levels:.", ShortName, "secret", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set a value for a secret on one of the following levels:.", ShortName, "secret", "set");
 }
 
 /// <summary>
@@ -13231,7 +13230,7 @@ public partial record GhSkillInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install agent skills from a GitHub repository or local directory into your local environment.", ShortName, "skill", "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install agent skills from a GitHub repository or local directory into your local environment.", ShortName, "skill", "install");
 }
 
 /// <summary>
@@ -13303,7 +13302,7 @@ public partial record GhSkillList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed agent skills across known agent host directories.", ShortName, "skill", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed agent skills across known agent host directories.", ShortName, "skill", "list");
 }
 
 /// <summary>
@@ -13368,7 +13367,7 @@ public partial record GhSkillPreview(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Render a skill's `SKILL.md` content in the terminal. This fetches the skill file from the repository and displays it using the configured pager, without installing anything.", ShortName, "skill", "preview");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Render a skill's `SKILL.md` content in the terminal. This fetches the skill file from the repository and displays it using the configured pager, without installing anything.", ShortName, "skill", "preview");
 }
 
 /// <summary>
@@ -13436,7 +13435,7 @@ public partial record GhSkillPublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Validate a local repository's skills against the Agent Skills specification and publish them by creating a GitHub release.", ShortName, "skill", "publish");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Validate a local repository's skills against the Agent Skills specification and publish them by creating a GitHub release.", ShortName, "skill", "publish");
 }
 
 /// <summary>
@@ -13511,7 +13510,7 @@ public partial record GhSkillSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search across all public GitHub repositories for skills matching a keyword.", ShortName, "skill", "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search across all public GitHub repositories for skills matching a keyword.", ShortName, "skill", "search");
 }
 
 /// <summary>
@@ -13585,7 +13584,7 @@ public partial record GhSkillUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Checks installed skills for available updates by comparing the local tree SHA (from `SKILL.md` frontmatter) against the remote repository.", ShortName, "skill", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Checks installed skills for available updates by comparing the local tree SHA (from `SKILL.md` frontmatter) against the remote repository.", ShortName, "skill", "update");
 }
 
 /// <summary>
@@ -13648,7 +13647,7 @@ public partial record GhSshKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an SSH key to your GitHub account.", ShortName, "ssh-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an SSH key to your GitHub account.", ShortName, "ssh-key", "add");
 }
 
 /// <summary>
@@ -13710,7 +13709,7 @@ public partial record GhSshKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an SSH key from your GitHub account.", ShortName, "ssh-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an SSH key from your GitHub account.", ShortName, "ssh-key", "delete");
 }
 
 /// <summary>
@@ -13764,7 +13763,7 @@ public partial record GhSshKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists SSH keys in your GitHub account.", ShortName, "ssh-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists SSH keys in your GitHub account.", ShortName, "ssh-key", "list");
 }
 
 /// <summary>
@@ -13824,7 +13823,7 @@ public partial record GhStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The status command prints information about your work on GitHub across all the repositories you're subscribed to, including:.", ShortName, "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The status command prints information about your work on GitHub across all the repositories you're subscribed to, including:.", ShortName, "status");
 }
 
 /// <summary>
@@ -13890,7 +13889,7 @@ public partial record GhVariableDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a variable on one of the following levels:.", ShortName, "variable", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a variable on one of the following levels:.", ShortName, "variable", "delete");
 }
 
 /// <summary>
@@ -13965,7 +13964,7 @@ public partial record GhVariableGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a variable on one of the following levels:.", ShortName, "variable", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a variable on one of the following levels:.", ShortName, "variable", "get");
 }
 
 /// <summary>
@@ -14037,7 +14036,7 @@ public partial record GhVariableList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List variables on one of the following levels:.", ShortName, "variable", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List variables on one of the following levels:.", ShortName, "variable", "list");
 }
 
 /// <summary>
@@ -14115,7 +14114,7 @@ public partial record GhVariableSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set a value for a variable on one of the following levels:.", ShortName, "variable", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set a value for a variable on one of the following levels:.", ShortName, "variable", "set");
 }
 
 /// <summary>
@@ -14175,7 +14174,7 @@ public partial record GhWorkflowDisable(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable a workflow, preventing it from running or showing up when listing workflows.", ShortName, "workflow", "disable");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disable a workflow, preventing it from running or showing up when listing workflows.", ShortName, "workflow", "disable");
 }
 
 /// <summary>
@@ -14235,7 +14234,7 @@ public partial record GhWorkflowEnable(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable a workflow, allowing it to be run and show up when listing workflows.", ShortName, "workflow", "enable");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enable a workflow, allowing it to be run and show up when listing workflows.", ShortName, "workflow", "enable");
 }
 
 /// <summary>
@@ -14309,7 +14308,7 @@ public partial record GhWorkflowList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List workflow files, hiding disabled workflows by default.", ShortName, "workflow", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List workflow files, hiding disabled workflows by default.", ShortName, "workflow", "list");
 }
 
 /// <summary>
@@ -14383,7 +14382,7 @@ public partial record GhWorkflowRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a `workflow_dispatch` event for a given workflow.", ShortName, "workflow", "run");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a `workflow_dispatch` event for a given workflow.", ShortName, "workflow", "run");
 }
 
 /// <summary>
@@ -14454,5 +14453,5 @@ public partial record GhWorkflowView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View the summary of a workflow.", ShortName, "workflow", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "gh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View the summary of a workflow.", ShortName, "workflow", "view");
 }

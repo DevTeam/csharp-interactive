@@ -11,8 +11,9 @@ using Microsoft.CodeAnalysis.Scripting;
 internal class MetadataResolver(IEnvironment environment) : MetadataReferenceResolver
 {
     private static readonly ImmutableArray<PortableExecutableReference> NuGetReferences =
-        ImmutableArray<PortableExecutableReference>.Empty
-            .Add(MetadataReference.CreateFromFile(typeof(MetadataResolver).Assembly.Location));
+    [
+        MetadataReference.CreateFromFile(typeof(MetadataResolver).Assembly.Location)
+    ];
 
     private readonly Lazy<ScriptMetadataResolver> _baseResolver = new(() => CreateResolver(environment));
 

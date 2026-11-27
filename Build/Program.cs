@@ -1,5 +1,6 @@
-#if BUILD_COMMANDS
 using Build.Core;
+using Build.Core.Targets;
+#if BUILD_COMMANDS
 using Pure.DI;
 using System.CommandLine;
 #endif

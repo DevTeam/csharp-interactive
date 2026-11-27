@@ -57,7 +57,7 @@ internal class StatisticsPresenter(ILog<StatisticsPresenter> log) : IPresenter<I
             .Where(i => i.State is TestState.Failed or TestState.Ignored)
             .GroupBy(i => (i.State, i.Name))
             .OrderBy(i => i.Key.State)
-            .ThenBy(i => i.Key.Name)
+            .ThenBy(i => i.Key.Name, StringComparer.Ordinal)
             .Select(i => FormatTests(i.ToList()));
 
         foreach (var text in testText)

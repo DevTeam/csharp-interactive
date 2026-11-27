@@ -1,3 +1,5 @@
+namespace Build.Core;
+
 using HostApi;
 using NuGet.Versioning;
 using static Tools;

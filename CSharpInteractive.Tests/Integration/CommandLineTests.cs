@@ -17,7 +17,7 @@ public class CommandLineTests
         var events = new List<Output>();
 
         // When
-        var result = GetService<ICommandLineRunner>().Run(DotNetScript.Create("WriteLine(\"Hello\");"), e => events.Add(e));
+        var result = GetService<ICommandLineRunner>().Run(DotNetScript.Create("WriteLine(\"Hello\");"), events.Add);
 
         // Then
         var exitCode = result.ExitCode;
@@ -36,7 +36,7 @@ public class CommandLineTests
         // When
         var result = GetService<ICommandLineRunner>().Run(
             DotNetScript.Create("WriteLine(\"VAL=\" + System.Environment.GetEnvironmentVariable(\"ABC\"));").AddVars(("ABC", "123")),
-            e => events.Add(e));
+            events.Add);
 
         // Then
         var exitCode = result.ExitCode;
@@ -57,7 +57,7 @@ public class CommandLineTests
         var events = new List<Output>();
 
         // When
-        var result = await GetService<ICommandLineRunner>().RunAsync(DotNetScript.Create("WriteLine(\"Hello\");"), e => events.Add(e));
+        var result = await GetService<ICommandLineRunner>().RunAsync(DotNetScript.Create("WriteLine(\"Hello\");"), events.Add);
 
         // Then
         var exitCode = result.ExitCode;

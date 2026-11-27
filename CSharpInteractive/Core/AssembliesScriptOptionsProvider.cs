@@ -62,7 +62,7 @@ internal class AssembliesScriptOptionsProvider : IScriptOptionsFactory, IActive
             .Where(i => !string.IsNullOrWhiteSpace(i.Location))
             .ToHashSet();
 
-        _log.Trace(() => new[] {new Text($"{assemblies.Count} assemblies were loaded:")}.Concat(assemblies.Select(i => new[] {Text.NewLine, new Text(i.ToString())}).SelectMany(i => i)).ToArray());
+        _log.Trace(() => [new Text($"{assemblies.Count} assemblies were loaded:"), .. assemblies.SelectMany(i => new[] {Text.NewLine, new Text(i.ToString())})]);
         return assemblies;
     }
 }

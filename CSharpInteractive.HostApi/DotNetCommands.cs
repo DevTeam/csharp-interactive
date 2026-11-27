@@ -551,7 +551,7 @@ public partial record DotNetAddReference(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds project-to-project (P2P) references.", ShortName, new [] {"add", Project.ToArg(), "reference"}.Concat(References).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds project-to-project (P2P) references.", ShortName, ["add", Project.ToArg(), "reference", .. References]);
 }
 
 /// <summary>
@@ -710,7 +710,7 @@ public partial record DotNetRemoveReference(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes project-to-project (P2P) references.", ShortName, new [] {"remove", Project.ToArg(), "reference"}.Concat(References).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes project-to-project (P2P) references.", ShortName, ["remove", Project.ToArg(), "reference", .. References]);
 }
 
 /// <summary>
@@ -3084,7 +3084,7 @@ public partial record DotNetNuGetVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verifies a signed NuGet package.", ShortName, new [] {"nuget", "verify"}.Concat(Packages).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verifies a signed NuGet package.", ShortName, ["nuget", "verify", .. Packages]);
 }
 
 /// <summary>
@@ -3689,7 +3689,7 @@ public partial record DotNetNuGetSign(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Signs the NuGet packages with a certificate.", ShortName, new [] {"nuget", "sign"}.Concat(Packages).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Signs the NuGet packages with a certificate.", ShortName, ["nuget", "sign", .. Packages]);
 }
 
 /// <summary>
@@ -4993,7 +4993,7 @@ public partial record DotNetSlnAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds one or more projects to the solution file.", ShortName, new [] {"sln", Solution.ToArg(), "add"}.Concat(Projects).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds one or more projects to the solution file.", ShortName, ["sln", Solution.ToArg(), "add", .. Projects]);
 }
 
 /// <summary>
@@ -5115,7 +5115,7 @@ public partial record DotNetSlnRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes a project or multiple projects from the solution file.", ShortName, new [] {"sln", Solution.ToArg(), "remove"}.Concat(Projects).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes a project or multiple projects from the solution file.", ShortName, ["sln", Solution.ToArg(), "remove", .. Projects]);
 }
 
 /// <summary>
@@ -6285,7 +6285,7 @@ public partial record DotNetWorkloadInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Installs optional workloads.", ShortName, new [] {"workload", "install"}.Concat(Workloads).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Installs optional workloads.", ShortName, ["workload", "install", .. Workloads]);
 }
 
 /// <summary>
@@ -6674,7 +6674,7 @@ public partial record DotNetWorkloadUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstalls a specified workload.", ShortName, new [] {"workload", "uninstall"}.Concat(Workloads).ToArray());
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Uninstalls a specified workload.", ShortName, ["workload", "uninstall", .. Workloads]);
 }
 
 /// <summary>

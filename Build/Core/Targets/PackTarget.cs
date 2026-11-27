@@ -1,3 +1,5 @@
+namespace Build.Core.Targets;
+
 using HostApi;
 using JetBrains.TeamCity.ServiceMessages.Write.Special;
 
@@ -35,10 +37,10 @@ internal sealed class PackTarget(BuildSettings settings) : ITarget<PackageInfo[]
             .BuildAsync(cancellationToken: cancellationToken)).EnsureSuccess();
 
         var templateJson = Path.Combine("CSharpInteractive.Templates", "content", "ConsoleApplication-CSharp", ".template.config", "template.json");
-        var content = File.ReadAllBytes(templateJson);
+        var content = await File.ReadAllBytesAsync(templateJson, cancellationToken);
         try
         {
-            File.WriteAllText(templateJson, File.ReadAllText(templateJson).Replace("$(version)", settings.PackageVersion.ToString()));
+            await File.WriteAllTextAsync(templateJson, (await File.ReadAllTextAsync(templateJson, cancellationToken)).Replace("$(version)", settings.PackageVersion.ToString()), cancellationToken);
             (await new DotNetPack()
                 .WithProject(BuildSettings.SolutionFile)
                 .WithConfiguration(settings.Configuration)
@@ -47,7 +49,7 @@ internal sealed class PackTarget(BuildSettings settings) : ITarget<PackageInfo[]
         }
         finally
         {
-            File.WriteAllBytes(templateJson, content);
+            await File.WriteAllBytesAsync(templateJson, content, cancellationToken);
         }
 
         foreach (var package in packages)

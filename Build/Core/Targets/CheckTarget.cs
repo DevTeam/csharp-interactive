@@ -1,3 +1,5 @@
+namespace Build.Core.Targets;
+
 using HostApi;
 
 internal sealed class CheckTarget(BuildSettings settings, PackTarget pack, TestTarget test, CompatibilityTarget compatibility) : ITarget<int>

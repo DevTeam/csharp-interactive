@@ -6,7 +6,6 @@
 // ReSharper disable InconsistentNaming
 namespace HostApi;
 using Internal.Unity;
-using Internal;
 <#
     const string paraStart = "<p>";
     const string paraFinish = "</p>";
@@ -5715,7 +5714,7 @@ public partial record <#= name #>(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName, <#= string.Join(", ", commandArgs) #>);
+    public override string ToString() => (ExecutablePath == string.Empty ? "unity" : <#= args.Any(i => i.PropertyName == "Path") ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName, <#= string.Join(", ", commandArgs) #>);
 }
 <#
     }

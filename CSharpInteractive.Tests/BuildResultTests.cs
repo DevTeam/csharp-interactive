@@ -20,10 +20,11 @@ public class BuildResultTests
         {
             Errors = Enumerable.Repeat(new BuildMessage(Output, BuildMessageState.StdError), errors).ToArray(),
             Warnings = Enumerable.Repeat(new BuildMessage(Output, BuildMessageState.Warning), warnings).ToArray(),
-            Tests = GetTests(TestState.Failed, failedTests)
-                .Concat(GetTests(TestState.Ignored, ignoredTests))
-                .Concat(GetTests(TestState.Finished, passedTests))
-                .ToArray()
+            Tests = [
+                .. GetTests(TestState.Failed, failedTests),
+                .. GetTests(TestState.Ignored, ignoredTests),
+                .. GetTests(TestState.Finished, passedTests)
+            ]
         };
 
         // When

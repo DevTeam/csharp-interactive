@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Build.Core;
 
 namespace Build.Release;
 

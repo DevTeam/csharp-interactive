@@ -1,3 +1,5 @@
+namespace Build.Core.Targets;
+
 using HostApi;
 using static Tools;
 

@@ -118,6 +118,9 @@ internal static class DockerCommandLineExtensions
             ? values.SelectMany(value => string.IsNullOrWhiteSpace(value) ? [] : new[] {name, value}).ToArray()
             : string.Join(collectionSeparator, values) is var str && !string.IsNullOrWhiteSpace(str) ? [name, str] : [];
 
+    // The collection separator is unused because a pull type is a single value, but the template
+    // emits every value argument as ToArgs(name, separator), so the overload keeps the same shape.
+    // ReSharper disable once UnusedParameter.Global
     public static string[] ToArgs(this DockerPullType? value, string name, string collectionSeparator) =>
         value.HasValue ? [name, value.Value.ToString().ToLowerInvariant()] : [];
 

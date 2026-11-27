@@ -210,6 +210,6 @@ public partial record DockerRun(
             return path;
         }
 
-        private bool IsWindows() => platform.ToLower().Contains("windows");
+        private bool IsWindows() => platform.IndexOf("windows", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 }

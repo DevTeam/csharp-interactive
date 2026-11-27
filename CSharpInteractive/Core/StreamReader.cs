@@ -2,7 +2,11 @@ namespace CSharpInteractive.Core;
 
 internal class StreamReader(Stream stream) : IStreamReader
 {
+#if NET9_0_OR_GREATER
+    private readonly Lock _lockObject = new();
+#else
     private readonly object _lockObject = new();
+#endif
 
     public int Read(Memory<byte> buffer)
     {

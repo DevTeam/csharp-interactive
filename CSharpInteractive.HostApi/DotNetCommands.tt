@@ -1,4 +1,4 @@
-﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Linq" #>
 <#@ import namespace="System.Collections.Generic" #>
 <#@ import namespace="System.IO" #>
 <#@ import namespace="System.Xml" #>
@@ -1698,7 +1698,7 @@ using Internal;
                 var notEmpty = args.FirstOrDefault(i => i.PropertyName == curArg && i.IsCollection);
                 if (notEmpty is not null && !string.IsNullOrWhiteSpace(notEmpty.PropertyName))
                 {
-                    var compositeArg = $"new [] {{{string.Join(", ", commandArgs)}}}.Concat({curArg}).ToArray()";
+                    var compositeArg = $"[{string.Join(", ", commandArgs)}, .. {curArg}]";
                     commandArgs.Clear();
                     commandArgs.Add(compositeArg);
                 }
@@ -1939,7 +1939,7 @@ public partial record <#= name #>(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName, <#= string.Join(", ", commandArgs) #>);
+    public override string ToString() => (ExecutablePath == string.Empty ? "dotnet" : <#= args.Any(i => i.PropertyName == "Path") ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName, <#= string.Join(", ", commandArgs) #>);
 }
 <#
     }

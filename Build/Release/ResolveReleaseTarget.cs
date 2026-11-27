@@ -1,3 +1,5 @@
+using Build.Core;
+
 namespace Build.Release;
 
 internal sealed class ResolveReleaseTarget(ReleaseEnvironment environment, ReleaseProcess process) : ITarget<int>
