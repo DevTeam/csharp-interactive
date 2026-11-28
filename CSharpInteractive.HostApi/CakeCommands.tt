@@ -1,0 +1,271 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Cake;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef() =>
+        "<br/><a href=\"https://cakebuild.net/docs/running-builds/configuration/\">Cake configuration</a><br/>";
+
+    var commands = new Command[]
+    {
+        new(
+            "Cake",
+            "Runs the Cake build script.",
+            [
+                paraStart,
+                "The <c>dotnet cake</c> command finds, compiles and runs the Cake script. The script path is the only positional argument, the options control Cake itself, and every other argument is passed to the script.",
+                paraFinish,
+                paraStart,
+                "The script arguments are passed as <c>--name value</c> pairs. The target task is selected by the repeated <c>--target</c> option, so several targets run in the order they are given, for example <c>new Cake().WithTargets(\"Clean\", \"Build\")</c>. The arguments that are not modelled explicitly are placed after all the other ones, so they are available to the script as well.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            [],
+            [
+                new Arg("Help", "--help", "bool?", "Prints the help information. The alias <c>-h</c> is accepted by Cake."),
+                new Arg("Bootstrap", "--bootstrap", "bool?", "Downloads and installs the modules defined by the <c>#module</c> directives, but does not run the build."),
+                new Arg("SkipBootstrap", "--skip-bootstrap", "bool?", "Skips the bootstrapping when running the build."),
+                new Arg("Debug", "--debug", "bool?", "Launches the script in the debug mode. The alias <c>-d</c> is accepted by Cake."),
+                new Arg("Verbosity", "--verbosity", "string", "The amount of the information to be displayed: <c>Quiet</c>, <c>Minimal</c>, <c>Normal</c>, <c>Verbose</c> or <c>Diagnostic</c>. When omitted, it is taken from the configuration, <c>Normal</c> by default. The alias <c>-v</c> is accepted by Cake."),
+                new Arg("Description", "--description", "bool?", "Shows the description for each task. Cake also accepts the aliases <c>--descriptions</c>, <c>--showdescription</c> and <c>--showdescriptions</c>."),
+                new Arg("Tree", "--tree", "bool?", "Shows the task dependency tree. Cake also accepts the alias <c>--showtree</c>."),
+                new Arg("DryRun", "--dryrun", "bool?", "Performs a dry run. Cake also accepts the aliases <c>--noop</c> and <c>--whatif</c>."),
+                new Arg("Exclusive", "--exclusive", "bool?", "Executes the target task without any dependencies. The alias <c>-e</c> is accepted by Cake."),
+                new Arg("ShowVersion", "--version", "bool?", "Displays the version information and exits. Cake also accepts the alias <c>--ver</c>."),
+                new Arg("ShowInfo", "--info", "bool?", "Displays the additional information about Cake and exits."),
+                new Arg("InvalidateScriptCache", "--invalidate-script-cache", "bool?", "Forces the script to be recompiled when the script caching is enabled."),
+                new Arg("NoReport", "--no-report", "bool?", "Prevents the display of the summary report at the end of the Cake execution."),
+                new Arg("Targets", "--target", "IEnumerable<string>", "The name of the target task to run. The option is repeated for every target.") { IsCollection = true },
+                new Arg("Script", "", "string", "The Cake script to run, <c>build.cake</c> in the current directory by default.") { IsProject = true }
+            ],
+            ArgsLast: true
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var argsLast = command.ArgsLast;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed <#= argsLast ? "after all the other arguments, so the arguments that are not modelled explicitly are passed to the build script" : "after the options and before the positional arguments, so the arguments that are not modelled explicitly can be passed here" #>.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var collections = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        if (!argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and precede the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        if (argsLast)
+        {
+#>
+        // The unmodelled arguments follow all the other ones.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "cake" : <#= args.Any(i => i.PropertyName == "Path") ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args,
+        bool ArgsLast = false)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public bool ArgsLast { get; } = ArgsLast;
+    }
+#>

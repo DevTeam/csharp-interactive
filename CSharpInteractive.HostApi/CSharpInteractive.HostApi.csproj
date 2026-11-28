@@ -135,6 +135,39 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>CMakeCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="CakeCommands.tt">
+            <LastGenOutput>CakeCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="CakeCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>CakeCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="PowerShellCommands.tt">
+            <LastGenOutput>PowerShellCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="PowerShellCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>PowerShellCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="PaketCommands.tt">
+            <LastGenOutput>PaketCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="PaketCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>PaketCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

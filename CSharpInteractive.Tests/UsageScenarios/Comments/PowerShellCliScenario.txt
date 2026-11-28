@@ -1,0 +1,27 @@
+using HostApi;
+
+// Runs the command text and passes the parameters to it, which are available in the automatic $args variable
+new PowerShell()
+    .WithCommand("Write-Output \"Hello from PowerShell\"")
+    .Run().EnsureSuccess();
+
+// Writes the script file and runs it with the arguments that follow the script path
+File.WriteAllText("hello.ps1", "param($Name) Write-Output \"Hello, $Name\"");
+new PowerShell()
+    .WithFilePath("hello.ps1")
+    .WithFileArguments("-Name", "Cake")
+    .Run().EnsureSuccess();
+
+// The mode option must be the last one, so the script arguments follow it
+var text = "";
+new PowerShell()
+    .WithNoProfile(true)
+    .WithNonInteractive(true)
+    .WithCommand("[Console]::Out.Write('42')")
+    .Run(o => text = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The command printed {text}");
+
+// Any pwsh command that has no typed command line runs through PowerShellCustom
+new PowerShellCustom("-NoProfile", "-Command", "Get-Date -Format 'yyyy-MM-dd'")
+    .Run().EnsureSuccess();

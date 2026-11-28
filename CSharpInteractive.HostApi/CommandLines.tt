@@ -753,7 +753,48 @@ namespace HostApi;
         "CMakeBuild",
         "CMakeCustom",
         "CPack",
-        "CTest"
+        "CTest",
+
+        // Cake
+        "Cake",
+        "CakeCustom",
+
+        // PowerShell
+        "PowerShell",
+        "PowerShellCustom",
+
+        // Paket
+        "PaketAdd",
+        "PaketInstall",
+        "PaketRestore",
+        "PaketUpdate",
+        "PaketRemove",
+        "PaketInit",
+        "PaketAutoRestore",
+        "PaketClearCache",
+        "PaketConfig",
+        "PaketConvertFromNuGet",
+        "PaketFindRefs",
+        "PaketFindPackages",
+        "PaketFindPackageVersions",
+        "PaketOutdated",
+        "PaketSimplify",
+        "PaketFixNuspecs",
+        "PaketGenerateNuspec",
+        "PaketShowInstalledPackages",
+        "PaketShowGroups",
+        "PaketShowConditions",
+        "PaketPack",
+        "PaketPush",
+        "PaketGenerateLoadScripts",
+        "PaketWhy",
+        "PaketRestriction",
+        "PaketInfo",
+        "PaketGit",
+        "PaketGitAdd",
+        "PaketGithub",
+        "PaketGithubAdd",
+        "PaketCustom"
     };
 #>
 <#

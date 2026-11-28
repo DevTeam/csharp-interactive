@@ -1,0 +1,262 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Pwsh;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef() =>
+        "<br/><a href=\"https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh\">pwsh command line</a><br/>";
+
+    var commands = new Command[]
+    {
+        new(
+            "PowerShell",
+            "Runs the PowerShell script, the command text or the encoded command.",
+            [
+                paraStart,
+                "The <c>pwsh</c> command runs a PowerShell script file, a command text or a Base64-encoded command, and passes the remaining arguments to the script or to the command. The <c>FilePath</c>, the <c>Command</c> and the <c>CommandWithArgs</c> modes are mutually exclusive and are emitted last together with their arguments, because every later argument belongs to the script or to the command, for example <c>new PowerShell().WithFilePath(\"build.ps1\").WithFileArguments(\"-Configuration\", \"Release\")</c>.",
+                paraFinish,
+                paraStart,
+                "The <c>Sta</c> and the <c>Mta</c> options are mutually exclusive, and so are <c>NoExit</c> and <c>NonInteractive</c>. This command line models <c>pwsh</c> 7.7.0; Windows PowerShell 5.1 has no <c>-Login</c>, <c>-ConfigurationFile</c>, <c>-CustomPipeName</c>, <c>-SettingsFile</c>, <c>-NoProfileLoadTime</c>, <c>-SSHServerMode</c> and <c>-WorkingDirectory</c> options, and its <c>-Version</c> takes a version number instead of being a switch.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            [],
+            [
+                new Arg("Login", "-Login", "bool?", "Starts PowerShell as a login shell on Linux and macOS, which is ignored on Windows. pwsh accepts the option only as the first argument.") { IsFirstOption = true },
+                new Arg("NoLogo", "-NoLogo", "bool?", "Hides the banner text at the startup of the interactive sessions."),
+                new Arg("NoExit", "-NoExit", "bool?", "Does not exit after running the startup commands."),
+                new Arg("Sta", "-STA", "bool?", "Starts PowerShell using a single-threaded apartment, which is the default and is available on Windows only."),
+                new Arg("Mta", "-MTA", "bool?", "Starts PowerShell using a multi-threaded apartment, which is available on Windows only."),
+                new Arg("NoProfile", "-NoProfile", "bool?", "Does not load the PowerShell profiles."),
+                new Arg("NoProfileLoadTime", "-NoProfileLoadTime", "bool?", "Hides the profile load time text shown at the startup when the load time exceeds 500 milliseconds."),
+                new Arg("NonInteractive", "-NonInteractive", "bool?", "Creates a session that should not require the user input, so the attempts to use the interactive features fail instead of hanging."),
+                new Arg("Interactive", "-Interactive", "bool?", "Presents an interactive prompt to the user."),
+                new Arg("InputFormat", "-InputFormat", "string", "The format of the data sent to PowerShell: <c>Text</c> or <c>XML</c>, where <c>XML</c> is the serialized CLIXML format."),
+                new Arg("OutputFormat", "-OutputFormat", "string", "The format of the PowerShell output: <c>Text</c> or <c>XML</c>, where <c>XML</c> is the serialized CLIXML format."),
+                new Arg("WindowStyle", "-WindowStyle", "string", "The window style of the session: <c>Normal</c>, <c>Minimized</c>, <c>Maximized</c> or <c>Hidden</c>."),
+                new Arg("ConfigurationName", "-ConfigurationName", "string", "The configuration endpoint in which PowerShell is run, for example a remoting endpoint registered on the local machine."),
+                new Arg("ConfigurationFile", "-ConfigurationFile", "string", "The path to the session configuration <c>.pssc</c> file applied to the PowerShell session."),
+                new Arg("SettingsFile", "-SettingsFile", "string", "Overrides the system-wide <c>powershell.config.json</c> settings file for the session."),
+                new Arg("CustomPipeName", "-CustomPipeName", "string", "The name of the additional IPC server named pipe used for the debugging and the other cross-process communication."),
+                new Arg("ExecutionPolicy", "-ExecutionPolicy", "string", "The default execution policy of the current session and of the sessions it starts: <c>Restricted</c>, <c>AllSigned</c>, <c>RemoteSigned</c>, <c>Unrestricted</c> or <c>Bypass</c>. It applies to Windows only."),
+                new Arg("InitialWorkingDirectory", "-WorkingDirectory", "string", "The initial working directory of the session, which is applied before the first command runs."),
+                new Arg("EncodedCommand", "-EncodedCommand", "string", "The Base64-encoded UTF-16 string of the command to run, which avoids the complex nested quoting."),
+                new Arg("ShowVersion", "-Version", "bool?", "Displays the version of PowerShell, and the additional parameters are ignored."),
+                new Arg("SSHServerMode", "-SSHServerMode", "bool?", "Runs PowerShell as an SSH subsystem. It is intended for the <c>sshd_config</c> only."),
+                new Arg("Help", "-Help", "bool?", "Displays the help for pwsh. The aliases <c>-?</c> and <c>/?</c> are accepted by pwsh."),
+                new Arg("FilePath", "-File", "string", "The script file to run, <c>-</c> to read the command text from the standard input. Every argument that follows it is passed to the script.") { IsMode = true, Payload = "FileArguments" },
+                new Arg("FileArguments", "", "IEnumerable<string>", "The arguments passed to the script file of the <c>FilePath</c> mode.") { IsModePayload = true, IsCollection = true },
+                new Arg("Command", "-Command", "string", "The command text, <c>-</c> to read the command text from the standard input, or a script block. Every argument that follows it is passed to the command.") { IsMode = true, Payload = "CommandArguments" },
+                new Arg("CommandArguments", "", "IEnumerable<string>", "The parameters of the <c>Command</c> mode, which follow the command text.") { IsModePayload = true, IsCollection = true },
+                new Arg("CommandWithArgs", "-CommandWithArgs", "string", "The command to run in the experimental mode, where the following arguments are exposed by the <c>$args</c> variable.") { IsMode = true, Payload = "CommandWithArgsArguments" },
+                new Arg("CommandWithArgsArguments", "", "IEnumerable<string>", "The arguments of the <c>CommandWithArgs</c> mode, which are available in <c>$args</c>.") { IsModePayload = true, IsCollection = true }
+            ]
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed after the modelled options and before the mode options, so the options that are not modelled explicitly can be passed here.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args)
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        foreach (var arg in args.Where(i => i.IsFirstOption))
+        {
+#>
+        cmd = cmd.AddBooleanArgs(("<#= arg.ArgName #>", <#= arg.PropertyName #>));
+<#
+        }
+
+        var collections = args.Where(i => !i.IsMode && !i.IsModePayload && !i.IsFirstOption).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsMode && !i.IsModePayload && !i.IsFirstOption).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsMode && !i.IsModePayload && !i.IsFirstOption).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+#>
+        // The unmodelled arguments follow the options, because the mode options must be the last ones.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        foreach (var arg in args.Where(i => i.IsMode))
+        {
+            var payloadArg = args.FirstOrDefault(i => i.PropertyName == arg.Payload);
+            var payload = payloadArg == null ? "Array.Empty<string>()" : payloadArg.PropertyName;
+#>
+        // Every argument after the mode option belongs to the mode, so its payload follows it as it is.
+        cmd = cmd.AddTrailingArgs("<#= arg.ArgName #>", <#= arg.PropertyName #>.ToArg(), <#= payload #>.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "pwsh" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsCollection { get; set; }
+        public bool IsFirstOption { get; set; }
+        public bool IsMode { get; set; }
+        public bool IsModePayload { get; set; }
+        public string Payload { get; set; } = "";
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+    }
+#>

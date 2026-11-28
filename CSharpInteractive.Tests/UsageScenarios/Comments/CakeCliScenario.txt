@@ -1,0 +1,30 @@
+using HostApi;
+
+// Writes the simplest build script, which prints the value passed by the script argument
+File.WriteAllText("build.cake", "var who = Argument(\"who\", \"world\");\nTask(\"Hello\").Does(() => Information($\"Hello, {who}\"));\nRunTarget(\"Hello\");\n");
+
+// Runs the script, selects the target task and passes the script arguments
+new Cake()
+    .WithScript("build.cake")
+    .WithTargets("Hello")
+    .WithVerbosity("Minimal")
+    .Run().EnsureSuccess();
+
+// The arguments that are not modelled explicitly follow all the other ones and reach the script
+(new Cake()
+    .WithScript("build.cake")
+    .WithTargets("Hello")
+    + "--who=Cake").Run().EnsureSuccess();
+
+// Displays the dependency tree of the script without running the tasks
+new Cake()
+    .WithScript("build.cake")
+    .WithTree(true)
+    .Run().EnsureSuccess();
+
+// Any Cake command that has no typed command line runs through CakeCustom
+var version = "";
+new CakeCustom("--version")
+    .Run(o => version = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The Cake version is {version}");

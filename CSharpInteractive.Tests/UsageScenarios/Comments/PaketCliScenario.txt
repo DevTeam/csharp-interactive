@@ -1,0 +1,14 @@
+using HostApi;
+
+// Creates an empty paket.dependencies file in the current directory
+new PaketInit()
+    .WithVerbose(true)
+    .Run().EnsureSuccess();
+
+// Any Paket command that has no typed command line runs through PaketCustom,
+// for example the version of the installed Paket
+var version = "";
+new PaketCustom("--version")
+    .Run(o => version = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The Paket version is {version}");

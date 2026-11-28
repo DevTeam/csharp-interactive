@@ -118,6 +118,9 @@ internal partial class Composition
             .Bind<IJdkEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<JdkEnvironment>()
             .Bind<IMavenEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<MavenEnvironment>()
             .Bind<IPythonEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PythonEnvironment>()
+            .Bind<ICakeEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<CakeEnvironment>()
+            .Bind<IPowerShellEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PowerShellEnvironment>()
+            .Bind<IPaketEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PaketEnvironment>()
             .Bind<INuGetEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<NuGetEnvironment>()
             .PerBlock<VerbosityLevelSettingDescription>(typeof(VerbosityLevel))
             .PerBlock<CustomMessagesProcessor>(CustomTag)
@@ -140,7 +143,7 @@ internal partial class Composition
             .Singleton<Log<TT>, Properties>(BaseTag, AnsiTag)
             .Singleton<TeamCityLog<TT>, TeamCityProperties, TeamCityInOut>(TeamCityTag)
             .Singleton<Root, Console, CISettings, ExitTracker, CISpecific<TT>, Settings, Info, ConsoleSource
-                , Statistics, TargetFrameworkMonikerParser, CMakeSettings, DockerSettings, GhSettings, GitSettings, JdkSettings, MavenSettings, PythonSettings, UnitySettings, ProcessOutputWriter, BuildMessageLogWriter
+                , Statistics, TargetFrameworkMonikerParser, CMakeSettings, DockerSettings, GhSettings, GitSettings, JdkSettings, MavenSettings, PythonSettings, UnitySettings, CakeSettings, PowerShellSettings, PaketSettings, ProcessOutputWriter, BuildMessageLogWriter
                 , MessageIndicesReader, MessagesReader, PathResolverContext, ProcessInFlowRunner>()
             // Public services
             .Singleton((ITeamCityServiceMessages teamCityServiceMessages, IConsole console)

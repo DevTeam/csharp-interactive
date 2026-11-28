@@ -252,6 +252,12 @@ The release workflow calls `dotnet run --project ./Build/Release -- <target>` to
   - [Running the Python interpreter and managing the Python packages with pip](#running-the-python-interpreter-and-managing-the-python-packages-with-pip)
 - CMake CLI
   - [Configuring, building, testing and packaging a project](#configuring,-building,-testing-and-packaging-a-project)
+- PowerShell CLI
+  - [Running the PowerShell script, the command text and the custom commands](#running-the-powershell-script,-the-command-text-and-the-custom-commands)
+- Cake CLI
+  - [Running the Cake build script with the targets and the script arguments](#running-the-cake-build-script-with-the-targets-and-the-script-arguments)
+- Paket CLI
+  - [Creating the dependency file and checking the installed Paket version](#creating-the-dependency-file-and-checking-the-installed-paket-version)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -1838,6 +1844,98 @@ new CMakeCustom("--version")
     .Run(o => version = o.Line.Trim())
     .EnsureSuccess();
 Info($"The CMake version is {version}");
+```
+
+## PowerShell CLI
+
+### Running the PowerShell script, the command text and the custom commands
+
+``` CSharp
+using HostApi;
+
+// Runs the command text and passes the parameters to it, which are available in the automatic $args variable
+new PowerShell()
+    .WithCommand("Write-Output \"Hello from PowerShell\"")
+    .Run().EnsureSuccess();
+
+// Writes the script file and runs it with the arguments that follow the script path
+File.WriteAllText("hello.ps1", "param($Name) Write-Output \"Hello, $Name\"");
+new PowerShell()
+    .WithFilePath("hello.ps1")
+    .WithFileArguments("-Name", "Cake")
+    .Run().EnsureSuccess();
+
+// The mode option must be the last one, so the script arguments follow it
+var text = "";
+new PowerShell()
+    .WithNoProfile(true)
+    .WithNonInteractive(true)
+    .WithCommand("[Console]::Out.Write('42')")
+    .Run(o => text = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The command printed {text}");
+
+// Any pwsh command that has no typed command line runs through PowerShellCustom
+new PowerShellCustom("-NoProfile", "-Command", "Get-Date -Format 'yyyy-MM-dd'")
+    .Run().EnsureSuccess();
+```
+
+## Cake CLI
+
+### Running the Cake build script with the targets and the script arguments
+
+``` CSharp
+using HostApi;
+
+// Writes the simplest build script, which prints the value passed by the script argument
+File.WriteAllText("build.cake", "var who = Argument(\"who\", \"world\");\nTask(\"Hello\").Does(() => Information($\"Hello, {who}\"));\nRunTarget(\"Hello\");\n");
+
+// Runs the script, selects the target task and passes the script arguments
+new Cake()
+    .WithScript("build.cake")
+    .WithTargets("Hello")
+    .WithVerbosity("Minimal")
+    .Run().EnsureSuccess();
+
+// The arguments that are not modelled explicitly follow all the other ones and reach the script
+(new Cake()
+    .WithScript("build.cake")
+    .WithTargets("Hello")
+    + "--who=Cake").Run().EnsureSuccess();
+
+// Displays the dependency tree of the script without running the tasks
+new Cake()
+    .WithScript("build.cake")
+    .WithTree(true)
+    .Run().EnsureSuccess();
+
+// Any Cake command that has no typed command line runs through CakeCustom
+var version = "";
+new CakeCustom("--version")
+    .Run(o => version = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The Cake version is {version}");
+```
+
+## Paket CLI
+
+### Creating the dependency file and checking the installed Paket version
+
+``` CSharp
+using HostApi;
+
+// Creates an empty paket.dependencies file in the current directory
+new PaketInit()
+    .WithVerbose(true)
+    .Run().EnsureSuccess();
+
+// Any Paket command that has no typed command line runs through PaketCustom,
+// for example the version of the installed Paket
+var version = "";
+new PaketCustom("--version")
+    .Run(o => version = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The Paket version is {version}");
 ```
 
 ## TeamCity API
