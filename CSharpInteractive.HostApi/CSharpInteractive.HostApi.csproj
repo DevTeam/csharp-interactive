@@ -102,6 +102,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>JdkCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="MavenCommands.tt">
+            <LastGenOutput>MavenCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="MavenCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>MavenCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

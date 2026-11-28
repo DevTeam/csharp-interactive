@@ -727,7 +727,11 @@ namespace HostApi;
         "Jar",
         "Javadoc",
         "Jshell",
-        "JavaCustom"
+        "JavaCustom",
+
+        // Maven
+        "MavenCustom",
+        "Maven"
     };
 #>
 <#

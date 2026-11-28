@@ -1,0 +1,314 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Mvn;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef() =>
+        "<br/><a href=\"https://maven.apache.org/ref/3.9.15/maven-embedder/cli.html\">Maven CLI options</a><br/>";
+
+    // The options accepted before the goals, in the order of the mvn --help output.
+    // The options that are documented as ineffective, unsupported or interactive only are not modelled.
+    var fileArg = new Arg("File", "--file", "string", "The alternate POM file, or the directory that contains <c>pom.xml</c>.");
+    var settingsArg = new Arg("Settings", "--settings", "string", "The alternate path for the user settings file.");
+    var globalSettingsArg = new Arg("GlobalSettings", "--global-settings", "string", "The alternate path for the global settings file.");
+    var toolchainsArg = new Arg("Toolchains", "--toolchains", "string", "The alternate path for the user toolchains file.");
+    var globalToolchainsArg = new Arg("GlobalToolchains", "--global-toolchains", "string", "The alternate path for the global toolchains file.");
+    var offlineArg = new Arg("Offline", "--offline", "bool?", "Work offline.");
+    var quietArg = new Arg("Quiet", "--quiet", "bool?", "Quiet output, only show the errors.");
+    var debugArg = new Arg("Debug", "--debug", "bool?", "Produce the execution debug output.");
+    var errorsArg = new Arg("Errors", "--errors", "bool?", "Produce the execution error messages.");
+    var nonRecursiveArg = new Arg("NonRecursive", "--non-recursive", "bool?", "Do not recurse into the sub-projects.");
+    var updateSnapshotsArg = new Arg("UpdateSnapshots", "--update-snapshots", "bool?", "Check for the missing releases and the updated snapshots on the remote repositories.");
+    var noSnapshotUpdatesArg = new Arg("NoSnapshotUpdates", "--no-snapshot-updates", "bool?", "Suppress the <c>SNAPSHOT</c> updates.");
+    var noTransferProgressArg = new Arg("NoTransferProgress", "--no-transfer-progress", "bool?", "Do not display the transfer progress when downloading or uploading.");
+    var batchModeArg = new Arg("BatchMode", "--batch-mode", "bool?", "Run in the non-interactive batch mode, which also disables the output color.");
+    var showVersionArg = new Arg("ShowVersion", "--show-version", "bool?", "Display the version information without stopping the build.");
+    var versionArg = new Arg("Version", "--version", "bool?", "Display the version information and stop.");
+    var helpArg = new Arg("Help", "--help", "bool?", "Display the help information.");
+    var logFileArg = new Arg("LogFile", "--log-file", "string", "The log file to write all the build output to, which disables the output color.");
+    var activateProfilesArg = new Arg("ActivateProfiles", "--activate-profiles", "IEnumerable<string>", "The comma-delimited list of the profiles to activate. The option is repeated for every value.") { IsCollection = true };
+    var threadsArg = new Arg("Threads", "--threads", "string", "The thread count, for example <c>4</c>, or <c>2C</c> and <c>2.5C</c> where <c>C</c> is the number of the processor cores multiplied by the given value.");
+    var builderArg = new Arg("Builder", "--builder", "string", "The id of the build strategy to use, for example <c>multithreaded</c> or <c>smart</c>.");
+    var projectsArg = new Arg("Projects", "--projects", "IEnumerable<string>", "The comma-delimited list of the reactor projects to build instead of all the projects, given by <c>[groupId]:artifactId</c> or by the relative path. The option is repeated for every value.") { IsCollection = true };
+    var alsoMakeArg = new Arg("AlsoMake", "--also-make", "bool?", "When the project list is specified, also build the projects the list requires.");
+    var alsoMakeDependentsArg = new Arg("AlsoMakeDependents", "--also-make-dependents", "bool?", "When the project list is specified, also build the projects that depend on the projects in the list.");
+    var resumeFromArg = new Arg("ResumeFrom", "--resume-from", "string", "Resume the reactor from the specified project.");
+    var failAtEndArg = new Arg("FailAtEnd", "--fail-at-end", "bool?", "Fail the build only at the end, so that all the non-impacted builds continue.");
+    var failFastArg = new Arg("FailFast", "--fail-fast", "bool?", "Stop at the first failure in the reactorized builds.");
+    var failNeverArg = new Arg("FailNever", "--fail-never", "bool?", "Never fail the build, whatever the project result is.");
+    var strictChecksumsArg = new Arg("StrictChecksums", "--strict-checksums", "bool?", "Fail the build when the checksums do not match.");
+    var laxChecksumsArg = new Arg("LaxChecksums", "--lax-checksums", "bool?", "Warn when the checksums do not match.");
+    var ignoreTransitiveRepositoriesArg = new Arg("IgnoreTransitiveRepositories", "--ignore-transitive-repositories", "bool?", "Ignore the remote repositories introduced by the transitive dependencies.");
+    var colorArg = new Arg("Color", "--color", "string", "The color mode of the output: <c>auto</c>, <c>always</c> or <c>never</c>.");
+    var propertiesArg = new Arg("Properties", "-D", "IEnumerable<string>", "Define a user property in the format <c>name=value</c>.") { IsCollection = true };
+    var goalsArg = new Arg("Goals", "", "IEnumerable<string>", "The goals or the lifecycle phases to execute, in the order they are given, for example <c>clean</c> and <c>verify</c>.") { IsProject = true, IsCollection = true };
+
+    var commands = new Command[]
+    {
+        new(
+            "Maven",
+            "Runs an Apache Maven build.",
+            [
+                paraStart,
+                "The <c>mvn</c> tool parses its options first and then executes the goals and the lifecycle phases in the order they are given, for example <c>mvn clean verify</c>. The options are placed before the goals, so the reactor and the build behavior are set by the command line rather than by the POM files.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            [],
+            [
+                fileArg,
+                settingsArg,
+                globalSettingsArg,
+                toolchainsArg,
+                globalToolchainsArg,
+                offlineArg,
+                quietArg,
+                debugArg,
+                errorsArg,
+                nonRecursiveArg,
+                updateSnapshotsArg,
+                noSnapshotUpdatesArg,
+                noTransferProgressArg,
+                batchModeArg,
+                showVersionArg,
+                versionArg,
+                helpArg,
+                logFileArg,
+                activateProfilesArg,
+                threadsArg,
+                builderArg,
+                projectsArg,
+                alsoMakeArg,
+                alsoMakeDependentsArg,
+                resumeFromArg,
+                failAtEndArg,
+                failFastArg,
+                failNeverArg,
+                strictChecksumsArg,
+                laxChecksumsArg,
+                ignoreTransitiveRepositoriesArg,
+                colorArg,
+                propertiesArg,
+                goalsArg
+            ]
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var orderedPositionals = args.Where(i => i.IsProject).ToArray();
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed after the modelled options and before the goals, so the options and the goals that are not modelled explicitly can be passed here.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+#>
+<#
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+#>
+<#
+        var ownCollections = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var ownValues = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var ownBools = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in ownCollections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in ownValues)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (ownBools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < ownBools.Length; i++)
+            {
+#>
+            ("<#= ownBools[i].ArgName #>", <#= ownBools[i].PropertyName #>)<#= i < ownBools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+#>
+        // The unmodelled arguments follow the options, because mvn reads the first non-option
+        // argument as a goal and every later argument as a goal too.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "mvn" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+    }
+#>

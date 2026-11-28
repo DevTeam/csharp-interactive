@@ -8,6 +8,7 @@ using DotNet;
 using Gh;
 using Git;
 using Jdk;
+using Mvn;
 using Unity;
 
 internal record HostComponents(
@@ -17,6 +18,7 @@ internal record HostComponents(
     IGhSettings GhSettings,
     IGitSettings GitSettings,
     IJdkSettings JdkSettings,
+    IMavenSettings MavenSettings,
     IUnitySettings UnitySettings,
     // Command line context to register paths resolver
     IPathResolverContext PathResolverContext,
