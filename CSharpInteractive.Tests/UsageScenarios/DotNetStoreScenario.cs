@@ -12,6 +12,14 @@ public class DotNetStoreScenario(ITestOutputHelper output) : BaseScenario(output
     [Fact]
     public void Run()
     {
+        // `dotnet store --runtime win-x64` needs the win-x64 crossgen tool from the
+        // Microsoft.NETCore.App.Runtime.win-x64 package, which is absent on Linux and macOS.
+        // There it fails with NETSDK1016, so the scenario runs only on Windows.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
         new DotNetNew()
             .WithTemplateName("classlib")
             .WithName("MyLib")
