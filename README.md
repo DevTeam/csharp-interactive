@@ -244,6 +244,14 @@ The release workflow calls `dotnet run --project ./Build/Release -- <target>` to
   - [Checking the GitHub CLI state and requesting the API](#checking-the-github-cli-state-and-requesting-the-api)
 - Unity CLI
   - [Building and testing a Unity project](#building-and-testing-a-unity-project)
+- Java CLI
+  - [Compiling, packaging and running a Java application](#compiling,-packaging-and-running-a-java-application)
+- Maven CLI
+  - [Running a Maven build](#running-a-maven-build)
+- Python CLI
+  - [Running the Python interpreter and managing the Python packages with pip](#running-the-python-interpreter-and-managing-the-python-packages-with-pip)
+- CMake CLI
+  - [Configuring, building, testing and packaging a project](#configuring,-building,-testing-and-packaging-a-project)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -585,7 +593,7 @@ using HostApi;
 File.WriteAllText("Dockerfile", "FROM mcr.microsoft.com/dotnet/sdk\nRUN dotnet --version\n");
 
 // Builds the image from the Dockerfile
-var result = new DockerBuild()
+new DockerBuild()
     .WithPath(".")
     .WithTags("my-image:1.0")
     .Run().EnsureSuccess();
@@ -758,7 +766,7 @@ using HostApi;
 var messages = new List<BuildMessage>();
 var result = new DotNetBuild()
     .WithWorkingDirectory("MyTests")
-    .Build(message => messages.Add(message)).EnsureSuccess();
+    .Build(messages.Add).EnsureSuccess();
 
 result.Errors.Any(message => message.State == BuildMessageState.StdError).ShouldBeFalse(result.ToString());
 result.ExitCode.ShouldBe(0, result.ToString());
@@ -1681,6 +1689,153 @@ new UnityStatus().Run().EnsureSuccess();
 new UnityClose()
     .WithProject(".")
     .Run().EnsureSuccess();
+```
+
+## Java CLI
+
+### Compiling, packaging and running a Java application
+
+``` CSharp
+using HostApi;
+
+// Writes a minimal application and compiles it with the JDK compiler
+File.WriteAllText("Main.java", "public class Main { public static void main(String[] args) { System.out.println(\"Hello from Java\"); } }");
+new Javac()
+    .WithDestination("classes")
+    .AddArgs("Main.java")
+    .Run().EnsureSuccess();
+
+// Packages the compiled classes into an executable JAR file
+new Jar()
+    .WithCreate(true)
+    .WithFile("app.jar")
+    .WithMainClass("Main")
+    .AddArgs("-C", "classes", ".")
+    .Run().EnsureSuccess();
+
+// Runs the application from the JAR file with a system property and a limited heap
+new Java()
+    .AddProperties("greeting=Hello")
+    .WithMaxHeapSize("256m")
+    .AddArgs("-jar", "app.jar")
+    .Run().EnsureSuccess();
+
+// Any JDK tool runs through JavaCustom, for example the installed version
+new JavaCustom("--version")
+    .Run().EnsureSuccess();
+```
+
+## Maven CLI
+
+### Running a Maven build
+
+``` CSharp
+using HostApi;
+
+// Prints the installed Maven version
+new Maven()
+    .WithVersion(true)
+    .Run().EnsureSuccess();
+
+// Creates the minimal project to build
+File.WriteAllText(
+    "pom.xml",
+    """
+    <project xmlns="http://maven.apache.org/POM/4.0.0">
+      <modelVersion>4.0.0</modelVersion>
+      <groupId>com.example</groupId>
+      <artifactId>example</artifactId>
+      <version>1.0.0</version>
+    </project>
+    """);
+
+// Runs the lifecycle phase in the batch mode and without the transfer progress,
+// the goals are passed positionally
+new Maven()
+    .WithBatchMode(true)
+    .WithNoTransferProgress(true)
+    .WithGoals("validate")
+    .Run().EnsureSuccess();
+
+// Any Maven command that has no typed command line runs through MavenCustom,
+// for example the same phase with the options passed by hand
+new MavenCustom("--batch-mode", "--no-transfer-progress", "validate")
+    .Run().EnsureSuccess();
+```
+
+## Python CLI
+
+### Running the Python interpreter and managing the Python packages with pip
+
+``` CSharp
+using HostApi;
+
+// Prints the installed Python version
+new Python()
+    .WithVersion(true)
+    .Run().EnsureSuccess();
+
+// Prints the installed pip version
+new Pip()
+    .WithShowVersion(true)
+    .Run().EnsureSuccess();
+
+// Lists the installed packages in the JSON format
+new PipList()
+    .WithFormat("json")
+    .Run().EnsureSuccess();
+
+// Any Python interpreter command that has no typed command line runs through PythonCustom,
+// for example the code passed as a string
+var greeting = "";
+new PythonCustom("-c", "print('Hello from Python')")
+    .Run(o => greeting = o.Line.Trim())
+    .EnsureSuccess();
+Info(greeting);
+```
+
+## CMake CLI
+
+### Configuring, building, testing and packaging a project
+
+``` CSharp
+using HostApi;
+
+// Creates the simplest project in the current directory
+File.WriteAllText("CMakeLists.txt", "cmake_minimum_required(VERSION 3.25)\nproject(Sample)\nenable_testing()\nadd_test(NAME Sample COMMAND ${CMAKE_COMMAND} -E echo ok)\n");
+var buildDir = Path.Combine(Directory.GetCurrentDirectory(), "build");
+
+// Configures the project in the build directory, which is created when it does not exist
+new CMake()
+    .WithSourcePath(".")
+    .WithBuildPath(buildDir)
+    .Run().EnsureSuccess();
+
+// Builds the default target with the native build tool
+new CMakeBuild()
+    .WithBuildPath(buildDir)
+    .Run().EnsureSuccess();
+
+// Runs the tests defined by the project
+new CTest()
+    .WithTestDir(buildDir)
+    .WithOutputOnFailure(true)
+    .Run().EnsureSuccess();
+
+// Generates the source and the binary package archives
+new CPack()
+    .WithGenerators("ZIP", "TGZ")
+    .WithPackageDirectory(buildDir)
+    .WithVariables("CPACK_PACKAGE_NAME=Sample", "CPACK_PACKAGE_VERSION=1.0.0")
+    .Run().EnsureSuccess();
+
+// Any cmake command that has no typed command line runs through CMakeCustom,
+// for example the version of the installed CMake
+var version = "";
+new CMakeCustom("--version")
+    .Run(o => version = o.Line.Trim())
+    .EnsureSuccess();
+Info($"The CMake version is {version}");
 ```
 
 ## TeamCity API
