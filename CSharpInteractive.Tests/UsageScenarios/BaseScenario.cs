@@ -34,6 +34,13 @@ public class BaseScenario : IHost, IDisposable
     public int? ExpectedExitCode { get; set; } = 0;
 
     [SuppressMessage("Performance", "CA1822:Пометьте члены как статические")]
+    public bool HasExecutable(string name) =>
+        (Environment.GetEnvironmentVariable("PATH") ?? string.Empty)
+        .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+        .Select(directory => Path.Combine(directory.Trim('"'), OperatingSystem.IsWindows() ? name + ".exe" : name))
+        .Any(File.Exists);
+
+    [SuppressMessage("Performance", "CA1822:Пометьте члены как статические")]
     public bool HasSdk(string sdkVersion)
     {
         var versions = new List<NuGetVersion>();

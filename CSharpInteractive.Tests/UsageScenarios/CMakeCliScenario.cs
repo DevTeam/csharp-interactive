@@ -11,9 +11,11 @@ using System.Diagnostics.CodeAnalysis;
 public class CMakeCliScenario(ITestOutputHelper output) : BaseScenario(output)
 {
     [SuppressMessage("Usage", "xUnit1004:Test methods should not be skipped")]
-    [Fact(Skip = "")]
+    [SkippableFact]
     public void Run()
     {
+        Skip.IfNot(HasExecutable("cmake"));
+
         // $visible=true
         // $tag=14 CMake CLI
         // $priority=01
