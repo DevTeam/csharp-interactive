@@ -113,6 +113,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>MavenCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="PythonCommands.tt">
+            <LastGenOutput>PythonCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="PythonCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>PythonCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

@@ -731,7 +731,22 @@ namespace HostApi;
 
         // Maven
         "MavenCustom",
-        "Maven"
+        "Maven",
+
+        // Python
+        "Python",
+        "PythonCustom",
+        "Pip",
+        "PipInstall",
+        "PipUninstall",
+        "PipList",
+        "PipShow",
+        "PipFreeze",
+        "PipDownload",
+        "PipCheck",
+        "PipWheel",
+        "PipCache",
+        "PipConfig"
     };
 #>
 <#

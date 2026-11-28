@@ -48485,3 +48485,887 @@ public partial record Maven: ICommandLine
     public static Maven operator -(Maven command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
 }
 
+[ExcludeFromCodeCoverage]
+public partial record Python: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator +(Python command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator -(Python command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static Python operator +(Python command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator -(Python command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator +(Python command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator -(Python command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator +(Python command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Python operator -(Python command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PythonCustom: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator +(PythonCustom command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator -(PythonCustom command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PythonCustom operator +(PythonCustom command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator -(PythonCustom command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator +(PythonCustom command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator -(PythonCustom command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator +(PythonCustom command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PythonCustom operator -(PythonCustom command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record Pip: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator +(Pip command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator -(Pip command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static Pip operator +(Pip command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator -(Pip command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator +(Pip command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator -(Pip command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator +(Pip command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static Pip operator -(Pip command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipInstall: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator +(PipInstall command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator -(PipInstall command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipInstall operator +(PipInstall command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator -(PipInstall command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator +(PipInstall command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator -(PipInstall command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator +(PipInstall command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipInstall operator -(PipInstall command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipUninstall: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator +(PipUninstall command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator -(PipUninstall command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipUninstall operator +(PipUninstall command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator -(PipUninstall command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator +(PipUninstall command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator -(PipUninstall command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator +(PipUninstall command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipUninstall operator -(PipUninstall command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipList: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator +(PipList command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator -(PipList command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipList operator +(PipList command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator -(PipList command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator +(PipList command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator -(PipList command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator +(PipList command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipList operator -(PipList command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipShow: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator +(PipShow command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator -(PipShow command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipShow operator +(PipShow command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator -(PipShow command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator +(PipShow command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator -(PipShow command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator +(PipShow command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipShow operator -(PipShow command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipFreeze: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator +(PipFreeze command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator -(PipFreeze command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipFreeze operator +(PipFreeze command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator -(PipFreeze command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator +(PipFreeze command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator -(PipFreeze command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator +(PipFreeze command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipFreeze operator -(PipFreeze command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipDownload: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator +(PipDownload command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator -(PipDownload command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipDownload operator +(PipDownload command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator -(PipDownload command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator +(PipDownload command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator -(PipDownload command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator +(PipDownload command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipDownload operator -(PipDownload command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipCheck: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator +(PipCheck command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator -(PipCheck command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipCheck operator +(PipCheck command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator -(PipCheck command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator +(PipCheck command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator -(PipCheck command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator +(PipCheck command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCheck operator -(PipCheck command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipWheel: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator +(PipWheel command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator -(PipWheel command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipWheel operator +(PipWheel command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator -(PipWheel command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator +(PipWheel command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator -(PipWheel command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator +(PipWheel command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipWheel operator -(PipWheel command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipCache: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator +(PipCache command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator -(PipCache command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipCache operator +(PipCache command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator -(PipCache command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator +(PipCache command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator -(PipCache command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator +(PipCache command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipCache operator -(PipCache command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+
+[ExcludeFromCodeCoverage]
+public partial record PipConfig: ICommandLine
+{
+    /// <summary>
+    /// Appends an argument.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be added.</param>
+    /// <param name="arg">Argument to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator +(PipConfig command, string arg) => command.AddArgs(arg);
+    
+    /// <summary>
+    /// Removes an argument by its name.
+    /// </summary>
+    /// <param name="command">The command to which an argument will be removed.</param>
+    /// <param name="arg">Argument to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator -(PipConfig command, string arg) => command.RemoveArgs(arg);
+
+    /// <summary>
+    /// Appends arguments.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be added.</param>
+    /// <param name="args">Arguments to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>    
+    public static PipConfig operator +(PipConfig command, IEnumerable<string> args) => command.AddArgs(args);
+
+    /// <summary>
+    /// Removes arguments by their name.
+    /// </summary>
+    /// <param name="command">The command to which arguments will be removed.</param>
+    /// <param name="args">Arguments to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator -(PipConfig command, IEnumerable<string> args) => command.RemoveArgs(args);
+    
+    /// <summary>
+    /// Appends an environment variable.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be added.</param>
+    /// <param name="var">Environment variable to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator +(PipConfig command, (string name, string value) var) => command.AddVars(var);
+    
+    /// <summary>
+    /// Removes environment variable by its name and value.
+    /// </summary>
+    /// <param name="command">The command to which an environment variable will be removed.</param>
+    /// <param name="var">Environment variable to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator -(PipConfig command, (string name, string value) var) => command.RemoveVars(var);
+    
+    /// <summary>
+    /// Appends environment variables.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be added.</param>
+    /// <param name="vars">Environment variables to add.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator +(PipConfig command, IEnumerable<(string name, string value)> vars) => command.AddVars(vars);
+    
+    /// <summary>
+    /// Removes environment variables by their name and value.
+    /// </summary>
+    /// <param name="command">The command to which environment variables will be removed.</param>
+    /// <param name="vars">environment variables to remove.</param>
+    /// <returns>Returns a new command with the corresponding changes.</returns>
+    public static PipConfig operator -(PipConfig command, IEnumerable<(string name, string value)> vars) => command.RemoveVars(vars);
+}
+

@@ -9,6 +9,7 @@ using Gh;
 using Git;
 using Jdk;
 using Mvn;
+using Py;
 using Unity;
 
 internal record HostComponents(
@@ -19,6 +20,7 @@ internal record HostComponents(
     IGitSettings GitSettings,
     IJdkSettings JdkSettings,
     IMavenSettings MavenSettings,
+    IPythonSettings PythonSettings,
     IUnitySettings UnitySettings,
     // Command line context to register paths resolver
     IPathResolverContext PathResolverContext,

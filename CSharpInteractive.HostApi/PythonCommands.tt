@@ -1,0 +1,653 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Py;
+<#
+    string CreatePythonRef(string anchor) =>
+        $"<br/><a href=\"https://docs.python.org/3/using/cmdline.html#{anchor}\">Python command line</a><br/>";
+
+    // The pip documentation names the subcommand pages with an underscore, for example pip_install, and the root page is pip.
+    string CreatePipRef(string command) =>
+        $"<br/><a href=\"https://pip.pypa.io/en/stable/cli/pip{(command.Length > 0 ? $"_{command}" : string.Empty)}/\">pip{(command.Length > 0 ? $" {command}" : string.Empty)} command</a><br/>";
+
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    // The general options of pip, which are accepted before the subcommand as well as after it.
+    var pipGlobalArgs = new[]
+    {
+        new Arg("Debug", "--debug", "bool?", "Let unhandled exceptions propagate outside the main subroutine instead of logging them to stderr."),
+        new Arg("Isolated", "--isolated", "bool?", "Run pip in an isolated mode, ignoring environment variables and user configuration."),
+        new Arg("RequireVirtualEnv", "--require-virtualenv", "bool?", "Allow pip to only run in a virtual environment and exit with an error otherwise."),
+        new Arg("Python", "--python", "string", "Run pip with the specified Python interpreter."),
+        new Arg("Verbose", "--verbose", "bool?", "Give more output. The option is additive and can be used up to 3 times."),
+        new Arg("ShowVersion", "--version", "bool?", "Show the version and exit."),
+        new Arg("Quiet", "--quiet", "bool?", "Give less output. The option is additive and can be used up to 3 times."),
+        new Arg("Log", "--log", "string", "Path to a verbose appending log."),
+        new Arg("NoInput", "--no-input", "bool?", "Disable prompting for input."),
+        new Arg("KeyringProvider", "--keyring-provider", "string", "Enable the credential lookup via the keyring library: <c>auto</c>, <c>disabled</c>, <c>import</c> or <c>subprocess</c>."),
+        new Arg("Proxy", "--proxy", "string", "Use the proxy in the form <c>scheme://[user:passwd@]proxy.server:port</c>."),
+        new Arg("Retries", "--retries", "int?", "The maximum number of retries each connection should attempt, 5 by default."),
+        new Arg("Timeout", "--timeout", "int?", "The socket timeout in seconds, 15 by default."),
+        new Arg("ExistsAction", "--exists-action", "string", "The default action when a path already exists: <c>s</c>witch, <c>i</c>gnore, <c>w</c>ipe, <c>b</c>ackup or <c>a</c>bort."),
+        new Arg("TrustedHosts", "--trusted-host", "IEnumerable<string>", "Mark this host or host:port pair as trusted, even though it does not have a valid or any HTTPS.") { IsCollection = true },
+        new Arg("Cert", "--cert", "string", "Path to a PEM-encoded CA certificate bundle that overrides the default."),
+        new Arg("ClientCert", "--client-cert", "string", "Path to a single file with an SSL client certificate and its private key in PEM format."),
+        new Arg("CacheDir", "--cache-dir", "string", "Store the cache data in the directory."),
+        new Arg("NoCacheDir", "--no-cache-dir", "bool?", "Disable the cache."),
+        new Arg("DisablePipVersionCheck", "--disable-pip-version-check", "bool?", "Do not periodically check PyPI for a new pip version."),
+        new Arg("NoColor", "--no-color", "bool?", "Suppress the colored output."),
+        new Arg("NoPythonVersionWarning", "--no-python-version-warning", "bool?", "Silence the deprecation warnings for the upcoming unsupported Python versions."),
+        new Arg("UseFeatures", "--use-feature", "IEnumerable<string>", "Enable the new functionality that may be backward incompatible.") { IsCollection = true },
+        new Arg("UseDeprecated", "--use-deprecated", "IEnumerable<string>", "Enable the deprecated functionality that will be removed in the future.") { IsCollection = true }
+    };
+
+    // The package index options of pip, accepted by install, download, wheel, list and others.
+    var pipIndexArgs = new[]
+    {
+        new Arg("IndexUrl", "--index-url", "string", "The base URL of the Python Package Index, <c>https://pypi.org/simple</c> by default."),
+        new Arg("ExtraIndexUrls", "--extra-index-url", "IEnumerable<string>", "The extra URLs of package indexes to use in addition to the index URL.") { IsCollection = true },
+        new Arg("NoIndex", "--no-index", "bool?", "Ignore the package index and look only at the find-links URLs."),
+        new Arg("FindLinks", "--find-links", "IEnumerable<string>", "The URLs or paths to look for the archives of the packages.") { IsCollection = true }
+    };
+
+    // The arguments shared by several pip commands.
+    var requirementArg = new Arg("Requirements", "--requirement", "IEnumerable<string>", "Use the given requirements file. The option can be used multiple times.") { IsCollection = true };
+    var constraintArg = new Arg("Constraints", "--constraint", "IEnumerable<string>", "Constrain the versions using the given constraints file. The option can be used multiple times.") { IsCollection = true };
+    var noDepsArg = new Arg("NoDeps", "--no-deps", "bool?", "Do not install the package dependencies.");
+    var preArg = new Arg("Pre", "--pre", "bool?", "Include the pre-release and development versions.");
+    var editableArg = new Arg("Editables", "--editable", "IEnumerable<string>", "Install a project in the editable mode from a local project path or a VCS URL.") { IsCollection = true };
+    var noBinaryArg = new Arg("NoBinary", "--no-binary", "IEnumerable<string>", "Do not use the binary packages, either <c>:all:</c>, <c>:none:</c> or the package names.") { IsCollection = true };
+    var onlyBinaryArg = new Arg("OnlyBinary", "--only-binary", "IEnumerable<string>", "Do not use the source packages, either <c>:all:</c>, <c>:none:</c> or the package names.") { IsCollection = true };
+    var preferBinaryArg = new Arg("PreferBinary", "--prefer-binary", "bool?", "Prefer the binary packages over the source packages even if the source packages are newer.");
+    var srcArg = new Arg("Src", "--src", "string", "The directory to check out the editable projects into.");
+    var ignoreRequiresPythonArg = new Arg("IgnoreRequiresPython", "--ignore-requires-python", "bool?", "Ignore the Requires-Python information.");
+    var progressBarArg = new Arg("ProgressBar", "--progress-bar", "string", "Whether the progress bar should be used: <c>on</c>, <c>off</c> or <c>raw</c>.");
+    var requireHashesArg = new Arg("RequireHashes", "--require-hashes", "bool?", "Require a hash to check each requirement against for the repeatable installs.");
+    var noBuildIsolationArg = new Arg("NoBuildIsolation", "--no-build-isolation", "bool?", "Disable the isolation when building a modern source distribution.");
+    var usePep517Arg = new Arg("UsePep517", "--use-pep517", "bool?", "Use PEP 517 for building the source distributions.");
+    var checkBuildDependenciesArg = new Arg("CheckBuildDependencies", "--check-build-dependencies", "bool?", "Check the build dependencies when PEP 517 is used.");
+    var platformArg = new Arg("Platforms", "--platform", "IEnumerable<string>", "Use only the wheels compatible with the platform. The option can be used multiple times.") { IsCollection = true };
+    var pythonVersionArg = new Arg("PythonVersion", "--python-version", "string", "The Python interpreter version to use for the wheel and Requires-Python compatibility checks.");
+    var implementationArg = new Arg("Implementation", "--implementation", "string", "Use only the wheels compatible with the Python implementation, for example <c>cp</c>, <c>pp</c>, <c>jy</c> or <c>ip</c>.");
+    var abiArg = new Arg("Abis", "--abi", "IEnumerable<string>", "Use only the wheels compatible with the Python ABI. The option can be used multiple times.") { IsCollection = true };
+    var noCleanArg = new Arg("NoClean", "--no-clean", "bool?", "Do not clean up the build directories.");
+    var configSettingsArg = new Arg("ConfigSettings", "--config-settings", "IEnumerable<string>", "The configuration settings passed to the PEP 517 build backend in the <c>KEY=VALUE</c> form.") { IsCollection = true };
+    var globalOptionArg = new Arg("GlobalOptions", "--global-option", "IEnumerable<string>", "The extra global options supplied to the setup.py call before the install or bdist_wheel command.") { IsCollection = true };
+    var localArg = new Arg("Local", "--local", "bool?", "In a virtualenv with global access, do not output or list the globally installed packages.");
+    var userArg = new Arg("User", "--user", "bool?", "Use only the packages installed in the user site.");
+    var pathArg = new Arg("Paths", "--path", "IEnumerable<string>", "Restrict to the specified installation path. The option can be used multiple times.") { IsCollection = true };
+    var excludeEditableArg = new Arg("ExcludeEditable", "--exclude-editable", "bool?", "Exclude the editable packages from the output.");
+    var excludeArg = new Arg("Excludes", "--exclude", "IEnumerable<string>", "Exclude the specified package from the output.") { IsCollection = true };
+
+    // The general options of the Python interpreter. They are accepted before the script only.
+    var pythonGlobalArgs = new[]
+    {
+        new Arg("BytesWarnings", "-b", "bool?", "Issue warnings about converting bytes or bytearray to str and comparing bytes or bytearray with str or bytes with int."),
+        new Arg("BytesWarningsAsErrors", "-bb", "bool?", "Issue errors about converting bytes or bytearray to str and comparing bytes or bytearray with str or bytes with int."),
+        new Arg("NoBytecode", "-B", "bool?", "Do not write the .pyc files on import."),
+        new Arg("Code", "-c", "string", "The program passed in as a string. Terminates the option list."),
+        new Arg("ParserDebug", "-d", "bool?", "Turn on the parser debugging output, only for the debug builds of Python."),
+        new Arg("IgnoreEnvironment", "-E", "bool?", "Ignore the PYTHON* environment variables such as PYTHONPATH."),
+        new Arg("Help", "-h", "bool?", "Print the help message and exit."),
+        new Arg("Inspect", "-i", "bool?", "Inspect interactively after running the script."),
+        new Arg("Isolated", "-I", "bool?", "Isolate Python from the user environment. Implies the <c>-E</c>, <c>-P</c> and <c>-s</c> options."),
+        new Arg("Module", "-m", "string", "Run the library module as a script. Terminates the option list."),
+        new Arg("Optimize", "-O", "bool?", "Remove the assert and __debug__-dependent statements."),
+        new Arg("OptimizeDocStrings", "-OO", "bool?", "Do the <c>-O</c> changes and also discard the docstrings."),
+        new Arg("SafePath", "-P", "bool?", "Do not prepend a potentially unsafe path to sys.path."),
+        new Arg("NoInteractiveVersion", "-q", "bool?", "Do not print the version and copyright messages on the interactive startup."),
+        new Arg("NoUserSite", "-s", "bool?", "Do not add the user site directory to sys.path."),
+        new Arg("NoSite", "-S", "bool?", "Do not imply the site import on initialization."),
+        new Arg("Unbuffered", "-u", "bool?", "Force the stdout and stderr streams to be unbuffered."),
+        new Arg("Verbose", "-v", "bool?", "Trace the import statements. Can be supplied multiple times to increase the verbosity."),
+        new Arg("Version", "-V", "bool?", "Print the Python version number and exit."),
+        new Arg("Warnings", "-W", "IEnumerable<string>", "The warning control in the <c>action:message:category:module:lineno</c> form.") { IsCollection = true },
+        new Arg("SkipFirstLine", "-x", "bool?", "Skip the first line of the source, allowing the use of the non-Unix forms of #!cmd."),
+        new Arg("ImplementationOptions", "-X", "IEnumerable<string>", "Set an implementation-specific option.") { IsCollection = true },
+        new Arg("CheckHashBasedPyc", "--check-hash-based-pycs", "string", "Control how Python invalidates the hash-based .pyc files: <c>always</c>, <c>default</c> or <c>never</c>.")
+    };
+
+    var commands = new Command[]
+    {
+        new(
+            "Python",
+            "Run the Python interpreter.",
+            [
+                paraStart,
+                "The <c>python</c> command runs a script file, a module or the code passed as a string, and passes the remaining arguments to the program in <c>sys.argv</c>. All the interpreter options precede the script, so they are accepted by this command line only before the <c>Script</c> and <c>ScriptArguments</c>.",
+                paraFinish,
+                CreatePythonRef("interface")
+            ],
+            "python",
+            [],
+            pythonGlobalArgs.Concat(
+                new Arg[]
+                {
+                    new Arg("Script", "", "string", "The script file to run, <c>-</c> to read the program from the standard input.") { IsProject = true },
+                    new Arg("ScriptArguments", "", "IEnumerable<string>", "The arguments passed to the program in <c>sys.argv</c>.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "Pip",
+            "Run any pip command.",
+            [
+                paraStart,
+                "The <c>pip</c> command manages the Python packages. The subcommand and its options are passed as the arguments, so any pip subcommand that has no typed command line, for example <c>new Pip(\"list\", \"--format\", \"json\")</c>, runs through this command line. The general pip options precede the arguments.",
+                paraFinish,
+                CreatePipRef("")
+            ],
+            "pip",
+            [],
+            pipGlobalArgs
+        ),
+        new(
+            "PipInstall",
+            "Install the Python packages.",
+            [
+                paraStart,
+                "The <c>pip install</c> command installs the packages from PyPI and other indexes by the requirement specifiers, from the VCS project URLs, the local project directories and the local or remote source archives, and from the requirements files.",
+                paraFinish,
+                CreatePipRef("install")
+            ],
+            "pip",
+            ["install"],
+            pipGlobalArgs.Concat(pipIndexArgs).Concat(
+                new Arg[]
+                {
+                    requirementArg,
+                    constraintArg,
+                    noDepsArg,
+                    preArg,
+                    editableArg,
+                    new Arg("DryRun", "--dry-run", "bool?", "Do not install anything, just print what would be installed."),
+                    new Arg("Target", "--target", "string", "Install the packages into the directory."),
+                    platformArg,
+                    pythonVersionArg,
+                    implementationArg,
+                    abiArg,
+                    userArg with { Comments = "Install to the Python user install directory for the platform." },
+                    new Arg("Root", "--root", "string", "Install everything relative to this alternate root directory."),
+                    new Arg("Prefix", "--prefix", "string", "The installation prefix where lib, bin and the other top-level folders are placed."),
+                    srcArg,
+                    new Arg("Upgrade", "--upgrade", "bool?", "Upgrade the specified packages to the newest available versions."),
+                    new Arg("UpgradeStrategy", "--upgrade-strategy", "string", "How the dependency upgrading is handled: <c>only-if-needed</c> (the default) or <c>eager</c>."),
+                    new Arg("ForceReinstall", "--force-reinstall", "bool?", "Reinstall all the packages even if they are already up-to-date."),
+                    new Arg("IgnoreInstalled", "--ignore-installed", "bool?", "Ignore the installed packages and overwrite them."),
+                    ignoreRequiresPythonArg,
+                    noBuildIsolationArg,
+                    usePep517Arg,
+                    checkBuildDependenciesArg,
+                    new Arg("BreakSystemPackages", "--break-system-packages", "bool?", "Allow pip to modify an externally managed Python installation."),
+                    configSettingsArg,
+                    globalOptionArg,
+                    new Arg("Compile", "--compile", "bool?", "Compile the Python source files to bytecode."),
+                    new Arg("NoCompile", "--no-compile", "bool?", "Do not compile the Python source files to bytecode."),
+                    new Arg("NoWarnScriptLocation", "--no-warn-script-location", "bool?", "Do not warn when the scripts are installed outside PATH."),
+                    new Arg("NoWarnConflicts", "--no-warn-conflicts", "bool?", "Do not warn about the broken dependencies."),
+                    noBinaryArg,
+                    onlyBinaryArg,
+                    preferBinaryArg,
+                    requireHashesArg,
+                    progressBarArg,
+                    new Arg("RootUserAction", "--root-user-action", "string", "The action when pip is run as a root user: <c>warn</c> (the default) or <c>ignore</c>."),
+                    new Arg("Report", "--report", "string", "Generate a JSON file describing what pip did to install the requirements."),
+                    noCleanArg,
+                    new Arg("Packages", "", "IEnumerable<string>", "The requirement specifiers, VCS URLs, local paths or archives to install.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "PipUninstall",
+            "Uninstall the Python packages.",
+            [
+                paraStart,
+                "The <c>pip uninstall</c> command removes the installed packages. The pure distutils packages installed with <c>python setup.py install</c> and the script wrappers installed with <c>python setup.py develop</c> cannot be uninstalled.",
+                paraFinish,
+                CreatePipRef("uninstall")
+            ],
+            "pip",
+            ["uninstall"],
+            pipGlobalArgs.Concat(
+                new Arg[]
+                {
+                    requirementArg with { Comments = "Uninstall all the packages listed in the given requirements file." },
+                    new Arg("Yes", "--yes", "bool?", "Do not ask for the confirmation of the uninstall deletions."),
+                    new Arg("RootUserAction", "--root-user-action", "string", "The action when pip is run as a root user: <c>warn</c> (the default) or <c>ignore</c>."),
+                    new Arg("BreakSystemPackages", "--break-system-packages", "bool?", "Allow pip to modify an externally managed Python installation."),
+                    new Arg("Packages", "", "IEnumerable<string>", "The installed packages to uninstall.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "PipList",
+            "List the installed Python packages.",
+            [
+                paraStart,
+                "The <c>pip list</c> command lists the installed packages, including the editable ones, in a case-insensitive sorted order.",
+                paraFinish,
+                CreatePipRef("list")
+            ],
+            "pip",
+            ["list"],
+            pipGlobalArgs.Concat(pipIndexArgs).Concat(
+                new Arg[]
+                {
+                    new Arg("Outdated", "--outdated", "bool?", "List the outdated packages."),
+                    new Arg("Uptodate", "--uptodate", "bool?", "List the up-to-date packages."),
+                    new Arg("Editable", "--editable", "bool?", "List the editable projects only."),
+                    localArg,
+                    userArg,
+                    pathArg,
+                    preArg,
+                    new Arg("Format", "--format", "string", "The output format: <c>columns</c> (the default), <c>freeze</c> or <c>json</c>."),
+                    new Arg("NotRequired", "--not-required", "bool?", "List the packages that are not dependencies of the installed packages."),
+                    excludeEditableArg,
+                    new Arg("IncludeEditable", "--include-editable", "bool?", "Include the editable packages in the output."),
+                    excludeArg
+                }).ToArray()
+        ),
+        new(
+            "PipShow",
+            "Show information about the installed Python packages.",
+            [
+                paraStart,
+                "The <c>pip show</c> command shows the information about the installed packages in the RFC-compliant mail header format.",
+                paraFinish,
+                CreatePipRef("show")
+            ],
+            "pip",
+            ["show"],
+            pipGlobalArgs.Concat(
+                new Arg[]
+                {
+                    new Arg("Files", "--files", "bool?", "Show the full list of the installed files for each package."),
+                    new Arg("Packages", "", "IEnumerable<string>", "The installed packages to show.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "PipFreeze",
+            "Output the installed packages in the requirements format.",
+            [
+                paraStart,
+                "The <c>pip freeze</c> command outputs the installed packages in the requirements format, sorted case-insensitively, so the output can be used as a requirements file.",
+                paraFinish,
+                CreatePipRef("freeze")
+            ],
+            "pip",
+            ["freeze"],
+            pipGlobalArgs.Concat(
+                new Arg[]
+                {
+                    requirementArg with { Comments = "Use the order in the given requirements file and its comments when generating the output." },
+                    localArg with { Comments = "In a virtualenv with global access, do not output the globally installed packages." },
+                    userArg,
+                    pathArg,
+                    new Arg("All", "--all", "bool?", "Do not skip the pip, setuptools, distribute and wheel packages in the output."),
+                    excludeEditableArg,
+                    excludeArg
+                }).ToArray()
+        ),
+        new(
+            "PipDownload",
+            "Download the Python packages.",
+            [
+                paraStart,
+                "The <c>pip download</c> command downloads the packages from PyPI and other indexes by the requirement specifiers, from the VCS project URLs, the local project directories and the local or remote source archives, without installing them.",
+                paraFinish,
+                CreatePipRef("download")
+            ],
+            "pip",
+            ["download"],
+            pipGlobalArgs.Concat(pipIndexArgs).Concat(
+                new Arg[]
+                {
+                    new Arg("Dest", "--dest", "string", "Download the packages into the directory."),
+                    constraintArg,
+                    requirementArg with { Comments = "Download all the packages listed in the given requirements file." },
+                    noDepsArg,
+                    globalOptionArg,
+                    noBinaryArg,
+                    onlyBinaryArg,
+                    preferBinaryArg,
+                    srcArg,
+                    preArg,
+                    requireHashesArg,
+                    progressBarArg,
+                    noBuildIsolationArg,
+                    usePep517Arg,
+                    checkBuildDependenciesArg,
+                    ignoreRequiresPythonArg,
+                    platformArg,
+                    pythonVersionArg,
+                    implementationArg,
+                    abiArg,
+                    noCleanArg,
+                    new Arg("Packages", "", "IEnumerable<string>", "The requirement specifiers, VCS URLs, local paths or archives to download.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "PipCheck",
+            "Verify the installed Python packages have compatible dependencies.",
+            [
+                paraStart,
+                "The <c>pip check</c> command verifies that the installed packages have compatible dependencies and reports the broken requirements.",
+                paraFinish,
+                CreatePipRef("check")
+            ],
+            "pip",
+            ["check"],
+            pipGlobalArgs
+        ),
+        new(
+            "PipWheel",
+            "Build the wheel archives for the Python requirements.",
+            [
+                paraStart,
+                "The <c>pip wheel</c> command builds the wheel archives for the requirements and their dependencies, so the software is not recompiled on every install.",
+                paraFinish,
+                CreatePipRef("wheel")
+            ],
+            "pip",
+            ["wheel"],
+            pipGlobalArgs.Concat(pipIndexArgs).Concat(
+                new Arg[]
+                {
+                    new Arg("WheelDir", "--wheel-dir", "string", "Build the wheels into the directory, the current working directory by default."),
+                    noBinaryArg,
+                    onlyBinaryArg,
+                    preferBinaryArg,
+                    noBuildIsolationArg,
+                    usePep517Arg,
+                    checkBuildDependenciesArg,
+                    constraintArg,
+                    editableArg,
+                    requirementArg,
+                    srcArg,
+                    ignoreRequiresPythonArg,
+                    noDepsArg,
+                    progressBarArg,
+                    new Arg("NoVerify", "--no-verify", "bool?", "Do not verify that the built wheel is valid."),
+                    configSettingsArg,
+                    new Arg("BuildOptions", "--build-option", "IEnumerable<string>", "The extra arguments supplied to the <c>setup.py bdist_wheel</c> command.") { IsCollection = true },
+                    globalOptionArg,
+                    preArg,
+                    requireHashesArg,
+                    noCleanArg,
+                    new Arg("Packages", "", "IEnumerable<string>", "The requirement specifiers, VCS URLs, local paths or archives to build the wheels for.") { IsProject = true, IsCollection = true }
+                }).ToArray()
+        ),
+        new(
+            "PipCache",
+            "Inspect and manage the pip wheel cache.",
+            [
+                paraStart,
+                "The <c>pip cache</c> command inspects and manages the wheel cache with the <c>dir</c>, <c>info</c>, <c>list</c>, <c>remove</c> and <c>purge</c> subcommands, for example <c>new PipCache().WithSubcommand(\"purge\")</c>. The pattern of the <c>list</c> and <c>remove</c> subcommands is a glob expression or a package name.",
+                paraFinish,
+                CreatePipRef("cache")
+            ],
+            "pip",
+            ["cache"],
+            pipGlobalArgs.Concat(
+                new Arg[]
+                {
+                    new Arg("Format", "--format", "string", "The output format of the <c>list</c> subcommand: <c>human</c> (the default) or <c>abspath</c>."),
+                    new Arg("Subcommand", "", "string", "The cache subcommand: <c>dir</c>, <c>info</c>, <c>list</c>, <c>remove</c> or <c>purge</c>.") { IsProject = true },
+                    new Arg("Pattern", "", "string", "The glob expression or the package name of the <c>list</c> and <c>remove</c> subcommands.") { IsProject = true }
+                }).ToArray(),
+            ArgsLast: true
+        ),
+        new(
+            "PipConfig",
+            "Manage the local and global pip configuration.",
+            [
+                paraStart,
+                "The <c>pip config</c> command manages the local and global configuration with the <c>list</c>, <c>edit</c>, <c>get</c>, <c>set</c>, <c>unset</c> and <c>debug</c> subcommands, for example <c>new PipConfig().WithSubcommand(\"set\").WithKey(\"global.index-url\").WithValue(\"https://example.org/\")</c>. The configuration keys are dot separated command and option names with the <c>global</c> prefix that affects any command.",
+                paraFinish,
+                CreatePipRef("config")
+            ],
+            "pip",
+            ["config"],
+            pipGlobalArgs.Concat(
+                new Arg[]
+                {
+                    new Arg("Editor", "--editor", "string", "The editor to use to edit the file. The <c>VISUAL</c> or <c>EDITOR</c> environment variables are used when it is not provided."),
+                    new Arg("Global", "--global", "bool?", "Use the system-wide configuration file only."),
+                    userArg with { Comments = "Use the user configuration file only." },
+                    new Arg("Site", "--site", "bool?", "Use the current environment configuration file only."),
+                    new Arg("Subcommand", "", "string", "The config subcommand: <c>list</c>, <c>edit</c>, <c>get</c>, <c>set</c>, <c>unset</c> or <c>debug</c>.") { IsProject = true },
+                    new Arg("Key", "", "string", "The configuration key in the <c>command.option</c> form, for example <c>global.index-url</c>.") { IsProject = true },
+                    new Arg("Value", "", "string", "The configuration value of the <c>set</c> subcommand.") { IsProject = true }
+                }).ToArray(),
+            ArgsLast: true
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var argsLast = command.ArgsLast;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed <#= argsLast ? "after the options, so the arguments that are not modelled explicitly can be passed here" : "after the subcommand and its options but before the positional arguments, so the arguments that are not modelled explicitly can be passed here" #>.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath, "<#= command.Tool #>");
+<#
+        // The subcommand of pip must precede its own options, so the command words come first.
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (commandWords.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var collections = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        if (!argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and precede the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        if (argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "<#= command.Tool #>" : <#= args.Any(i => i.PropertyName == "Path") ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string AddArgOverride { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string Tool,
+        string[] CommandArgs,
+        Arg[] Args,
+        bool ArgsLast = false)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string Tool { get; } = Tool;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public bool ArgsLast { get; } = ArgsLast;
+    }
+#>
