@@ -719,7 +719,15 @@ namespace HostApi;
         "UnityVcsUvcsReviewReviewers",
         "UnityVcsUvcsReviewRequest",
         "UnityWatchTest",
-        "UnityVersion"
+        "UnityVersion",
+
+        // Jdk
+        "Java",
+        "Javac",
+        "Jar",
+        "Javadoc",
+        "Jshell",
+        "JavaCustom"
     };
 #>
 <#

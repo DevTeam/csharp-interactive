@@ -91,6 +91,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>UnityCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="JdkCommands.tt">
+            <LastGenOutput>JdkCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="JdkCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>JdkCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

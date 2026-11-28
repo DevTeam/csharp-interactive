@@ -1,0 +1,574 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Jdk;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef(string tool) =>
+        $"<br/><a href=\"https://docs.oracle.com/en/java/javase/11/tools/{tool}.html\">JDK tool</a><br/>";
+
+    // The options that are shared by several JDK tools.
+    var classPathArg = new Arg("ClassPath", "--class-path", "string", "A semicolon separated list of directories, JAR archives and ZIP archives to search for class files.");
+    var sourcePathArg = new Arg("SourcePath", "--source-path", "string", "A semicolon separated list of directories to search for source files.");
+    var modulePathArg = new Arg("ModulePath", "--module-path", "string", "A semicolon separated list of directories, each of them is a directory of modules.");
+    var moduleSourcePathArg = new Arg("ModuleSourcePath", "--module-source-path", "string", "The location of the input source files for several modules.");
+    var upgradeModulePathArg = new Arg("UpgradeModulePath", "--upgrade-module-path", "string", "A semicolon separated list of directories of modules that replace the upgradeable modules in the runtime image.");
+    var addModulesArg = new Arg("AddModules", "--add-modules", "IEnumerable<string>", "The root modules to resolve in addition to the initial module, for example <c>java.sql</c> or <c>ALL-MODULE-PATH</c>.")
+    {
+        IsCollection = true
+    };
+
+    var limitModulesArg = new Arg("LimitModules", "--limit-modules", "IEnumerable<string>", "Limits the universe of the observable modules to those that are reachable from the specified modules plus the main module.")
+    {
+        IsCollection = true
+    };
+
+    var patchModuleArg = new Arg("PatchModule", "--patch-module", "IEnumerable<string>", "Overrides or augments a module with classes and resources in JAR files or directories, in the format <c>module=file</c>.")
+    {
+        IsCollection = true
+    };
+
+    var addExportsArg = new Arg("AddExports", "--add-exports", "IEnumerable<string>", "Exports a package of a module to the given modules, in the format <c>module/package=target-module</c>.")
+    {
+        IsCollection = true
+    };
+
+    var addReadsArg = new Arg("AddReads", "--add-reads", "IEnumerable<string>", "Updates a module to read the target modules, in the format <c>module=target-module</c>.")
+    {
+        IsCollection = true
+    };
+
+    var releaseArg = new Arg("Release", "--release", "string", "Compiles or documents for the specified release of the Java platform.");
+    var sourceVersionArg = new Arg("SourceVersion", "-source", "string", "Provides the source compatibility with the specified release.");
+    var encodingArg = new Arg("Encoding", "-encoding", "string", "The character encoding of the source files.");
+    var verboseArg = new Arg("Verbose", "-verbose", "bool?", "Prints additional information about what the tool is doing.");
+    var enablePreviewArg = new Arg("EnablePreview", "--enable-preview", "bool?", "Allows the code to depend on the preview features of this release.");
+    var versionArg = new Arg("Version", "--version", "bool?", "Prints the product version and exits.");
+    var helpArg = new Arg("Help", "--help", "bool?", "Prints the help message and exits.");
+
+    var commands = new Command[]
+    {
+        new(
+            "Java",
+            "Launch a Java application.",
+            [
+                paraStart,
+                "The <c>java</c> command starts a Java application. It does this by starting the Java Runtime Environment, loading the specified class and invoking its <c>main</c> method. The class is taken from a class file, a JAR file, a module or a single source file.",
+                paraFinish,
+                paraStart,
+                "The unmodelled arguments from <paramref name=\"Args\"/> are placed after all the options, so the main class, the source file and the application arguments can be passed there.",
+                paraFinish,
+                CreateCliRef("java")
+            ],
+            "Java",
+            [
+                classPathArg,
+                modulePathArg,
+                upgradeModulePathArg,
+                new Arg("Module", "--module", "string", "The module and, optionally, the main class to execute, in the format <c>module/mainclass</c>."),
+                new Arg("Jar", "-jar", "string", "The JAR file to launch, with the main entry point taken from its manifest."),
+                addModulesArg,
+                limitModulesArg,
+                patchModuleArg,
+                addExportsArg,
+                addReadsArg,
+                new Arg("Opens", "--add-opens", "IEnumerable<string>", "Opens a package of a module to the given modules at run time, in the format <c>module/package=target-module</c>.")
+                {
+                    IsCollection = true
+                },
+                new Arg("Properties", "-D", "IEnumerable<string>", "Sets a system property, in the format <c>name=value</c>. Each property is passed as its own <c>-Dname=value</c> argument.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("MaxHeapSize", "-Xmx", "string", "Sets the maximum Java heap size, for example <c>512m</c>. The value is glued to the option.") {IsPrefix = true},
+                new Arg("InitialHeapSize", "-Xms", "string", "Sets the initial Java heap size, for example <c>256m</c>. The value is glued to the option.") {IsPrefix = true},
+                new Arg("ThreadStackSize", "-Xss", "string", "Sets the Java thread stack size, for example <c>1m</c>. The value is glued to the option.") {IsPrefix = true},
+                new Arg("JavaAgents", "-javaagent:", "IEnumerable<string>", "Loads a Java programming language agent from the JAR file. Each value is passed as its own <c>-javaagent:value</c> argument.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("AgentLibs", "-agentlib:", "IEnumerable<string>", "Loads a native agent library, for example <c>jdwp=transport=dt_socket,server=y,suspend=n</c>.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("AgentPaths", "-agentpath:", "IEnumerable<string>", "Loads a native agent library by its full path name.") {IsPrefix = true, IsCollection = true},
+                new Arg("Splash", "-splash:", "string", "Shows the splash screen with the specified image. The path is glued to the option.") {IsPrefix = true},
+                new Arg("EnableAssertions", "-ea", "bool?", "Enables assertions."),
+                new Arg("EnableAssertionsFor", "-ea:", "IEnumerable<string>", "Enables assertions for the given packages or classes, in the format <c>package...</c> or <c>class</c>.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("DisableAssertions", "-da", "bool?", "Disables assertions."),
+                new Arg("DisableAssertionsFor", "-da:", "IEnumerable<string>", "Disables assertions for the given packages or classes.") {IsPrefix = true, IsCollection = true},
+                new Arg("VerboseClasses", "-verbose:", "IEnumerable<string>", "Enables the verbose output for the given categories: <c>class</c>, <c>module</c>, <c>gc</c> or <c>jni</c>.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("Client", "-client", "bool?", "Selects the client virtual machine."),
+                new Arg("ShowVersion", "--show-version", "bool?", "Prints the product version to the output stream and continues."),
+                new Arg("ShowModuleResolution", "--show-module-resolution", "bool?", "Shows the module resolution output during the startup."),
+                new Arg("DryRun", "--dry-run", "bool?", "Creates the virtual machine and loads the main class without executing the main method."),
+                new Arg("DescribeModule", "--describe-module", "string", "Describes the module and exits."),
+                new Arg("ListModules", "--list-modules", "bool?", "Lists the observable modules and exits."),
+                new Arg("ValidateModules", "--validate-modules", "bool?", "Validates all the modules and exits."),
+                new Arg("SourceFileVersion", "--source", "string", "The source version of a single source-file program."),
+                new Arg("DisableAtFiles", "-disable-@files", "bool?", "Prevents further argument file expansion."),
+                enablePreviewArg,
+                versionArg,
+                helpArg
+            ]
+        ),
+        new(
+            "Javac",
+            "Read Java class and interface definitions and compile them into bytecode and class files.",
+            [
+                paraStart,
+                "The <c>javac</c> command reads the class and interface definitions written in the Java programming language and compiles them into bytecode class files. It can also process annotations in the Java source files.",
+                paraFinish,
+                paraStart,
+                "The source files and any other unmodelled arguments from <paramref name=\"Args\"/> are placed after all the options.",
+                paraFinish,
+                CreateCliRef("javac")
+            ],
+            "Javac",
+            [
+                new Arg("Destination", "-d", "string", "The directory where the generated class files are placed."),
+                classPathArg,
+                sourcePathArg,
+                new Arg("BootClassPath", "-bootclasspath", "string", "Overrides the location of the bootstrap class files."),
+                releaseArg,
+                sourceVersionArg,
+                new Arg("Target", "-target", "string", "Generates the class files for the specified version of the virtual machine."),
+                encodingArg,
+                new Arg("G", "-g", "bool?", "Generates all the debugging information."),
+                new Arg("GDebugInfo", "-g:", "string", "Generates only the specified debugging information: <c>lines</c>, <c>vars</c> or <c>source</c>.")
+                {
+                    IsPrefix = true
+                },
+                new Arg("GNone", "-g:none", "bool?", "Generates no debugging information."),
+                new Arg("NoWarn", "-nowarn", "bool?", "Generates no warnings."),
+                new Arg("Deprecation", "-deprecation", "bool?", "Shows the source locations where deprecated APIs are used."),
+                new Arg("WarningsAsErrors", "-Werror", "bool?", "Terminates the compilation when warnings occur."),
+                new Arg("Lint", "-Xlint:", "string", "Enables the recommended warnings, optionally limited to the given comma separated keys, for example <c>all,-varargs</c>.")
+                {
+                    IsPrefix = true
+                },
+                new Arg("Doclint", "-Xdoclint:", "string", "Enables or disables the checks of the documentation comments: <c>all</c>, <c>none</c> or the comma separated groups to enable or disable.")
+                {
+                    IsPrefix = true
+                },
+                new Arg("DoclintFormat", "--doclint-format", "string", "The format of the documentation comments, either <c>html4</c> or <c>html5</c>."),
+                new Arg("AnnotationProcessing", "-proc:", "string", "Controls the annotation processing: <c>none</c> or <c>only</c>.") {IsPrefix = true},
+                new Arg("Processors", "-processor", "IEnumerable<string>", "The annotation processors to run, which bypasses the default discovery process.")
+                {
+                    IsCollection = true, Separator = ","
+                },
+                new Arg("ProcessorPath", "--processor-path", "string", "The locations where to find the annotation processors."),
+                new Arg("ProcessorModulePath", "--processor-module-path", "string", "The module path where to find the annotation processors."),
+                new Arg("AnnotationOptions", "-A", "IEnumerable<string>", "An option to pass to the annotation processors, in the format <c>key=value</c>.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("Parameters", "-parameters", "bool?", "Generates the metadata for the reflection on the method parameters."),
+                new Arg("HeadersDir", "-h", "string", "The directory where the generated native header files are placed."),
+                new Arg("SourceOutputDir", "-s", "string", "The directory where the generated source files are placed."),
+                new Arg("Implicit", "-implicit:", "string", "Whether class files are generated for the implicitly referenced files: <c>none</c> or <c>class</c>.")
+                {
+                    IsPrefix = true
+                },
+                new Arg("Module", "--module", "string", "Compiles only the specified module and checks the timestamps."),
+                modulePathArg,
+                moduleSourcePathArg,
+                new Arg("ModuleVersion", "--module-version", "string", "The version of the modules that are compiled."),
+                addModulesArg,
+                limitModulesArg,
+                upgradeModulePathArg,
+                addExportsArg,
+                addReadsArg,
+                patchModuleArg,
+                new Arg("System", "--system", "string", "Overrides the location of the system modules, or <c>none</c>."),
+                new Arg("Profile", "-profile", "string", "Checks that the used API is available in the specified profile."),
+                new Arg("MaxErrors", "-Xmaxerrs", "string", "The maximum number of errors to print."),
+                new Arg("MaxWarnings", "-Xmaxwarns", "string", "The maximum number of warnings to print."),
+                new Arg("Stdout", "-Xstdout", "string", "Redirects the standard output to the file."),
+                new Arg("Plugins", "-Xplugin:", "IEnumerable<string>", "The name and optional arguments of a plug-in to run.") {IsPrefix = true, IsCollection = true},
+                new Arg("Print", "-Xprint", "bool?", "Prints a textual representation of the specified types."),
+                new Arg("PrintProcessorInfo", "-XprintProcessorInfo", "bool?", "Prints the information about which annotations a processor is asked to process."),
+                new Arg("PrintRounds", "-XprintRounds", "bool?", "Prints the information about the rounds of the annotation processing."),
+                new Arg("Prefer", "-Xprefer:", "string", "Which file to read when both a source file and a class file are found: <c>source</c> or <c>newer</c>.") {IsPrefix = true},
+                new Arg("PackageInfo", "-Xpkginfo:", "string", "The handling of the package-info files: <c>always</c>, <c>legacy</c> or <c>nonempty</c>.") {IsPrefix = true},
+                new Arg("Diags", "-Xdiags:", "string", "The diagnostic mode: <c>compact</c> or <c>verbose</c>.") {IsPrefix = true},
+                new Arg("DefaultModuleForCreatedFiles", "--default-module-for-created-files", "string", "The fallback target module for the files created by the annotation processors."),
+                verboseArg,
+                enablePreviewArg,
+                versionArg,
+                helpArg
+            ]
+        ),
+        new(
+            "Jar",
+            "Create an archive for classes and resources, and manipulate or restore individual classes or resources from an archive.",
+            [
+                paraStart,
+                "The <c>jar</c> command creates an archive for classes and resources and can also manipulate or restore individual classes or resources from an archive. The tool works in one of the modes: create, update, extract, list, generate the index or describe the module.",
+                paraFinish,
+                paraStart,
+                "The files of the archive and the <c>-C</c> directives between them come from <paramref name=\"Args\"/>, for example <c>new Jar(&quot;-C&quot;, &quot;build/classes&quot;, &quot;.&quot;)</c>.",
+                paraFinish,
+                CreateCliRef("jar")
+            ],
+            "Jar",
+            [
+                new Arg("Create", "--create", "bool?", "Creates the archive."),
+                new Arg("Update", "--update", "bool?", "Updates an existing archive."),
+                new Arg("Extract", "--extract", "bool?", "Extracts the named, or all, files from the archive."),
+                new Arg("List", "--list", "bool?", "Lists the table of contents of the archive."),
+                new Arg("GenerateIndex", "--generate-index", "string", "Generates the index information for the archive file."),
+                new Arg("DescribeModule", "--describe-module", "bool?", "Prints the module descriptor or the automatic module name."),
+                new Arg("File", "--file", "string", "The archive file name. When it is omitted, either the standard input or the standard output is used, based on the operation."),
+                new Arg("Manifest", "--manifest", "string", "The manifest file to include the information from."),
+                new Arg("MainClass", "--main-class", "string", "The application entry point of a modular or executable JAR archive."),
+                new Arg("NoManifest", "--no-manifest", "bool?", "Does not create a manifest file for the entries."),
+                new Arg("ModuleVersion", "--module-version", "string", "The module version of a modular JAR archive."),
+                new Arg("HashModules", "--hash-modules", "string", "The pattern of the modules whose hashes are computed and recorded in the archive."),
+                new Arg("ModulePath", "--module-path", "string", "The location of the modules to compute the hashes for."),
+                new Arg("Release", "--release", "string", "Places all the following files in the versioned directory of the archive, <c>META-INF/versions/VERSION/</c>."),
+                new Arg("NoCompress", "--no-compress", "bool?", "Stores the entries without the ZIP compression."),
+                new Arg("Normalize", "--normalize", "bool?", "Normalizes the information in the created archive. The option is deprecated and is planned for removal."),
+                new Arg("DoNotResolveByDefault", "--do-not-resolve-by-default", "bool?", "Excludes the modular JAR archive from the default root set of the modules."),
+                new Arg("WarnIfResolved", "--warn-if-resolved", "string", "The hint for a tool to issue a warning if the module is resolved: <c>deprecated</c>, <c>deprecated-for-removal</c> or <c>incubating</c>."),
+                new Arg("Verbose", "-verbose", "bool?", "Generates the verbose output on the standard output."),
+                versionArg,
+                helpArg
+            ]
+        ),
+        new(
+            "Javadoc",
+            "Generate HTML pages of API documentation from Java source files.",
+            [
+                paraStart,
+                "The <c>javadoc</c> command parses the declarations and the documentation comments in a set of Java source files and produces a set of HTML pages that describe the public and protected classes, the nested classes, the interfaces, the constructors, the methods and the fields.",
+                paraFinish,
+                paraStart,
+                "The package names, the source files and the <c>@argument</c> files come from <paramref name=\"Args\"/> and are placed after all the options.",
+                paraFinish,
+                CreateCliRef("javadoc")
+            ],
+            "Javadoc",
+            [
+                new Arg("Destination", "-d", "string", "The destination directory for the output files."),
+                classPathArg,
+                sourcePathArg,
+                new Arg("BootClassPath", "-bootclasspath", "string", "Overrides the location of the platform class files used for the non-modular releases."),
+                releaseArg,
+                sourceVersionArg,
+                encodingArg,
+                new Arg("DocEncoding", "-docencoding", "string", "The character encoding of the output."),
+                new Arg("Charset", "-charset", "string", "The charset for the cross-platform viewing of the generated documentation."),
+                new Arg("Doclet", "-doclet", "string", "Generates the output via the alternate doclet."),
+                new Arg("DocletPath", "-docletpath", "string", "The locations where to find the doclet class files."),
+                new Arg("WindowTitle", "-windowtitle", "string", "The browser window title of the documentation."),
+                new Arg("DocTitle", "-doctitle", "string", "The title of the overview page."),
+                new Arg("Header", "-header", "string", "The header text of each page."),
+                new Arg("Footer", "-footer", "string", "The footer text of each page."),
+                new Arg("Top", "-top", "string", "The top text of each page."),
+                new Arg("Bottom", "-bottom", "string", "The bottom text of each page."),
+                new Arg("Locale", "-locale", "string", "The locale to be used, for example <c>en_US</c>."),
+                new Arg("Author", "-author", "bool?", "Includes the <c>@author</c> paragraphs."),
+                new Arg("DocVersion", "-version", "bool?", "Includes the <c>@version</c> paragraphs."),
+                new Arg("Since", "-since", "bool?", "Includes the <c>@since</c> paragraphs."),
+                new Arg("Use", "-use", "bool?", "Creates the class and package usage pages."),
+                new Arg("NoComment", "-nocomment", "bool?", "Suppresses the description and the tags, and generates only the declarations."),
+                new Arg("NoIndex", "-noindex", "bool?", "Does not generate the index."),
+                new Arg("NoNavBar", "-nonavbar", "bool?", "Does not generate the navigation bar."),
+                new Arg("NoHelp", "-nohelp", "bool?", "Does not generate the help link."),
+                new Arg("NoTree", "-notree", "bool?", "Does not generate the class hierarchy."),
+                new Arg("NoTimestamp", "-notimestamp", "bool?", "Does not include the hidden time stamp."),
+                new Arg("NoDeprecated", "-nodeprecated", "bool?", "Does not include the <c>@deprecated</c> information."),
+                new Arg("NoDeprecatedList", "-nodeprecatedlist", "bool?", "Does not generate the deprecated list."),
+                new Arg("NoSince", "-nosince", "bool?", "Does not include the <c>@since</c> information."),
+                new Arg("NoQualifier", "-noqualifier", "string", "Excludes the given colon separated list of qualifiers from the output."),
+                new Arg("SplitIndex", "-splitindex", "bool?", "Splits the index into one file per letter."),
+                new Arg("Links", "-link", "IEnumerable<string>", "Creates the links to the documentation at the given URLs.") {IsCollection = true},
+                new Arg("LinkOffline", "", "string", "Creates the links to the documentation at the URL given by <paramref name=\"LinkOffline\"/> by using the package list at <paramref name=\"LinkOfflineCatalog\"/>. Both values are passed together and are ignored when the URL is empty.")
+                {
+                    Emit = "        cmd = !string.IsNullOrWhiteSpace(LinkOffline) ? cmd.AddNotEmptyArgs(\"-linkoffline\", LinkOffline, LinkOfflineCatalog) : cmd;"
+                },
+                new Arg("LinkOfflineCatalog", "", "string", "The location of the package list used by <c>-linkoffline</c>."),
+                new Arg("Overview", "-overview", "string", "The HTML file to read the overview documentation from."),
+                new Arg("ShowMembers", "--show-members", "string", "Which members are documented: <c>public</c>, <c>protected</c>, <c>package</c> or <c>private</c>."),
+                new Arg("ShowTypes", "--show-types", "string", "Which types are documented: <c>public</c>, <c>protected</c>, <c>package</c> or <c>private</c>."),
+                new Arg("ShowPackages", "--show-packages", "string", "Which packages are documented: <c>exported</c> or <c>all</c>."),
+                new Arg("ShowModuleContents", "--show-module-contents", "string", "The documentation granularity of the module declarations: <c>api</c> or <c>all</c>."),
+                new Arg("ExpandRequires", "--expand-requires", "string", "How the set of documented modules is expanded: <c>transitive</c> or <c>all</c>."),
+                new Arg("SubPackages", "-subpackages", "IEnumerable<string>", "The subpackages to load recursively.") {IsCollection = true, Separator = ":"},
+                new Arg("Exclude", "-exclude", "IEnumerable<string>", "The packages to exclude.") {IsCollection = true, Separator = ":"},
+                new Arg("Module", "--module", "IEnumerable<string>", "The modules to document.") {IsCollection = true, Separator = ","},
+                modulePathArg,
+                moduleSourcePathArg,
+                upgradeModulePathArg,
+                addModulesArg,
+                limitModulesArg,
+                patchModuleArg,
+                new Arg("System", "--system", "string", "Overrides the location of the system modules used for the modular releases."),
+                new Arg("DocFilesSubDirs", "-docfilessubdirs", "bool?", "Recursively copies the doc-file subdirectories."),
+                new Arg("ExcludeDocFilesSubDirs", "-excludedocfilessubdir", "string", "The colon separated names of the doc-files subdirectories to exclude."),
+                new Arg("NoFrames", "--no-frames", "bool?", "Disables the frames in the generated output."),
+                new Arg("Frames", "--frames", "bool?", "Enables the frames in the generated output."),
+                new Arg("LinkSource", "-linksource", "bool?", "Generates the source in HTML."),
+                new Arg("Keywords", "-keywords", "bool?", "Includes the HTML meta tags with the package, class and member information."),
+                new Arg("BreakIterator", "-breakiterator", "bool?", "Computes the first sentence with <c>BreakIterator</c>."),
+                new Arg("SourceTab", "-sourcetab", "string", "The number of spaces each tab takes up in the source."),
+                new Arg("Quiet", "-quiet", "bool?", "Does not display the status messages."),
+                verboseArg,
+                enablePreviewArg,
+                versionArg,
+                helpArg
+            ]
+        ),
+        new(
+            "Jshell",
+            "Evaluate Java code snippets interactively.",
+            [
+                paraStart,
+                "The <c>jshell</c> tool provides an interactive Read-Evaluate-Print Loop for evaluating declarations, statements and expressions written in the Java programming language.",
+                paraFinish,
+                paraStart,
+                "The files to load come from <paramref name=\"Args\"/> and are placed after all the options.",
+                paraFinish,
+                CreateCliRef("jshell")
+            ],
+            "Jshell",
+            [
+                classPathArg,
+                modulePathArg,
+                addModulesArg,
+                new Arg("Startup", "--startup", "string", "The file with the startup definitions that replaces the default ones."),
+                new Arg("NoStartup", "--no-startup", "bool?", "Does not run the startup definitions."),
+                new Arg("Feedback", "--feedback", "string", "The initial feedback mode: <c>silent</c>, <c>concise</c>, <c>normal</c>, <c>verbose</c> or a user-defined mode."),
+                new Arg("Quiet", "--quiet", "bool?", "Uses the concise feedback mode."),
+                new Arg("Silent", "-s", "bool?", "Uses the silent feedback mode."),
+                new Arg("VerboseFeedback", "-v", "bool?", "Uses the verbose feedback mode."),
+                new Arg("JvmFlags", "-J", "IEnumerable<string>", "A flag to pass directly to the runtime system. Each value is passed as its own <c>-Jflag</c> argument.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("RemoteFlags", "-R", "IEnumerable<string>", "A flag to pass to the remote runtime system. Each value is passed as its own <c>-Rflag</c> argument.")
+                {
+                    IsPrefix = true, IsCollection = true
+                },
+                new Arg("CompilerFlags", "-C", "IEnumerable<string>", "A flag to pass to the compiler. Each value is passed as its own <c>-Cflag</c> argument.") {IsPrefix = true, IsCollection = true},
+                enablePreviewArg,
+                new Arg("ShowVersion", "--show-version", "bool?", "Prints the version information and continues."),
+                versionArg,
+                helpArg
+            ]
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var tool = command.Tool;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var emitted = args.Where(i => !string.IsNullOrWhiteSpace(i.Emit)).ToArray();
+        var plainArgs = args.Except(emitted).ToArray();
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed after all the options, so the main class, the source files, the application arguments or the unmodelled options can be passed here.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] {"args", "[]"}.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] {"[]", "[]"}.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(JdkTool.<#= tool #>, ExecutablePath);
+<#
+        foreach (var arg in plainArgs.Where(i => i.IsCollection && i.IsPrefix))
+        {
+#>
+        cmd = cmd.AddPrefixedValues("<#= arg.ArgName #>", <#= arg.PropertyName #>);
+<#
+        }
+
+        foreach (var arg in plainArgs.Where(i => i.IsCollection && !i.IsPrefix))
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in plainArgs.Where(i => !i.IsCollection && i.IsPrefix))
+        {
+#>
+        cmd = cmd.AddPrefixedValue("<#= arg.ArgName #>", <#= arg.PropertyName #>);
+<#
+        }
+
+        foreach (var arg in plainArgs.Where(i => !i.IsCollection && !i.IsPrefix && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")))
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        var booleanArgs = plainArgs.Where(i => !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        if (booleanArgs.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < booleanArgs.Length; i++)
+            {
+#>
+            ("<#= booleanArgs[i].ArgName #>", <#= booleanArgs[i].PropertyName #>)<#= i < booleanArgs.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        foreach (var arg in emitted)
+        {
+#>
+<#= arg.Emit #>
+<#
+        }
+#>
+        // The unmodelled arguments are placed after all the options, as the JDK tools expect.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+    /// <inheritdoc/>
+    public override string ToString() =>
+        JdkCommandLineExtensions.GetExecutableName(JdkTool.<#= tool #>, ExecutablePath).GetShortName("<#= description #>", ShortName);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsCollection { get; set; }
+        public bool IsPrefix { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string Emit { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string Tool,
+        Arg[] Args)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string Tool { get; } = Tool;
+        public Arg[] Args { get; } = Args;
+    }
+#>
