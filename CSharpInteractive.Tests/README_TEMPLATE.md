@@ -1668,8 +1668,8 @@ Info(greeting);
 ``` CSharp
 using HostApi;
 
-// Creates the simplest project in the current directory
-File.WriteAllText("CMakeLists.txt", "cmake_minimum_required(VERSION 3.25)\nproject(Sample)\nenable_testing()\nadd_test(NAME Sample COMMAND ${CMAKE_COMMAND} -E echo ok)\n");
+// Creates the simplest project in the current directory, ready for packaging
+File.WriteAllText("CMakeLists.txt", "cmake_minimum_required(VERSION 3.25)\nproject(Sample)\nenable_testing()\nadd_test(NAME Sample COMMAND ${CMAKE_COMMAND} -E echo ok)\ninstall(FILES CMakeLists.txt DESTINATION .)\ninclude(CPack)\n");
 var buildDir = Path.Combine(Directory.GetCurrentDirectory(), "build");
 
 // Configures the project in the build directory, which is created when it does not exist
@@ -1690,7 +1690,9 @@ new CTest()
     .Run().EnsureSuccess();
 
 // Generates the source and the binary package archives
+// The configuration file is written by cmake during the configuration step
 new CPack()
+    .WithConfigFile(Path.Combine(buildDir, "CPackConfig.cmake"))
     .WithGenerators("ZIP", "TGZ")
     .WithPackageDirectory(buildDir)
     .WithVariables("CPACK_PACKAGE_NAME=Sample", "CPACK_PACKAGE_VERSION=1.0.0")
