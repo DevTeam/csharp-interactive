@@ -729,7 +729,7 @@ public partial record DotNetRemoveReference(
 /// var messages = new List&lt;BuildMessage&gt;();
 /// var result = new DotNetBuild()
 ///     .WithWorkingDirectory("MyTests")
-///     .Build(message =&gt; messages.Add(message)).EnsureSuccess();
+///     .Build(messages.Add).EnsureSuccess();
 /// 
 /// result.Errors.Any(message =&gt; message.State == BuildMessageState.StdError).ShouldBeFalse(result.ToString());
 /// result.ExitCode.ShouldBe(0, result.ToString());

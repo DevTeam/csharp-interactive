@@ -616,7 +616,7 @@ public partial record DockerLogs(
 /// File.WriteAllText("Dockerfile", "FROM mcr.microsoft.com/dotnet/sdk\nRUN dotnet --version\n");
 /// 
 /// // Builds the image from the Dockerfile
-/// var result = new DockerBuild()
+/// new DockerBuild()
 ///     .WithPath(".")
 ///     .WithTags("my-image:1.0")
 ///     .Run().EnsureSuccess();
