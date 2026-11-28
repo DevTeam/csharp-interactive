@@ -124,6 +124,17 @@
             <DesignTime>True</DesignTime>
             <DependentUpon>PythonCommands.tt</DependentUpon>
         </Compile>
+
+        <None Update="CMakeCommands.tt">
+            <LastGenOutput>CMakeCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="CMakeCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>CMakeCommands.tt</DependentUpon>
+        </Compile>
     </ItemGroup>
 
 </Project>

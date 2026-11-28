@@ -3,6 +3,7 @@
 namespace HostApi.Internal;
 
 using Cmd;
+using Cmake;
 using Docker;
 using DotNet;
 using Gh;
@@ -22,6 +23,7 @@ internal record HostComponents(
     IMavenSettings MavenSettings,
     IPythonSettings PythonSettings,
     IUnitySettings UnitySettings,
+    ICmakeSettings CmakeSettings,
     // Command line context to register paths resolver
     IPathResolverContext PathResolverContext,
     // Command line context to resolver a path

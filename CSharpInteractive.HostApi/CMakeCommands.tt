@@ -1,0 +1,488 @@
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.IO" #>
+<#@ import namespace="System.Xml" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Cmake;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+    const string codeStart = "<code>";
+    const string codeFinish = "</code>";
+
+    string CreateCliRef(string page) =>
+        $"<br/><a href=\"https://cmake.org/cmake/help/latest/manual/{page}\">CMake documentation</a><br/>";
+
+    // The arguments shared by several commands.
+    var presetArg = new Arg("Preset", "--preset", "string", "Use the preset with the given name from the CMake presets files.");
+    var presetsFileArg = new Arg("PresetsFile", "--presets-file", "string", "Read the presets from the given file instead of <c>CMakePresets.json</c> and <c>CMakeUserPresets.json</c>. Added in version 4.4.");
+    var listPresetsArg = new Arg("ListPresets", "--list-presets", "string", "List the available presets and exit. An optional value selects the preset type, for example <c>configure</c>, <c>build</c>, <c>test</c> or <c>all</c>.") { Separator = "=" };
+    var jobsArg = new Arg("Jobs", "--parallel", "int?", "The maximum number of concurrent jobs. The native tool default is used when the value is not specified.");
+    var configArg = new Arg("Config", "--config", "string", "Choose the configuration for a multi-configuration tool, for example <c>Debug</c> or <c>Release</c>.");
+    var verboseArg = new Arg("Verbose", "-v", "bool?", "Enable the verbose output, including the commands to be executed.");
+    var debugArg = new Arg("Debug", "--debug", "bool?", "Display more verbose internals, which is mostly useful to diagnose the tool itself.");
+    var traceArg = new Arg("Trace", "--trace", "bool?", "Print a trace of all the calls made and from where.");
+    var traceExpandArg = new Arg("TraceExpand", "--trace-expand", "bool?", "Print a trace of all the calls made and from where, with the variables expanded.");
+    var noTestsArg = new Arg("NoTests", "--no-tests", "string", "The behavior when no test is run: <c>error</c> or <c>ignore</c>.") { Separator = "=" };
+
+    var commands = new Command[]
+    {
+        new(
+            "CMake",
+            "Generate a project build system or run a script with CMake.",
+            [
+                paraStart,
+                $"The {codeStart}cmake{codeFinish} command generates the project build system in the build tree from the project sources, or runs a CMake script in the {codeStart}-P{codeFinish} mode. The source and the build trees are usually selected with {codeStart}-S{codeFinish} and {codeStart}-B{codeFinish}; a plain positional path is classified by its content, so it can be either the source tree or an existing build tree.",
+                paraFinish,
+                paraStart,
+                $"The cache entries are passed with {codeStart}-D{codeFinish} in the {codeStart}name=value{codeFinish} format and the entries are removed with {codeStart}-U{codeFinish} using globbing expressions.",
+                paraFinish,
+                CreateCliRef("cmake.1.html")
+            ],
+            [],
+            [
+                new Arg("Path", "", "string", "The source tree, the build tree or the directory of an existing build tree. It is passed as the last plain argument.") { IsProject = true },
+                new Arg("SourcePath", "-S", "string", "Path to the root directory of the CMake project to build."),
+                new Arg("BuildPath", "-B", "string", "Path to the directory which CMake uses as the root of the build directory. The directory is created when it does not exist."),
+                new Arg("Generator", "-G", "string", "Specify the build system generator, for example <c>Ninja</c> or <c>Visual Studio 17 2022</c>."),
+                new Arg("Toolset", "-T", "string", "The toolset specification for the generator, if it is supported."),
+                new Arg("Platform", "-A", "string", "The platform name for the generator, if it is supported."),
+                new Arg("CacheEntries", "-D", "IEnumerable<string>", "Create or update a cache entry in the <c>name=value</c> or <c>name:type=value</c> format.") { IsCollection = true },
+                new Arg("CacheUnset", "-U", "IEnumerable<string>", "Remove the matching entries from the cache. The globbing expressions <c>*</c> and <c>?</c> are supported.") { IsCollection = true },
+                new Arg("InitialCache", "-C", "string", "Pre-load the script that populates the cache, before the first pass through the project list files."),
+                new Arg("Toolchain", "--toolchain", "string", "Specify the cross compiling toolchain file, which is equivalent to setting <c>CMAKE_TOOLCHAIN_FILE</c>."),
+                new Arg("InstallPrefix", "--install-prefix", "string", "Specify the absolute installation directory, which is used by <c>CMAKE_INSTALL_PREFIX</c>."),
+                new Arg("ProjectFile", "--project-file", "string", "Specify an alternate top-level project file name instead of <c>CMakeLists.txt</c>. Added in version 4.0."),
+                new Arg("Graphviz", "--graphviz", "string", "Generate the Graphviz input file with the target dependencies at the given path.") { Separator = "=" },
+                new Arg("LogLevel", "--log-level", "string", "Set the message log level: <c>ERROR</c>, <c>WARNING</c>, <c>NOTICE</c>, <c>STATUS</c>, <c>VERBOSE</c>, <c>DEBUG</c> or <c>TRACE</c>.") { Separator = "=" },
+                new Arg("LogContext", "--log-context", "bool?", "Show the context attached to each message."),
+                new Arg("SarifOutput", "--sarif-output", "string", "Write the diagnostic messages in the SARIF format to the given file. Added in version 4.0.") { Separator = "=" },
+                new Arg("DebugOutput", "--debug-output", "bool?", "Print the extra information during the run, like the stack traces of <c>message(SEND_ERROR)</c> calls."),
+                new Arg("DebugFind", "--debug-find", "bool?", "Print the extra information of the find calls to the standard error."),
+                new Arg("DebugTryCompile", "--debug-trycompile", "bool?", "Do not delete the files and the directories created for the <c>try_compile()</c> and <c>try_run()</c> calls."),
+                traceArg,
+                traceExpandArg,
+                new Arg("TraceFormat", "--trace-format", "string", "Set the trace output format: <c>human</c> (the default) or <c>json-v1</c>.") { Separator = "=" },
+                new Arg("TraceSources", "--trace-source", "IEnumerable<string>", "Trace only the calls of the given files. The option may be repeated.") { IsCollection = true },
+                new Arg("TraceRedirect", "--trace-redirect", "string", "Redirect the trace output to the given file instead of the standard error."),
+                new Arg("CheckSystemVars", "--check-system-vars", "bool?", "Look for the unused and the uninitialized variables in the system files as well."),
+                new Arg("Fresh", "--fresh", "bool?", "Perform a fresh configuration, removing the existing <c>CMakeCache.txt</c> file and the <c>CMakeFiles/</c> directory."),
+                new Arg("CompileNoWarningAsError", "--compile-no-warning-as-error", "bool?", "Do not treat the compile warnings as errors, ignoring <c>COMPILE_WARNING_AS_ERROR</c>."),
+                new Arg("ProfilingOutput", "--profiling-output", "string", "The path to write the profiling data of the CMake scripts, used together with <c>--profiling-format</c>.") { Separator = "=" },
+                new Arg("ProfilingFormat", "--profiling-format", "string", "Enable the profiling data output in the given format, currently <c>google-trace</c>.") { Separator = "=" },
+                presetArg,
+                presetsFileArg,
+                listPresetsArg,
+                new Arg("Script", "-P", "string", "Process the given file as a script written in the CMake language, without the configure and the generate steps."),
+                new Arg("AfterDoubleDash", "", "IEnumerable<string>", "The arguments passed after the <c>--</c> separator. In the script mode they are not parsed by CMake and are passed to the script.") { IsDoubleDash = true, IsCollection = true }
+            ]
+        ),
+        new(
+            "CMakeBuild",
+            "Build, install or open a project with CMake.",
+            [
+                paraStart,
+                $"The {codeStart}cmake --build{codeFinish} command builds an already generated project binary tree using the appropriate native build tool. The {codeStart}Install{codeFinish} switch runs the install step instead and the {codeStart}Open{codeFinish} switch opens the generated project in the associated application, which is supported by some generators only.",
+                paraFinish,
+                paraStart,
+                $"The options of the native tool are passed after the {codeStart}--{codeFinish} separator.",
+                paraFinish,
+                CreateCliRef("cmake.1.html")
+            ],
+            [],
+            [
+                new Arg("BuildPath", "", "string", "The project binary directory to build, install or open. It follows the action and is required.") { IsProject = true, IsPrefix = true },
+                new Arg("Install", "", "bool?", "Run the install step, the <c>--install</c> action, instead of the build."),
+                new Arg("Open", "", "bool?", "Open the generated project in the associated application, the <c>--open</c> action."),
+                presetArg,
+                presetsFileArg,
+                listPresetsArg,
+                jobsArg,
+                new Arg("Targets", "--target", "IEnumerable<string>", "Build the given targets instead of the default one, separated by spaces.") { IsCollection = true, IsGrouped = true },
+                configArg,
+                new Arg("CleanFirst", "--clean-first", "bool?", "Build the <c>clean</c> target first and then build."),
+                new Arg("ResolvePackageReferences", "--resolve-package-references", "string", "Resolve the remote package references before the build: <c>on</c> (the default), <c>only</c> or <c>off</c>.") { Separator = "=" },
+                verboseArg,
+                new Arg("Prefix", "--prefix", "string", "The installation prefix, temporarily replacing <c>CMAKE_INSTALL_PREFIX</c> at the installation phase."),
+                new Arg("Components", "--component", "IEnumerable<string>", "Install only the given components. The option may be repeated.") { IsCollection = true },
+                new Arg("Strip", "--strip", "bool?", "Strip the binaries before installing."),
+                new Arg("DefaultDirectoryPermissions", "--default-directory-permissions", "string", "The default directory install permissions, for example <c>u=rwx,g=rx,o=rx</c>."),
+                new Arg("AfterDoubleDash", "", "IEnumerable<string>", "The options passed after the <c>--</c> separator to the native build tool.") { IsDoubleDash = true, IsCollection = true }
+            ]
+        )
+        {
+            ModeFlag = "--build",
+            AlternateModes = [("Install", "--install"), ("Open", "--open")]
+        },
+        new(
+            "CTest",
+            "Run the tests with CTest.",
+            [
+                paraStart,
+                $"The {codeStart}ctest{codeFinish} command runs the tests defined by the <c>CTestTestfile.cmake</c> file in a CMake build tree and reports the results. The exit code is zero when all the tests pass.",
+                paraFinish,
+                paraStart,
+                $"The tests are selected and excluded with {codeStart}-R{codeFinish} and {codeStart}-E{codeFinish} by their names and with {codeStart}-L{codeFinish} and {codeStart}-LE{codeFinish} by their labels.",
+                paraFinish,
+                CreateCliRef("ctest.1.html")
+            ],
+            [],
+            [
+                new Arg("TestDir", "--test-dir", "string", "The directory in which to look for the tests, typically a CMake project build directory."),
+                new Arg("BuildAndTest", "--build-and-test", "IEnumerable<string>", "Switch into the build and test mode with the source and the build directories as the values.") { IsCollection = true, IsPrefixGroup = true },
+                new Arg("BuildGenerator", "--build-generator", "string", "The generator to use in the build and test mode. It must be provided in that mode."),
+                new Arg("BuildGeneratorPlatform", "--build-generator-platform", "string", "The generator-specific platform in the build and test mode."),
+                new Arg("BuildGeneratorToolset", "--build-generator-toolset", "string", "The generator-specific toolset in the build and test mode."),
+                new Arg("BuildProject", "--build-project", "string", "The name of the project to build in the build and test mode."),
+                new Arg("BuildExeDir", "--build-exe-dir", "string", "The directory for the executable in the build and test mode."),
+                new Arg("BuildRunDir", "--build-run-dir", "string", "The directory to run the programs from in the build and test mode."),
+                new Arg("BuildTargets", "--build-target", "IEnumerable<string>", "The targets to build in the build and test mode instead of the <c>all</c> target. The option may be repeated.") { IsCollection = true },
+                new Arg("BuildNoClean", "--build-noclean", "bool?", "Skip the <c>clean</c> step in the build and test mode."),
+                new Arg("BuildNoCmake", "--build-nocmake", "bool?", "Skip the <c>cmake</c> step in the build and test mode."),
+                new Arg("BuildTwoConfig", "--build-two-config", "bool?", "Run CMake twice in the build and test mode."),
+                new Arg("TestTimeout", "--test-timeout", "int?", "The time limit in seconds in the build and test mode."),
+                presetArg,
+                presetsFileArg,
+                listPresetsArg,
+                new Arg("BuildConfig", "-C", "string", "Choose the configuration to test, for example <c>Debug</c> or <c>Release</c>."),
+                new Arg("Progress", "--progress", "bool?", "Enable the short progress output of the tests."),
+                verboseArg with { ArgName = "-V", Comments = "Enable the verbose output from the tests." },
+                new Arg("ExtraVerbose", "-VV", "bool?", "Enable the more verbose output from the tests."),
+                new Arg("Quiet", "-Q", "bool?", "Suppress all the output, the verbose options are ignored."),
+                debugArg,
+                new Arg("OutputOnFailure", "--output-on-failure", "bool?", "Show the output of the test program when the test fails."),
+                new Arg("StopOnFailure", "--stop-on-failure", "bool?", "Stop running the tests when the first failure happens."),
+                new Arg("Failover", "-F", "bool?", "Enable the failover, which resumes a test set execution that was previously interrupted."),
+                jobsArg with { Comments = "Run the tests in parallel, optionally limited to the given level of parallelism." },
+                new Arg("ResourceSpecFile", "--resource-spec-file", "string", "Run CTest with the resource allocation enabled, using the given resource specification file."),
+                new Arg("TestLoad", "--test-load", "int?", "Do not start the tests when they may cause the CPU load to pass above the given threshold."),
+                new Arg("OutputLog", "--output-log", "string", "Write all the output to the given log file."),
+                new Arg("OutputJunit", "--output-junit", "string", "Write the test results in the JUnit XML format to the given file."),
+                new Arg("ShowOnly", "--show-only", "string", "List the tests without running them. An optional value selects the format: <c>human</c> (the default) or <c>json-v1</c>.") { Separator = "=" },
+                new Arg("LabelRegex", "-L", "IEnumerable<string>", "Run the tests with the labels matching the regular expression. The option may be repeated, and then every expression must match.") { IsCollection = true },
+                new Arg("TestsRegex", "-R", "string", "Run the tests whose names match the regular expression."),
+                new Arg("ExcludeRegex", "-E", "string", "Exclude the tests whose names match the regular expression."),
+                new Arg("LabelExclude", "-LE", "IEnumerable<string>", "Exclude the tests with the labels matching the regular expression. The option may be repeated, and then every expression must match.") { IsCollection = true },
+                new Arg("TestsFromFile", "--tests-from-file", "string", "Run the tests listed in the given file, one exact test name per line."),
+                new Arg("ExcludeFromFile", "--exclude-from-file", "string", "Exclude the tests listed in the given file, one exact test name per line."),
+                new Arg("RerunFailed", "--rerun-failed", "bool?", "Run only the tests that failed previously."),
+                new Arg("Repeat", "--repeat", "string", "Run the tests repeatedly in the <c>mode:n</c> format, where the mode is <c>until-fail</c>, <c>until-pass</c> or <c>after-timeout</c>."),
+                new Arg("MaxWidth", "--max-width", "int?", "Set the maximum width for a test name to show in the output."),
+                new Arg("InteractiveDebugMode", "--interactive-debug-mode", "string", "Disable (<c>0</c>) or enable (<c>1</c>) the interactive debug mode."),
+                new Arg("NoLabelSummary", "--no-label-summary", "bool?", "Do not print the timing summary information for the labels."),
+                new Arg("NoSubprojectSummary", "--no-subproject-summary", "bool?", "Do not print the timing summary information for the subprojects."),
+                new Arg("ScheduleRandom", "--schedule-random", "bool?", "Use a random order to schedule the tests, which detects implicit dependencies in a test suite."),
+                new Arg("Timeout", "--timeout", "int?", "Set the default test timeout in seconds for the tests that do not set their own one."),
+                new Arg("StopTime", "--stop-time", "string", "Set the real time of day at which all the tests should stop running, for example <c>7:00:00 -0400</c>."),
+                new Arg("PrintLabels", "--print-labels", "bool?", "Print all the available test labels without running any test."),
+                noTestsArg,
+                new Arg("TestInfo", "--tests-information", "string", "Run a specific number of tests by number in the <c>Start,End,Stride,test#,test#</c> format."),
+                new Arg("Union", "--union", "bool?", "Take the union of the tests selected by <c>-I</c> and <c>-R</c> instead of the intersection."),
+                new Arg("TestOutputSizePassed", "--test-output-size-passed", "int?", "Limit the output of the passed tests to the given number of bytes."),
+                new Arg("TestOutputSizeFailed", "--test-output-size-failed", "int?", "Limit the output of the failed tests to the given number of bytes."),
+                new Arg("TestOutputTruncation", "--test-output-truncation", "string", "Truncate the <c>tail</c> (the default), the <c>middle</c> or the <c>head</c> of the test output when the maximum size is reached."),
+                new Arg("TestCommand", "--test-command", "IEnumerable<string>", "The command to run as the test step in the build and test mode, followed by its arguments. It must be the last option.") { IsCollection = true, IsGrouped = true }
+            ]
+        )
+        {
+            Executable = "ctest"
+        },
+        new(
+            "CPack",
+            "Generate the installers and the source packages with CPack.",
+            [
+                paraStart,
+                $"The {codeStart}cpack{codeFinish} command generates installers and source packages in a variety of formats, each one provided by a generator. The command is steered by the <c>CPackConfig.cmake</c> configuration file in the current directory, which is generated by <c>cmake</c> when the project includes the <c>CPack</c> module.",
+                paraFinish,
+                CreateCliRef("cpack.1.html")
+            ],
+            [],
+            [
+                new Arg("Generators", "-G", "IEnumerable<string>", "The package generators to use instead of the <c>CPACK_GENERATOR</c> variable, for example <c>ZIP</c>, <c>TGZ</c>, <c>NSIS</c> or <c>DEB</c>. The values are separated by a semicolon.") { IsCollection = true, Separator = ";" },
+                new Arg("Configurations", "-C", "IEnumerable<string>", "The project configurations to package, for example <c>Debug</c> or <c>Release</c>. The option is needed for a multi-configuration generator, and the values are separated by a semicolon.") { IsCollection = true, Separator = ";" },
+                new Arg("Variables", "-D", "IEnumerable<string>", "Set a CPack variable in the <c>name=value</c> format, which overrides the value from the configuration file.") { IsCollection = true },
+                new Arg("ConfigFile", "--config", "string", "The configuration file to read instead of <c>CPackConfig.cmake</c> in the current directory."),
+                verboseArg with { ArgName = "-V", Comments = "Run CPack with the verbose output, showing more details from the package generation tools." },
+                debugArg,
+                traceArg,
+                traceExpandArg,
+                new Arg("PackageName", "-P", "string", "Override the <c>CPACK_PACKAGE_NAME</c> variable used for the packaging."),
+                new Arg("PackageVersion", "-R", "string", "Override the <c>CPACK_PACKAGE_VERSION</c> variable used for the packaging."),
+                new Arg("PackageDirectory", "-B", "string", "Override the <c>CPACK_PACKAGE_DIRECTORY</c> variable, the directory where the package is created."),
+                new Arg("Vendor", "--vendor", "string", "Override the <c>CPACK_PACKAGE_VENDOR</c> variable."),
+                presetArg,
+                presetsFileArg,
+                listPresetsArg
+            ]
+        )
+        {
+            Executable = "cpack"
+        },
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var executable = command.Executable;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var hasPath = args.Any(i => i.PropertyName == "Path");
+        var modeFlag = command.ModeFlag;
+        var alternateModes = command.AlternateModes;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath, "<#= executable #>");
+<#
+        if (!string.IsNullOrWhiteSpace(modeFlag))
+        {
+            var modes = new List<string>();
+            foreach (var mode in alternateModes)
+            {
+                modes.Add($"{mode.property} ?? false ? \"{mode.flag}\" :");
+            }
+
+            modes.Add($"\"{modeFlag}\"");
+#>
+        // The action word is selected by the switches, the build is the default one.
+        cmd = cmd.AddNotEmptyArgs(<#= string.Join(" ", modes) #>);
+<#
+        }
+
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var prefixGroups = args.Where(i => i.IsPrefixGroup).ToArray();
+        foreach (var arg in prefixGroups)
+        {
+#>
+        cmd = cmd.AddArgsGroup("<#= arg.ArgName #>", <#= arg.PropertyName #>);
+<#
+        }
+
+        var ownCollections = args.Where(i => !i.IsDoubleDash).Where(i => i.IsCollection && !i.IsGrouped && !i.IsPrefixGroup).ToArray();
+        var ownValues = args.Where(i => !i.IsDoubleDash).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var ownBools = args.Where(i => !i.IsDoubleDash).Where(i => !string.IsNullOrWhiteSpace(i.ArgName)).Where(i => !i.IsCollection && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject && !i.IsPrefix).ToArray();
+        var prefixPositionals = args.Where(i => i.IsProject && i.IsPrefix).ToArray();
+        foreach (var arg in prefixPositionals)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+        }
+
+        foreach (var arg in ownCollections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in ownValues)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (ownBools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < ownBools.Length; i++)
+            {
+#>
+            ("<#= ownBools[i].ArgName #>", <#= ownBools[i].PropertyName #>)<#= i < ownBools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        foreach (var arg in args.Where(i => i.IsGrouped))
+        {
+#>
+        // The group is emitted once, followed by all its values.
+        cmd = cmd.AddArgsGroup("<#= arg.ArgName #>", <#= arg.PropertyName #>);
+<#
+        }
+
+        var doubleDash = args.Where(i => i.IsDoubleDash).ToArray();
+        foreach (var arg in doubleDash)
+        {
+#>
+        cmd = cmd.AddAfterDoubleDash(<#= arg.PropertyName #>);
+<#
+        }
+#>
+        // The arguments that are not modelled explicitly follow everything else.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "<#= executable #>" : <#= hasPath ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsPrefix { get; set; }
+        public bool IsCollection { get; set; }
+        public bool IsGrouped { get; set; }
+        public bool IsPrefixGroup { get; set; }
+        public bool IsDoubleDash { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string AddArgOverride { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public string Executable { get; set; } = "cmake";
+        public string ModeFlag { get; set; }
+        public (string property, string flag)[] AlternateModes { get; set; } = [];
+    }
+#>

@@ -746,7 +746,14 @@ namespace HostApi;
         "PipCheck",
         "PipWheel",
         "PipCache",
-        "PipConfig"
+        "PipConfig",
+
+        // CMake
+        "CMake",
+        "CMakeBuild",
+        "CMakeCustom",
+        "CPack",
+        "CTest"
     };
 #>
 <#
