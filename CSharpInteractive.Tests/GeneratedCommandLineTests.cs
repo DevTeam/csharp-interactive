@@ -115,8 +115,10 @@ public class GeneratedCommandLineTests
         });
     }
 
+    // The unity install CLI takes the version as a positional argument and --module <module...>
+    // is variadic, so a version after the modules would be consumed by --module.
     [Fact]
-    public void UnityInstallKeepsModuleFlagsBeforeTheVersion()
+    public void UnityInstallKeepsTheVersionBeforeTheModuleFlags()
     {
         var command = new UnityInstall
         {
@@ -127,7 +129,7 @@ public class GeneratedCommandLineTests
 
         command.GetStartInfo(_host).Args.ShouldBe(new[]
         {
-            "install", "--module", "android", "--module", "webgl", "6000.0.0f1"
+            "install", "6000.0.0f1", "--module", "android", "--module", "webgl"
         });
     }
 }

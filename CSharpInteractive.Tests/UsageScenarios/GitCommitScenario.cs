@@ -11,9 +11,14 @@ using System.Diagnostics.CodeAnalysis;
 public class GitCommitScenario(ITestOutputHelper output) : BaseScenario(output)
 {
     [SuppressMessage("Usage", "xUnit1004:Test methods should not be skipped")]
-    [Fact(Skip = "")]
+    [SkippableFact]
     public void Run()
     {
+        Skip.IfNot(HasExecutable("git"));
+
+        // A commit requires at least one change, and the scenario runs in an empty temporary directory
+        File.WriteAllText("README.md", "# Sample");
+
         // $visible=true
         // $tag=08 Git CLI
         // $priority=01

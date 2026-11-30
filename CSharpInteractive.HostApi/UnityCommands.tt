@@ -5649,6 +5649,33 @@ public partial record <#= name #>(
         var collectionArgs = args.Where(i => !i.IsGlobal).Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
         var positionalArgs = args.Where(i => !i.IsGlobal).Where(i => i.IsProject).ToArray();
 
+        // The positional arguments go before the options, because a variadic option
+        // such as --module <module...> consumes the values that follow it.
+        foreach (var arg in positionalArgs)
+        {
+            if (string.IsNullOrWhiteSpace(arg.AddArgOverride))
+            {
+                if (arg.IsCollection)
+                {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+                }
+                else
+                {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+                }
+            }
+            else
+            {
+#>
+        <#= arg.AddArgOverride #>
+<#
+            }
+        }
+
         foreach (var arg in collectionArgs)
         {
 #>
@@ -5678,31 +5705,6 @@ public partial record <#= name #>(
 #>
         );
 <#
-        }
-
-        foreach (var arg in positionalArgs)
-        {
-            if (string.IsNullOrWhiteSpace(arg.AddArgOverride))
-            {
-                if (arg.IsCollection)
-                {
-#>
-        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
-<#
-                }
-                else
-                {
-#>
-        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
-<#
-                }
-            }
-            else
-            {
-#>
-        <#= arg.AddArgOverride #>
-<#
-            }
         }
 #>
 

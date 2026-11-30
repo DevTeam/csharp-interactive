@@ -11,9 +11,15 @@ using System.Diagnostics.CodeAnalysis;
 public class UnityScenario(ITestOutputHelper output) : BaseScenario(output)
 {
     [SuppressMessage("Usage", "xUnit1004:Test methods should not be skipped")]
-    [Fact(Skip = "")]
+    [SkippableFact]
     public void Run()
     {
+        // The scenario builds and tests a real Unity project, so it needs the Unity CLI
+        // on Windows with a machine-wide account; without one it cannot run at all
+        Skip.IfNot(OperatingSystem.IsWindows());
+        Skip.IfNot(HasExecutable("unity"));
+        Skip.IfNot(Directory.Exists(Path.Combine("ProjectSettings")));
+
         // $visible=true
         // $tag=10 Unity CLI
         // $priority=01
@@ -30,6 +36,8 @@ public class UnityScenario(ITestOutputHelper output) : BaseScenario(output)
             .WithVersion("6000.3.8f1")
             .WithModule("android", "webgl")
             .Run().EnsureSuccess();
+
+        Info("The editor is installed with the required modules");
 
         // Builds the project for the Windows standalone target
         new UnityBuild()

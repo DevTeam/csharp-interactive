@@ -276,6 +276,7 @@ public partial record UnityAssetsExport(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("assets", "export");
+        cmd = cmd.AddNotEmptyArgs(AssetPath.ToArray());
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
@@ -283,7 +284,6 @@ public partial record UnityAssetsExport(
             ("--no-dependencies", NoDependencies),
             ("--no-sign", NoSign)
         );
-        cmd = cmd.AddNotEmptyArgs(AssetPath.ToArray());
 
         return cmd
             .WithShortName(ToString())
@@ -346,12 +346,12 @@ public partial record UnityAssetsImport(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("assets", "import");
+        cmd = cmd.AddNotEmptyArgs(File.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Include.ToArgs("--include", ""));
         cmd = cmd.AddBooleanArgs(
             ("--require-signed", RequireSigned)
         );
-        cmd = cmd.AddNotEmptyArgs(File.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -648,11 +648,11 @@ public partial record UnityAuthDefault(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("auth", "default");
+        cmd = cmd.AddNotEmptyArgs(Account.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--clear", Clear)
         );
-        cmd = cmd.AddNotEmptyArgs(Account.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -711,10 +711,10 @@ public partial record UnityAuthLogout(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("auth", "logout");
+        cmd = cmd.AddNotEmptyArgs(Account.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Account.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -827,10 +827,10 @@ public partial record UnityAuthRevoke(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("auth", "revoke");
+        cmd = cmd.AddNotEmptyArgs(Application.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--restore", Restore)
         );
-        cmd = cmd.AddNotEmptyArgs(Application.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -1087,13 +1087,13 @@ public partial record UnityBugMcp(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("bug", "mcp");
+        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--list", List),
             ("--local", Local),
             ("--yes", Yes),
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -1212,6 +1212,7 @@ public partial record UnityBuild(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("build");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Target.ToArgs("--target", ""));
         cmd = cmd.AddArgs(ExecuteMethod.ToArgs("--execute-method", ""));
         cmd = cmd.AddArgs(Profile.ToArgs("--profile", ""));
@@ -1245,7 +1246,6 @@ public partial record UnityBuild(
             ("--no-provenance", NoProvenance),
             ("--no-accelerator", NoAccelerator)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -1304,8 +1304,8 @@ public partial record UnityBuildRun(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("build", "run");
-        cmd = cmd.AddArgs(BuildPath.ToArgs("--build-path", ""));
         cmd = cmd.AddNotEmptyArgs(Project.ToArg());
+        cmd = cmd.AddArgs(BuildPath.ToArgs("--build-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -1479,9 +1479,9 @@ public partial record UnityCacheKey(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("cache", "key");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(Target.ToArgs("--target", ""));
         cmd = cmd.AddArgs(Component.ToArgs("--component", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -1791,6 +1791,7 @@ public partial record UnityCloudOrgCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("cloud", "org", "create");
+        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
         cmd = cmd.AddArgs(Type.ToArgs("--type", ""));
         cmd = cmd.AddArgs(CompanyName.ToArgs("--company-name", ""));
         cmd = cmd.AddArgs(FirstName.ToArgs("--first-name", ""));
@@ -1800,7 +1801,6 @@ public partial record UnityCloudOrgCreate(
         cmd = cmd.AddBooleanArgs(
             ("--set-default", SetDefault)
         );
-        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2306,6 +2306,7 @@ public partial record UnityCollaborationAnnotationsCount(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "count");
+        cmd = cmd.AddNotEmptyArgs(Target.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -2314,7 +2315,6 @@ public partial record UnityCollaborationAnnotationsCount(
         cmd = cmd.AddBooleanArgs(
             ("--grouped", Grouped)
         );
-        cmd = cmd.AddNotEmptyArgs(Target.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2397,6 +2397,7 @@ public partial record UnityCollaborationAnnotationsCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "create");
+        cmd = cmd.AddNotEmptyArgs(Target.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -2412,7 +2413,6 @@ public partial record UnityCollaborationAnnotationsCreate(
         cmd = cmd.AddBooleanArgs(
             ("--unresolve-root-annotation", UnresolveRootAnnotation)
         );
-        cmd = cmd.AddNotEmptyArgs(Target.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2475,10 +2475,10 @@ public partial record UnityCollaborationAnnotationsDelete(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "delete");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2543,11 +2543,11 @@ public partial record UnityCollaborationAnnotationsDeleteFields(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "delete-fields");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Field.ToArray());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Field.ToArray());
 
         return cmd
             .WithShortName(ToString())
@@ -2688,6 +2688,7 @@ public partial record UnityCollaborationAnnotationsGet(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "get");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -2695,7 +2696,6 @@ public partial record UnityCollaborationAnnotationsGet(
         cmd = cmd.AddBooleanArgs(
             ("--resolve-users", ResolveUsers)
         );
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2768,6 +2768,7 @@ public partial record UnityCollaborationAnnotationsUpdate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "update");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -2776,7 +2777,6 @@ public partial record UnityCollaborationAnnotationsUpdate(
         cmd = cmd.AddArgs(Camera.ToArgs("--camera", ""));
         cmd = cmd.AddArgs(Local.ToArgs("--local", ""));
         cmd = cmd.AddArgs(Time.ToArgs("--time", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2855,6 +2855,7 @@ public partial record UnityCollaborationAnnotationsReplies(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "replies");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -2868,7 +2869,6 @@ public partial record UnityCollaborationAnnotationsReplies(
             ("--resolve-users", ResolveUsers),
             ("--full", Full)
         );
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2931,10 +2931,10 @@ public partial record UnityCollaborationAnnotationsResolve(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "resolve");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -2999,11 +2999,11 @@ public partial record UnityCollaborationAnnotationsStatus(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "status");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Status.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Status.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3066,10 +3066,10 @@ public partial record UnityCollaborationAnnotationsUnresolve(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "annotations", "unresolve");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3134,13 +3134,13 @@ public partial record UnityCollaborationAttachments(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--resolve-users", ResolveUsers)
         );
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3205,11 +3205,11 @@ public partial record UnityCollaborationAttachmentsDelete(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "delete");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3278,13 +3278,13 @@ public partial record UnityCollaborationAttachmentsUpdateFile(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "update", "file");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
         cmd = cmd.AddArgs(ContentType.ToArgs("--content-type", ""));
         cmd = cmd.AddArgs(Metadata.ToArgs("--metadata", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3357,6 +3357,8 @@ public partial record UnityCollaborationAttachmentsUpdateSketch(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "update", "sketch");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
         cmd = cmd.AddArgs(SketchData.ToArgs("--sketch-data", ""));
         cmd = cmd.AddArgs(Camera.ToArgs("--camera", ""));
         cmd = cmd.AddArgs(Time.ToArgs("--time", ""));
@@ -3364,8 +3366,6 @@ public partial record UnityCollaborationAttachmentsUpdateSketch(
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3442,6 +3442,8 @@ public partial record UnityCollaborationAttachmentsUpdateSpatial(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "update", "spatial");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
         cmd = cmd.AddArgs(Label.ToArgs("--label", ""));
         cmd = cmd.AddArgs(Position.ToArgs("--position", ""));
         cmd = cmd.AddArgs(Camera.ToArgs("--camera", ""));
@@ -3451,8 +3453,6 @@ public partial record UnityCollaborationAttachmentsUpdateSpatial(
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3521,13 +3521,13 @@ public partial record UnityCollaborationAttachmentsUpload(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "upload");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(File.ToArg());
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(ContentType.ToArgs("--content-type", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(File.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3598,6 +3598,8 @@ public partial record UnityCollaborationAttachmentsDownload(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "download");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
         cmd = cmd.AddArgs(Width.ToArgs("--width", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
@@ -3606,8 +3608,6 @@ public partial record UnityCollaborationAttachmentsDownload(
         cmd = cmd.AddBooleanArgs(
             ("--force", Force)
         );
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(AttachmentId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3676,13 +3676,13 @@ public partial record UnityCollaborationAttachmentsAddFile(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "add", "file");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(File.ToArg());
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(ContentType.ToArgs("--content-type", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(File.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3755,6 +3755,7 @@ public partial record UnityCollaborationAttachmentsAddSketch(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "add", "sketch");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(SketchData.ToArgs("--sketch-data", ""));
         cmd = cmd.AddArgs(Camera.ToArgs("--camera", ""));
         cmd = cmd.AddArgs(Time.ToArgs("--time", ""));
@@ -3763,7 +3764,6 @@ public partial record UnityCollaborationAttachmentsAddSketch(
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3836,6 +3836,7 @@ public partial record UnityCollaborationAttachmentsAddSpatial(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "attachments", "add", "spatial");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(Label.ToArgs("--label", ""));
         cmd = cmd.AddArgs(Position.ToArgs("--position", ""));
         cmd = cmd.AddArgs(Camera.ToArgs("--camera", ""));
@@ -3844,7 +3845,6 @@ public partial record UnityCollaborationAttachmentsAddSpatial(
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -3977,8 +3977,8 @@ public partial record UnityCollaborationJiraServerDelete(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "server", "delete");
-        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
+        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -4047,6 +4047,7 @@ public partial record UnityCollaborationJiraServerUpdate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "server", "update");
+        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(Url.ToArgs("--url", ""));
         cmd = cmd.AddArgs(Username.ToArgs("--username", ""));
@@ -4055,7 +4056,6 @@ public partial record UnityCollaborationJiraServerUpdate(
         cmd = cmd.AddBooleanArgs(
             ("--key-from-stdin", KeyFromStdin)
         );
-        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4187,9 +4187,9 @@ public partial record UnityCollaborationJiraServerUsers(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "server", "users");
+        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(Query.ToArgs("--query", ""));
-        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4248,8 +4248,8 @@ public partial record UnityCollaborationJiraServerProjects(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "server", "projects");
-        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
+        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -4310,9 +4310,9 @@ public partial record UnityCollaborationJiraServerPermissions(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "server", "permissions");
+        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(JiraProjectId.ToArgs("--jira-project-id", ""));
-        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4375,10 +4375,10 @@ public partial record UnityCollaborationJiraProjectAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "project", "add");
+        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(JiraProjectId.ToArgs("--jira-project-id", ""));
         cmd = cmd.AddArgs(DefaultReporterId.ToArgs("--default-reporter-id", ""));
-        cmd = cmd.AddNotEmptyArgs(ServerConfigId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4437,8 +4437,8 @@ public partial record UnityCollaborationJiraProjectDelete(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "project", "delete");
-        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddNotEmptyArgs(ProjectConfigId.ToArg());
+        cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -4623,13 +4623,13 @@ public partial record UnityCollaborationJiraProjectUpdate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "project", "update");
+        cmd = cmd.AddNotEmptyArgs(ProjectConfigId.ToArg());
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(DefaultReporterId.ToArgs("--default-reporter-id", ""));
         cmd = cmd.AddArgs(LinkedUnityProjectId.ToArgs("--linked-unity-project-id", ""));
         cmd = cmd.AddBooleanArgs(
             ("--clear-linked-unity-projects", ClearLinkedUnityProjects)
         );
-        cmd = cmd.AddNotEmptyArgs(ProjectConfigId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4780,6 +4780,7 @@ public partial record UnityCollaborationJiraIssuesCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "issues", "create");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -4790,7 +4791,6 @@ public partial record UnityCollaborationJiraIssuesCreate(
         cmd = cmd.AddArgs(AssigneeUserId.ToArgs("--assignee-user-id", ""));
         cmd = cmd.AddArgs(ReporterUserId.ToArgs("--reporter-user-id", ""));
         cmd = cmd.AddArgs(ParentIssueId.ToArgs("--parent-issue-id", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4855,11 +4855,11 @@ public partial record UnityCollaborationJiraIssuesGet(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "issues", "get");
+        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(JiraProjectConfigId.ToArgs("--jira-project-config-id", ""));
-        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -4926,12 +4926,12 @@ public partial record UnityCollaborationJiraIssuesLink(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "issues", "link");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(JiraProjectConfigId.ToArgs("--jira-project-config-id", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5136,11 +5136,11 @@ public partial record UnityCollaborationJiraIssuesUnlink(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "jira", "issues", "unlink");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(JiraIssueId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5265,11 +5265,11 @@ public partial record UnityCollaborationReactionsAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "reactions", "add");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Emoji.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Emoji.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5334,11 +5334,11 @@ public partial record UnityCollaborationReactionsRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "reactions", "remove");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Emoji.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Emoji.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5403,11 +5403,11 @@ public partial record UnityCollaborationRead(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "read");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(Timestamp.ToArgs("--timestamp", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5470,10 +5470,10 @@ public partial record UnityCollaborationSubscribe(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "subscribe");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5538,11 +5538,11 @@ public partial record UnityCollaborationThumbnailUpload(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "thumbnail", "upload");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(File.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(File.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5609,12 +5609,12 @@ public partial record UnityCollaborationThumbnailDownload(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "thumbnail", "download");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
         cmd = cmd.AddArgs(Width.ToArgs("--width", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5677,10 +5677,10 @@ public partial record UnityCollaborationUnsubscribe(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("collaboration", "unsubscribe");
+        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
-        cmd = cmd.AddNotEmptyArgs(AnnotationId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5798,11 +5798,11 @@ public partial record UnityConfigProxy(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("config", "proxy");
+        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
         cmd = cmd.AddArgs(Bypass.ToArgs("--bypass", ""));
         cmd = cmd.AddBooleanArgs(
             ("--unset", Unset)
         );
-        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -5918,10 +5918,10 @@ public partial record UnityConfigAccelerator(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("config", "accelerator");
+        cmd = cmd.AddNotEmptyArgs(Endpoint.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--unset", Unset)
         );
-        cmd = cmd.AddNotEmptyArgs(Endpoint.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -6673,6 +6673,7 @@ public partial record UnityDocs(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("docs");
+        cmd = cmd.AddNotEmptyArgs(Topic.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(Package.ToArgs("--package", ""));
         cmd = cmd.AddBooleanArgs(
@@ -6685,7 +6686,6 @@ public partial record UnityDocs(
             ("--url", Url),
             ("--content", Content)
         );
-        cmd = cmd.AddNotEmptyArgs(Topic.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -6997,11 +6997,11 @@ public partial record UnityEditorAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editor", "add");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--no-fetch-modules", NoFetchModules),
             ("--skip-signature-check", SkipSignatureCheck)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -7060,8 +7060,8 @@ public partial record UnityEditorModule(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editor", "module");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -7130,6 +7130,7 @@ public partial record UnityEditorModuleAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editor", "module", "add");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
@@ -7138,7 +7139,6 @@ public partial record UnityEditorModuleAdd(
             ("--no-child-modules", NoChildModules),
             ("--accept-eula", AcceptEula)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -7197,8 +7197,8 @@ public partial record UnityEditorModuleRefresh(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editor", "module", "refresh");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -7261,12 +7261,12 @@ public partial record UnityEditorModuleRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editor", "module", "remove");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -7396,10 +7396,10 @@ public partial record UnityEditorsAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "add");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArray());
         cmd = cmd.AddBooleanArgs(
             ("--skip-signature-check", SkipSignatureCheck)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArray());
 
         return cmd
             .WithShortName(ToString())
@@ -7458,10 +7458,10 @@ public partial record UnityEditorsDefault(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "default");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--unset", Unset)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -7756,8 +7756,8 @@ public partial record UnityEditorsModule(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "module");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -7826,6 +7826,7 @@ public partial record UnityEditorsModuleAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "module", "add");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
@@ -7834,7 +7835,6 @@ public partial record UnityEditorsModuleAdd(
             ("--no-child-modules", NoChildModules),
             ("--accept-eula", AcceptEula)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -7893,8 +7893,8 @@ public partial record UnityEditorsModuleRefresh(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "module", "refresh");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -7957,12 +7957,12 @@ public partial record UnityEditorsModuleRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "module", "remove");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -8153,6 +8153,7 @@ public partial record UnityEditorsUpgrade(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("editors", "upgrade");
+        cmd = cmd.AddNotEmptyArgs(Editor.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
@@ -8165,7 +8166,6 @@ public partial record UnityEditorsUpgrade(
             ("--dry-run", DryRun),
             ("--check", Check)
         );
-        cmd = cmd.AddNotEmptyArgs(Editor.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -8385,6 +8385,7 @@ public partial record UnityInstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("install");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddArgs(OperatingSystem.ToArgs("--operating-system", ""));
@@ -8406,7 +8407,6 @@ public partial record UnityInstall(
             ("--headless", Headless),
             ("--no-wait", NoWait)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -8475,13 +8475,13 @@ public partial record UnityJobStatus(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("job", "status");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Runtime.ToArgs("--runtime", ""));
         cmd = cmd.AddArgs(RuntimePath.ToArgs("--runtime-path", ""));
         cmd = cmd.AddArgs(Port.ToArgs("--port", ""));
         cmd = cmd.AddArgs(Pid.ToArgs("--pid", ""));
         cmd = cmd.AddArgs(Instance.ToArgs("--instance", ""));
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -8554,6 +8554,7 @@ public partial record UnityJobWait(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("job", "wait");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddArgs(PollInterval.ToArgs("--poll-interval", ""));
         cmd = cmd.AddArgs(Timeout.ToArgs("--timeout", ""));
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
@@ -8562,7 +8563,6 @@ public partial record UnityJobWait(
         cmd = cmd.AddArgs(Port.ToArgs("--port", ""));
         cmd = cmd.AddArgs(Pid.ToArgs("--pid", ""));
         cmd = cmd.AddArgs(Instance.ToArgs("--instance", ""));
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -8631,13 +8631,13 @@ public partial record UnityJobCancel(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("job", "cancel");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Runtime.ToArgs("--runtime", ""));
         cmd = cmd.AddArgs(RuntimePath.ToArgs("--runtime-path", ""));
         cmd = cmd.AddArgs(Port.ToArgs("--port", ""));
         cmd = cmd.AddArgs(Pid.ToArgs("--pid", ""));
         cmd = cmd.AddArgs(Instance.ToArgs("--instance", ""));
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -9390,6 +9390,7 @@ public partial record UnityMcpConfigure(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("mcp", "configure");
+        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
         cmd = cmd.AddArgs(Server.ToArgs("--server", ""));
         cmd = cmd.AddBooleanArgs(
             ("--list", List),
@@ -9398,7 +9399,6 @@ public partial record UnityMcpConfigure(
             ("--dry-run", DryRun),
             ("--replace-legacy", ReplaceLegacy)
         );
-        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -9457,8 +9457,8 @@ public partial record UnityModules(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("modules");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10225,6 +10225,7 @@ public partial record UnityPipelineCloudBuildTargetsUpdate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "targets", "update");
+        cmd = cmd.AddNotEmptyArgs(TargetId.ToArg());
         cmd = cmd.AddArgs(File.ToArgs("--file", ""));
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(Platform.ToArgs("--platform", ""));
@@ -10268,7 +10269,6 @@ public partial record UnityPipelineCloudBuildTargetsUpdate(
             ("--auto-build", AutoBuild),
             ("--no-auto-build", NoAutoBuild)
         );
-        cmd = cmd.AddNotEmptyArgs(TargetId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -10329,9 +10329,9 @@ public partial record UnityPipelineCloudBuildTargetsAuditlog(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "targets", "auditlog");
+        cmd = cmd.AddNotEmptyArgs(TargetId.ToArg());
         cmd = cmd.AddArgs(Page.ToArgs("--page", ""));
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
-        cmd = cmd.AddNotEmptyArgs(TargetId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -10507,8 +10507,8 @@ public partial record UnityPipelineCloudBuildBuildsGet(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "get");
-        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10567,8 +10567,8 @@ public partial record UnityPipelineCloudBuildBuildsSteps(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "steps");
-        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10627,8 +10627,8 @@ public partial record UnityPipelineCloudBuildBuildsTimeline(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "timeline");
-        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10687,8 +10687,8 @@ public partial record UnityPipelineCloudBuildBuildsFailures(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "failures");
-        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10747,8 +10747,8 @@ public partial record UnityPipelineCloudBuildBuildsArtifacts(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "artifacts");
-        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -10811,12 +10811,12 @@ public partial record UnityPipelineCloudBuildBuildsLog(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "log");
+        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
         cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddBooleanArgs(
             ("--compact", Compact),
             ("--follow", Follow)
         );
-        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -10881,13 +10881,13 @@ public partial record UnityPipelineCloudBuildBuildsDownload(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "download");
+        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Filename.ToArg());
         cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
         cmd = cmd.AddBooleanArgs(
             ("--force", Force)
         );
-        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Filename.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -11018,12 +11018,12 @@ public partial record UnityPipelineCloudBuildBuildsCancel(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "cloud-build", "builds", "cancel");
+        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
         cmd = cmd.AddArgs(BuildTarget.ToArgs("--build-target", ""));
         cmd = cmd.AddBooleanArgs(
             ("--all", All),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(BuildNumber.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -12317,9 +12317,9 @@ public partial record UnityPipelineAutomationAppsVersions(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "apps", "versions");
+        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
         cmd = cmd.AddArgs(Page.ToArgs("--page", ""));
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
-        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -12440,9 +12440,9 @@ public partial record UnityPipelineAutomationAppsVersionsCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "apps", "versions", "create");
+        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
         cmd = cmd.AddArgs(Version.ToArgs("--version", ""));
         cmd = cmd.AddArgs(BaseVersion.ToArgs("--base-version", ""));
-        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -12507,11 +12507,11 @@ public partial record UnityPipelineAutomationAppsActionsCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "apps", "actions", "create");
+        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(File.ToArgs("--file", ""));
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(Description.ToArgs("--description", ""));
-        cmd = cmd.AddNotEmptyArgs(AppId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -12770,9 +12770,9 @@ public partial record UnityPipelineAutomationPipelinesVersions(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "pipelines", "versions");
+        cmd = cmd.AddNotEmptyArgs(PipelineId.ToArg());
         cmd = cmd.AddArgs(Page.ToArgs("--page", ""));
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
-        cmd = cmd.AddNotEmptyArgs(PipelineId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -12897,13 +12897,13 @@ public partial record UnityPipelineAutomationPipelinesTrigger(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "pipelines", "trigger");
+        cmd = cmd.AddNotEmptyArgs(PipelineId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Input.ToArgs("--input", ""));
         cmd = cmd.AddArgs(Priority.ToArgs("--priority", ""));
         cmd = cmd.AddBooleanArgs(
             ("--wait", Wait)
         );
-        cmd = cmd.AddNotEmptyArgs(PipelineId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -13264,11 +13264,11 @@ public partial record UnityPipelineAutomationJobsLogs(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "jobs", "logs");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddArgs(Step.ToArgs("--step", ""));
         cmd = cmd.AddBooleanArgs(
             ("--follow", Follow)
         );
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -13327,10 +13327,10 @@ public partial record UnityPipelineAutomationJobsTerminate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "jobs", "terminate");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -13391,9 +13391,9 @@ public partial record UnityPipelineAutomationJobsResume(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "jobs", "resume");
-        cmd = cmd.AddArgs(Parameter.ToArgs("--parameter", ""));
         cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddNotEmptyArgs(StepId.ToArg());
+        cmd = cmd.AddArgs(Parameter.ToArgs("--parameter", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -13454,9 +13454,9 @@ public partial record UnityPipelineAutomationJobsApprove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "jobs", "approve");
-        cmd = cmd.AddArgs(Comment.ToArgs("--comment", ""));
         cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
         cmd = cmd.AddNotEmptyArgs(StepId.ToArg());
+        cmd = cmd.AddArgs(Comment.ToArgs("--comment", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -13519,12 +13519,12 @@ public partial record UnityPipelineAutomationJobsReject(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("pipeline", "automation", "jobs", "reject");
+        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
+        cmd = cmd.AddNotEmptyArgs(StepId.ToArg());
         cmd = cmd.AddArgs(Comment.ToArgs("--comment", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(JobId.ToArg());
-        cmd = cmd.AddNotEmptyArgs(StepId.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14125,8 +14125,8 @@ public partial record UnityPluginChangelog(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("plugin", "changelog");
-        cmd = cmd.AddArgs(Version.ToArgs("--version", ""));
         cmd = cmd.AddNotEmptyArgs(Id.ToArg());
+        cmd = cmd.AddArgs(Version.ToArgs("--version", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -14191,13 +14191,13 @@ public partial record UnityPluginInstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("plugin", "install");
+        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--offline", Offline),
             ("--accept-eula", AcceptEula),
             ("--local", Local),
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14256,10 +14256,10 @@ public partial record UnityPluginRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("plugin", "remove");
+        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14326,6 +14326,7 @@ public partial record UnityPluginUpgrade(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("plugin", "upgrade");
+        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--force", Force),
             ("--offline", Offline),
@@ -14333,7 +14334,6 @@ public partial record UnityPluginUpgrade(
             ("--accept-eula", AcceptEula),
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Id.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14408,6 +14408,7 @@ public partial record UnityProjects(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects");
+        cmd = cmd.AddNotEmptyArgs(Pattern.ToArg());
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
         cmd = cmd.AddBooleanArgs(
             ("--long", Long),
@@ -14419,7 +14420,6 @@ public partial record UnityProjects(
             ("--all", All),
             ("--watch", Watch)
         );
-        cmd = cmd.AddNotEmptyArgs(Pattern.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14539,12 +14539,12 @@ public partial record UnityProjectsClean(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "clean");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--dry-run", DryRun),
             ("--yes", Yes),
             ("--force", Force)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14603,10 +14603,10 @@ public partial record UnityProjectsRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "remove");
+        cmd = cmd.AddNotEmptyArgs(Paths.ToArray());
         cmd = cmd.AddBooleanArgs(
             ("--force", Force)
         );
-        cmd = cmd.AddNotEmptyArgs(Paths.ToArray());
 
         return cmd
             .WithShortName(ToString())
@@ -14772,6 +14772,7 @@ public partial record UnityProjectsCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "create");
+        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
         cmd = cmd.AddArgs(Module.ToArgs("--module", ""));
         cmd = cmd.AddArgs(OutputDir.ToArgs("--output-dir", ""));
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
@@ -14800,7 +14801,6 @@ public partial record UnityProjectsCreate(
             ("--no-initial-commit", NoInitialCommit),
             ("--git-lfs", GitLfs)
         );
-        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -14865,17 +14865,17 @@ public partial record UnityProjectsExec(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "exec");
+        if (Command.Any())
+        {
+            cmd = cmd.AddNotEmptyArgs("--");
+            cmd = cmd.AddNotEmptyArgs(Command.ToArray());
+        }
         cmd = cmd.AddArgs(Filter.ToArgs("--filter", ""));
         cmd = cmd.AddArgs(Parallel.ToArgs("--parallel", ""));
         cmd = cmd.AddBooleanArgs(
             ("--continue-on-error", ContinueOnError),
             ("--dry-run", DryRun)
         );
-        if (Command.Any())
-        {
-            cmd = cmd.AddNotEmptyArgs("--");
-            cmd = cmd.AddNotEmptyArgs(Command.ToArray());
-        }
 
         return cmd
             .WithShortName(ToString())
@@ -14950,6 +14950,7 @@ public partial record UnityProjectsClone(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "clone");
+        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
         cmd = cmd.AddArgs(Vcs.ToArgs("--vcs", ""));
         cmd = cmd.AddArgs(VcsNamespace.ToArgs("--vcs-namespace", ""));
         cmd = cmd.AddArgs(VcsRepo.ToArgs("--vcs-repo", ""));
@@ -14961,7 +14962,6 @@ public partial record UnityProjectsClone(
             ("--git-token-from-stdin", GitTokenFromStdin),
             ("--no-lfs", NoLfs)
         );
-        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15028,6 +15028,7 @@ public partial record UnityProjectsLinkCloud(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "link", "cloud");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
@@ -15035,7 +15036,6 @@ public partial record UnityProjectsLinkCloud(
         cmd = cmd.AddBooleanArgs(
             ("--replace", Replace)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15134,6 +15134,8 @@ public partial record UnityProjectsLinkVcs(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "link", "vcs");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Vcs.ToArgs("--vcs", ""));
         cmd = cmd.AddArgs(GitNamespace.ToArgs("--git-namespace", ""));
@@ -15156,8 +15158,6 @@ public partial record UnityProjectsLinkVcs(
             ("--delete-remote", DeleteRemote),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Url.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15236,6 +15236,7 @@ public partial record UnityProjectsOpen(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "open");
+        cmd = cmd.AddNotEmptyArgs(Pattern.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(EditorPath.ToArgs("--editor-path", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
@@ -15249,7 +15250,6 @@ public partial record UnityProjectsOpen(
             ("--batchmode", Batchmode),
             ("--until-ready", UntilReady)
         );
-        cmd = cmd.AddNotEmptyArgs(Pattern.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15426,12 +15426,12 @@ public partial record UnityProjectsRequire(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "require");
+        cmd = cmd.AddNotEmptyArgs(PathOrName.ToArg());
         cmd = cmd.AddArgs(Timeout.ToArgs("--timeout", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes),
             ("--no-wait", NoWait)
         );
-        cmd = cmd.AddNotEmptyArgs(PathOrName.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15544,10 +15544,10 @@ public partial record UnityProjectsSize(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "size");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--all", All)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15610,12 +15610,12 @@ public partial record UnityProjectsVerify(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "verify");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Check.ToArgs("--check", ""));
         cmd = cmd.AddArgs(ExpectEditor.ToArgs("--expect-editor", ""));
         cmd = cmd.AddBooleanArgs(
             ("--strict", Strict)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15678,12 +15678,12 @@ public partial record UnityProjectsUnlinkCloud(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "unlink", "cloud");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--cascade-vcs", CascadeVcs),
             ("--unlink-workspace", UnlinkWorkspace)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15744,11 +15744,11 @@ public partial record UnityProjectsUnlinkVcs(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "unlink", "vcs");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--unlink-workspace", UnlinkWorkspace)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15821,6 +15821,7 @@ public partial record UnityProjectsUpgrade(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "upgrade");
+        cmd = cmd.AddNotEmptyArgs(PathOrName.ToArg());
         cmd = cmd.AddArgs(To.ToArgs("--to", ""));
         cmd = cmd.AddArgs(CloudProject.ToArgs("--cloud-project", ""));
         cmd = cmd.AddArgs(CloudOrg.ToArgs("--cloud-org", ""));
@@ -15831,7 +15832,6 @@ public partial record UnityProjectsUpgrade(
             ("--cloud", Cloud),
             ("--no-cloud", NoCloud)
         );
-        cmd = cmd.AddNotEmptyArgs(PathOrName.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -15947,8 +15947,8 @@ public partial record UnityProjectsImport(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "import");
-        cmd = cmd.AddArgs(Input.ToArgs("--input", ""));
         cmd = cmd.AddNotEmptyArgs(File.ToArg());
+        cmd = cmd.AddArgs(Input.ToArgs("--input", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -16011,12 +16011,12 @@ public partial record UnityProjectsClose(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("projects", "close");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Timeout.ToArgs("--timeout", ""));
         cmd = cmd.AddBooleanArgs(
             ("--force", Force),
             ("--if-saved", IfSaved)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16179,6 +16179,8 @@ public partial record UnityCommand(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("command");
+        cmd = cmd.AddNotEmptyArgs(Command.ToArg());
+        cmd = cmd.AddNotEmptyArgs(EditorArgs.ToArray());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Runtime.ToArgs("--runtime", ""));
         cmd = cmd.AddArgs(RuntimePath.ToArgs("--runtime-path", ""));
@@ -16200,8 +16202,6 @@ public partial record UnityCommand(
             ("--tags", Tags),
             ("--obsolete-command-names", ObsoleteCommandNames)
         );
-        cmd = cmd.AddNotEmptyArgs(Command.ToArg());
-        cmd = cmd.AddNotEmptyArgs(EditorArgs.ToArray());
 
         return cmd
             .WithShortName(ToString())
@@ -16393,8 +16393,8 @@ public partial record UnityTemplatesInfo(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("templates", "info");
-        cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddNotEmptyArgs(Name.ToArg());
+        cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -16467,6 +16467,7 @@ public partial record UnityTemplatesCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("templates", "create");
+        cmd = cmd.AddNotEmptyArgs(ProjectPath.ToArg());
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(DisplayName.ToArgs("--display-name", ""));
         cmd = cmd.AddArgs(Description.ToArgs("--description", ""));
@@ -16477,7 +16478,6 @@ public partial record UnityTemplatesCreate(
             ("--keep-project-settings", KeepProjectSettings),
             ("--overwrite", Overwrite)
         );
-        cmd = cmd.AddNotEmptyArgs(ProjectPath.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16550,6 +16550,7 @@ public partial record UnityTemplatesPack(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("templates", "pack");
+        cmd = cmd.AddNotEmptyArgs(ProjectPath.ToArg());
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
         cmd = cmd.AddArgs(Name.ToArgs("--name", ""));
         cmd = cmd.AddArgs(DisplayName.ToArgs("--display-name", ""));
@@ -16560,7 +16561,6 @@ public partial record UnityTemplatesPack(
             ("--keep-project-settings", KeepProjectSettings),
             ("--overwrite", Overwrite)
         );
-        cmd = cmd.AddNotEmptyArgs(ProjectPath.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16621,11 +16621,11 @@ public partial record UnityTemplatesDelete(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("templates", "delete");
+        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16758,6 +16758,7 @@ public partial record UnityTemplatesEdit(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("templates", "edit");
+        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(DisplayName.ToArgs("--display-name", ""));
         cmd = cmd.AddArgs(Description.ToArgs("--description", ""));
@@ -16767,7 +16768,6 @@ public partial record UnityTemplatesEdit(
             ("--remove-preview-image", RemovePreviewImage),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Name.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16828,11 +16828,11 @@ public partial record UnityTermsAccept(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("terms", "accept");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -16891,8 +16891,8 @@ public partial record UnityTermsStatus(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("terms", "status");
-        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddNotEmptyArgs(Version.ToArg());
+        cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -16993,6 +16993,7 @@ public partial record UnityTest(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("test");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Mode.ToArgs("--mode", ""));
         cmd = cmd.AddArgs(Filter.ToArgs("--filter", ""));
         cmd = cmd.AddArgs(Output.ToArgs("--output", ""));
@@ -17017,7 +17018,6 @@ public partial record UnityTest(
             ("--allow-install", AllowInstall),
             ("--no-accelerator", NoAccelerator)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -17082,13 +17082,13 @@ public partial record UnityRecompile(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("recompile");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Timeout.ToArgs("--timeout", ""));
         cmd = cmd.AddBooleanArgs(
             ("--focus", Focus),
             ("--strict", Strict)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -17167,6 +17167,7 @@ public partial record UnityOpen(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("open");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(EditorPath.ToArgs("--editor-path", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
@@ -17180,7 +17181,6 @@ public partial record UnityOpen(
             ("--batchmode", Batchmode),
             ("--until-ready", UntilReady)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -17243,12 +17243,12 @@ public partial record UnityClose(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("close");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Timeout.ToArgs("--timeout", ""));
         cmd = cmd.AddBooleanArgs(
             ("--force", Force),
             ("--if-saved", IfSaved)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -17325,6 +17325,7 @@ public partial record UnityRun(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("run");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(EditorPath.ToArgs("--editor-path", ""));
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
@@ -17337,7 +17338,6 @@ public partial record UnityRun(
             ("--no-tail", NoTail),
             ("--no-accelerator", NoAccelerator)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18215,6 +18215,7 @@ public partial record UnitySkillInstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("skill", "install");
+        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
         cmd = cmd.AddArgs(Skill.ToArgs("--skill", ""));
         cmd = cmd.AddBooleanArgs(
             ("--all", All),
@@ -18224,7 +18225,6 @@ public partial record UnitySkillInstall(
             ("--dry-run", DryRun),
             ("--force", Force)
         );
-        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18350,11 +18350,11 @@ public partial record UnitySkillSync(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("skill", "sync");
+        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--hook", Hook),
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Client.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18415,11 +18415,11 @@ public partial record UnitySkillDisable(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("skill", "disable");
+        cmd = cmd.AddNotEmptyArgs(Skill.ToArg());
         cmd = cmd.AddArgs(Client.ToArgs("--client", ""));
         cmd = cmd.AddBooleanArgs(
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Skill.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18480,11 +18480,11 @@ public partial record UnitySkillEnable(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("skill", "enable");
+        cmd = cmd.AddNotEmptyArgs(Skill.ToArg());
         cmd = cmd.AddArgs(Client.ToArgs("--client", ""));
         cmd = cmd.AddBooleanArgs(
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Skill.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18613,11 +18613,11 @@ public partial record UnityUninstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("uninstall");
+        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
         cmd = cmd.AddArgs(Architecture.ToArgs("--architecture", ""));
         cmd = cmd.AddBooleanArgs(
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Version.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18789,6 +18789,7 @@ public partial record UnityVcsSetup(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "setup");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Vcs.ToArgs("--vcs", ""));
         cmd = cmd.AddArgs(GitNamespace.ToArgs("--git-namespace", ""));
@@ -18810,7 +18811,6 @@ public partial record UnityVcsSetup(
             ("--git-lfs", GitLfs),
             ("--dry-run", DryRun)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -18869,8 +18869,8 @@ public partial record UnityVcsStatus(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "status");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -18937,6 +18937,7 @@ public partial record UnityVcsSync(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "sync");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--rebase", Rebase),
@@ -18944,7 +18945,6 @@ public partial record UnityVcsSync(
             ("--force", Force),
             ("--verify", Verify)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19007,12 +19007,12 @@ public partial record UnityVcsDoctor(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "doctor");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Check.ToArgs("--check", ""));
         cmd = cmd.AddBooleanArgs(
             ("--fix", Fix)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19136,6 +19136,7 @@ public partial record UnityVcsMergeSetup(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "merge-setup");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(EditorPath.ToArgs("--editor-path", ""));
@@ -19143,7 +19144,6 @@ public partial record UnityVcsMergeSetup(
             ("--check", Check),
             ("--skip-verify", SkipVerify)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19216,6 +19216,8 @@ public partial record UnityVcsSwitch(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "switch");
+        cmd = cmd.AddNotEmptyArgs(Branch.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddBooleanArgs(
             ("--dry-run", DryRun),
@@ -19225,8 +19227,6 @@ public partial record UnityVcsSwitch(
             ("--force", Force),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Branch.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19285,8 +19285,8 @@ public partial record UnityVcsConflicts(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "conflicts");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -19412,6 +19412,7 @@ public partial record UnityVcsResolve(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "resolve");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(EditorVersion.ToArgs("--editor-version", ""));
         cmd = cmd.AddArgs(EditorPath.ToArgs("--editor-path", ""));
         cmd = cmd.AddBooleanArgs(
@@ -19420,7 +19421,6 @@ public partial record UnityVcsResolve(
             ("--theirs", Theirs),
             ("--all", All)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19483,12 +19483,12 @@ public partial record UnityVcsDiff(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "diff");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(From.ToArgs("--from", ""));
         cmd = cmd.AddArgs(To.ToArgs("--to", ""));
         cmd = cmd.AddBooleanArgs(
             ("--full", Full)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19553,11 +19553,11 @@ public partial record UnityVcsBlame(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "blame");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(At.ToArgs("--at", ""));
         cmd = cmd.AddArgs(Object.ToArgs("--object", ""));
         cmd = cmd.AddArgs(Field.ToArgs("--field", ""));
         cmd = cmd.AddArgs(MaxRevisions.ToArgs("--max-revisions", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19616,8 +19616,8 @@ public partial record UnityVcsGuid(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "guid");
-        cmd = cmd.AddArgs(At.ToArgs("--at", ""));
         cmd = cmd.AddNotEmptyArgs(Guid.ToArray());
+        cmd = cmd.AddArgs(At.ToArgs("--at", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -19682,13 +19682,13 @@ public partial record UnityVcsSummarize(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "summarize");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(Since.ToArgs("--since", ""));
         cmd = cmd.AddArgs(To.ToArgs("--to", ""));
         cmd = cmd.AddBooleanArgs(
             ("--objects", Objects),
             ("--full", Full)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19749,9 +19749,9 @@ public partial record UnityVcsAffected(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "affected");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Since.ToArgs("--since", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -19810,8 +19810,8 @@ public partial record UnityVcsHooksInstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "hooks", "install");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -19870,8 +19870,8 @@ public partial record UnityVcsHooksUninstall(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "hooks", "uninstall");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -19930,8 +19930,8 @@ public partial record UnityVcsHooksStatus(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "hooks", "status");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -19994,10 +19994,10 @@ public partial record UnityVcsGitMigrateLfs(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "git", "migrate-lfs");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(MinSize.ToArgs("--min-size", ""));
         cmd = cmd.AddArgs(After.ToArgs("--after", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20070,6 +20070,8 @@ public partial record UnityVcsGitWorktreeAdd(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "git", "worktree", "add");
+        cmd = cmd.AddNotEmptyArgs(Branch.ToArg());
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(OutputDir.ToArgs("--output-dir", ""));
         cmd = cmd.AddArgs(Seed.ToArgs("--seed", ""));
@@ -20079,8 +20081,6 @@ public partial record UnityVcsGitWorktreeAdd(
             ("--dry-run", DryRun),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Branch.ToArg());
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20145,13 +20145,13 @@ public partial record UnityVcsGitWorktreeRemove(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "git", "worktree", "remove");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddBooleanArgs(
             ("--discard-changes", DiscardChanges),
             ("--force", Force),
             ("--dry-run", DryRun),
             ("--yes", Yes)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20210,8 +20210,8 @@ public partial record UnityVcsUvcsLocks(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "locks");
-        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddNotEmptyArgs(Path.ToArg());
+        cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
 
         return cmd
             .WithShortName(ToString())
@@ -20272,9 +20272,9 @@ public partial record UnityVcsUvcsChangesets(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "changesets");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20341,12 +20341,12 @@ public partial record UnityVcsUvcsReview(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Changeset.ToArgs("--changeset", ""));
         cmd = cmd.AddArgs(Branch.ToArgs("--branch", ""));
         cmd = cmd.AddArgs(Status.ToArgs("--status", ""));
         cmd = cmd.AddArgs(Limit.ToArgs("--limit", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20415,6 +20415,7 @@ public partial record UnityVcsUvcsReviewComments(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "comments");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Review.ToArgs("--review", ""));
         cmd = cmd.AddArgs(Changeset.ToArgs("--changeset", ""));
@@ -20423,7 +20424,6 @@ public partial record UnityVcsUvcsReviewComments(
         cmd = cmd.AddBooleanArgs(
             ("--all-activity", AllActivity)
         );
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20488,11 +20488,11 @@ public partial record UnityVcsUvcsReviewReply(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "reply");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Review.ToArgs("--review", ""));
         cmd = cmd.AddArgs(Comment.ToArgs("--comment", ""));
         cmd = cmd.AddArgs(Body.ToArgs("--body", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20557,11 +20557,11 @@ public partial record UnityVcsUvcsReviewResolve(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "resolve");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Review.ToArgs("--review", ""));
         cmd = cmd.AddArgs(Comment.ToArgs("--comment", ""));
         cmd = cmd.AddArgs(Changeset.ToArgs("--changeset", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20628,12 +20628,12 @@ public partial record UnityVcsUvcsReviewCreate(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "create");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Changeset.ToArgs("--changeset", ""));
         cmd = cmd.AddArgs(Branch.ToArgs("--branch", ""));
         cmd = cmd.AddArgs(Title.ToArgs("--title", ""));
         cmd = cmd.AddArgs(Reviewer.ToArgs("--reviewer", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20694,9 +20694,9 @@ public partial record UnityVcsUvcsReviewReviewers(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "reviewers");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Review.ToArgs("--review", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20759,10 +20759,10 @@ public partial record UnityVcsUvcsReviewRequest(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("vcs", "uvcs", "review", "request");
+        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
         cmd = cmd.AddArgs(ProjectPath.ToArgs("--project-path", ""));
         cmd = cmd.AddArgs(Review.ToArgs("--review", ""));
         cmd = cmd.AddArgs(Reviewer.ToArgs("--reviewer", ""));
-        cmd = cmd.AddNotEmptyArgs(Path.ToArg());
 
         return cmd
             .WithShortName(ToString())
@@ -20835,6 +20835,7 @@ public partial record UnityWatchTest(
         if (host == null) throw new ArgumentNullException(nameof(host));
         var cmd = host.CreateCommandLine(ExecutablePath)
             .AddNotEmptyArgs("watch", "test");
+        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
         cmd = cmd.AddArgs(Ignore.ToArgs("--ignore", ""));
         cmd = cmd.AddArgs(Mode.ToArgs("--mode", ""));
         cmd = cmd.AddArgs(Filter.ToArgs("--filter", ""));
@@ -20845,7 +20846,6 @@ public partial record UnityWatchTest(
         cmd = cmd.AddBooleanArgs(
             ("--allow-install", AllowInstall)
         );
-        cmd = cmd.AddNotEmptyArgs(Project.ToArg());
 
         return cmd
             .WithShortName(ToString())

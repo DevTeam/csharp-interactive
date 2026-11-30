@@ -11,9 +11,13 @@ using System.Diagnostics.CodeAnalysis;
 public class GhScenario(ITestOutputHelper output) : BaseScenario(output)
 {
     [SuppressMessage("Usage", "xUnit1004:Test methods should not be skipped")]
-    [Fact(Skip = "")]
+    [SkippableFact]
     public void Run()
     {
+        // The scenario queries the GitHub API on behalf of the user, so the CLI must be authenticated
+        Skip.IfNot(HasExecutable("gh"));
+        Skip.If(IsGhUnauthenticated());
+
         // $visible=true
         // $tag=09 GitHub CLI
         // $priority=01
@@ -38,4 +42,9 @@ public class GhScenario(ITestOutputHelper output) : BaseScenario(output)
             .Run().EnsureSuccess();
         // }
     }
+
+    private bool IsGhUnauthenticated() =>
+        new GhAuthStatus()
+            .Run()
+            .ExitCode != 0;
 }

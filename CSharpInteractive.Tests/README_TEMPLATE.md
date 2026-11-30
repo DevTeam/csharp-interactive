@@ -1549,6 +1549,8 @@ new UnityInstall()
     .WithModule("android", "webgl")
     .Run().EnsureSuccess();
 
+Info("The editor is installed with the required modules");
+
 // Builds the project for the Windows standalone target
 new UnityBuild()
     .WithProject(".")

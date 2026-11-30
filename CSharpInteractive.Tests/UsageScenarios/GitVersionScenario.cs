@@ -11,9 +11,36 @@ using System.Diagnostics.CodeAnalysis;
 public class GitVersionScenario(ITestOutputHelper output) : BaseScenario(output)
 {
     [SuppressMessage("Usage", "xUnit1004:Test methods should not be skipped")]
-    [Fact(Skip = "")]
+    [SkippableFact]
     public void Run()
     {
+        Skip.IfNot(HasExecutable("git"));
+
+        // The scenario reads the current branch, so it needs a repository with a commit,
+        // because the scenario runs in an empty temporary directory
+        new GitInit()
+            .WithInitialBranch("main")
+            .Run().EnsureSuccess();
+
+        new GitConfig()
+            .WithName("user.name")
+            .WithValue("John Doe")
+            .Run().EnsureSuccess();
+
+        new GitConfig()
+            .WithName("user.email")
+            .WithValue("john.doe@example.com")
+            .Run().EnsureSuccess();
+
+        File.WriteAllText("README.md", "# Sample");
+        new GitAdd()
+            .WithAll(true)
+            .Run().EnsureSuccess();
+
+        new GitCommit()
+            .WithMessages("Initial commit")
+            .Run().EnsureSuccess();
+
         // $visible=true
         // $tag=08 Git CLI
         // $priority=02
