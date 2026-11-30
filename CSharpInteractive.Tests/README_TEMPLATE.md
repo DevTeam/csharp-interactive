@@ -125,6 +125,16 @@
   - [Running the Cake build script with the targets and the script arguments](#running-the-cake-build-script-with-the-targets-and-the-script-arguments)
 - Paket CLI
   - [Creating the dependency file and checking the installed Paket version](#creating-the-dependency-file-and-checking-the-installed-paket-version)
+- Node.js CLI
+  - [Running the Node.js runtime and managing the packages with npm](#running-the-node.js-runtime-and-managing-the-packages-with-npm)
+- Go CLI
+  - [Printing the Go version, the build environment and the module information](#printing-the-go-version,-the-build-environment-and-the-module-information)
+- Rust CLI
+  - [Printing the Rust toolchain versions and analysing a crate with cargo and rustc](#printing-the-rust-toolchain-versions-and-analysing-a-crate-with-cargo-and-rustc)
+- GitLab CLI
+  - [Checking the GitLab CLI state and requesting the GitLab API](#checking-the-gitlab-cli-state-and-requesting-the-gitlab-api)
+- Jenkins CLI
+  - [Running the Jenkins built-in CLI commands](#running-the-jenkins-built-in-cli-commands)
 - TeamCity API
   - [TeamCity integration via service messages](#teamcity-integration-via-service-messages)
 
@@ -1803,6 +1813,158 @@ new PaketCustom("--version")
     .Run(o => version = o.Line.Trim())
     .EnsureSuccess();
 Info($"The Paket version is {version}");
+```
+
+## Node.js CLI
+
+### Running the Node.js runtime and managing the packages with npm
+
+``` CSharp
+using HostApi;
+
+// Prints the installed Node.js version
+new Node("--version")
+    .Run().EnsureSuccess();
+
+// Prints the installed npm version
+new Npm("--version")
+    .Run().EnsureSuccess();
+
+// Prints the configured npm registry: the subcommand and its arguments follow the options
+new NpmConfig("get", "registry")
+    .Run().EnsureSuccess();
+
+// Any Node.js command that has no typed command line runs through NodeCustom,
+// for example the code passed as a string
+var greeting = "";
+new NodeCustom("-e", "console.log('Hello from Node.js')")
+    .Run(o => greeting = o.Line.Trim())
+    .EnsureSuccess();
+Info(greeting);
+```
+
+## Go CLI
+
+### Printing the Go version, the build environment and the module information
+
+``` CSharp
+using HostApi;
+
+// Prints the installed Go version
+new GoVersion()
+    .Run().EnsureSuccess();
+
+// Prints the Go build environment
+new GoEnv()
+    .WithJson(true)
+    .Run().EnsureSuccess();
+
+// Lists the modules of the current module and of the module cache
+new GoList()
+    .WithModules(true)
+    .Run().EnsureSuccess();
+
+// Any Go command that has no typed command line runs through GoCustom,
+// for example the environment variable query
+new GoCustom("env", "GOROOT")
+    .Run().EnsureSuccess();
+```
+
+## Rust CLI
+
+### Printing the Rust toolchain versions and analysing a crate with cargo and rustc
+
+``` CSharp
+using HostApi;
+
+// Prints the installed cargo version
+new CargoVersion()
+    .Run().EnsureSuccess();
+
+// Prints the installed rustc version with the host triple
+new Rustc()
+    .WithVersion(true)
+    .WithVerbose(true)
+    .Run().EnsureSuccess();
+
+// Creates the minimal crate to analyse
+Directory.CreateDirectory("src");
+File.WriteAllText(
+    "Cargo.toml",
+    """
+    [package]
+    name = "example"
+    version = "0.1.0"
+    edition = "2021"
+    """);
+File.WriteAllText(
+    "src/main.rs",
+    """
+    fn main() {
+        println!("Hello from Rust");
+    }
+    """);
+
+// Displays the dependency tree of the crate
+new CargoTree()
+    .Run().EnsureSuccess();
+
+// Any cargo command that has no typed command line runs through CargoCustom
+new CargoCustom("metadata", "--no-deps", "--format-version", "1")
+    .Run().EnsureSuccess();
+
+// Any rustc argument that has no typed command line runs through RustcCustom
+new RustcCustom("--version", "--verbose")
+    .Run().EnsureSuccess();
+```
+
+## GitLab CLI
+
+### Checking the GitLab CLI state and requesting the GitLab API
+
+``` CSharp
+using HostApi;
+
+// Prints the installed and the latest version of the GitLab CLI
+new GitLabVersion()
+    .Run().EnsureSuccess();
+
+// Requests a GitLab API endpoint and prints the response as JSON
+var project = "";
+new GitLabApi("projects/gitlab-org%2Fcli")
+    .WithOutput("json")
+    .Run(o => project = o.Line.Trim())
+    .EnsureSuccess();
+Info(project);
+
+// Any glab command that has no typed command line runs through GitLabCustom
+new GitLabCustom("config", "get", "host")
+    .Run().EnsureSuccess();
+```
+
+## Jenkins CLI
+
+### Running the Jenkins built-in CLI commands
+
+``` CSharp
+using HostApi;
+
+// Prints the version of the controller
+new JenkinsVersion()
+    .Run().EnsureSuccess();
+
+// Lists the built-in commands of the controller
+new JenkinsHelp()
+    .Run().EnsureSuccess();
+
+// Describes the build command
+new JenkinsHelp("build")
+    .Run().EnsureSuccess();
+
+// Any command and any global option that has no typed command line runs through JenkinsCustom,
+// for example the server URL, which precedes the command name
+new JenkinsCustom("-s", url!, "who-am-i")
+    .Run().EnsureSuccess();
 ```
 
 ## TeamCity API

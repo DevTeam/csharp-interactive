@@ -1,0 +1,1811 @@
+﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Rust;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCargoRef(string command) =>
+        $"<br/><a href=\"https://doc.rust-lang.org/cargo/commands/cargo{command}.html\">cargo {command} reference</a><br/>";
+
+    string CreateRustcRef() =>
+        "<br/><a href=\"https://doc.rust-lang.org/rustc/command-line-arguments.html\">rustc command line arguments</a><br/>";
+
+    const string varString = "string";
+    const string varBool = "bool?";
+    const string varStrCollection = "IEnumerable<string>";
+
+    // The cargo options accepted before the command word, so they are shared by every command and emitted first.
+    var cargoQuietArg = new Arg("Quiet", "--quiet", varBool, "") { IsGlobal = true };
+    var cargoColorArg = new Arg("Color", "--color", varString, "") { IsGlobal = true };
+    var cargoConfigArg = new Arg("Config", "--config", varString, "") { IsGlobal = true };
+    var cargoHelpArg = new Arg("Help", "--help", varBool, "") { IsGlobal = true };
+    var cargoLockedArg = new Arg("Locked", "--locked", varBool, "") { IsGlobal = true };
+    var cargoOfflineArg = new Arg("Offline", "--offline", varBool, "") { IsGlobal = true };
+    var cargoFrozenArg = new Arg("Frozen", "--frozen", varBool, "") { IsGlobal = true };
+    var cargoVersionArg = new Arg("Version", "--version", varBool, "Specify a version to install") { IsGlobal = true };
+    var cargoListArg = new Arg("List", "--list", varBool, "List all installed packages and their versions") { IsGlobal = true };
+
+    var cargoNoDefaultFeaturesArg = new Arg("NoDefaultFeatures", "--no-default-features", varBool, "");
+    var cargoDefaultFeaturesArg = new Arg("DefaultFeatures", "--default-features", varBool, "");
+    var cargoFeaturesArg = new Arg("Features", "--features", varString, "");
+    var cargoOptionalArg = new Arg("Optional", "--optional", varBool, "");
+    var cargoNoOptionalArg = new Arg("NoOptional", "--no-optional", varBool, "");
+    var cargoPublicArg = new Arg("Public", "--public", varBool, "");
+    var cargoNoPublicArg = new Arg("NoPublic", "--no-public", varBool, "");
+    var cargoRenameArg = new Arg("Rename", "--rename", varString, "");
+    var cargoDryRunArg = new Arg("DryRun", "--dry-run", varBool, "");
+    var cargoManifestPathArg = new Arg("ManifestPath", "--manifest-path", varString, "");
+    var cargoIgnoreRustVersionArg = new Arg("IgnoreRustVersion", "--ignore-rust-version", varBool, "");
+    var cargoPackageArg = new Arg("Package", "--package", varString, "");
+    var cargoPathArg = new Arg("Path", "--path", varString, "");
+    var cargoBaseArg = new Arg("Base", "--base", varString, "");
+    var cargoGitArg = new Arg("Git", "--git", varString, "");
+    var cargoBranchArg = new Arg("Branch", "--branch", varString, "");
+    var cargoTagArg = new Arg("Tag", "--tag", varString, "");
+    var cargoRevArg = new Arg("Rev", "--rev", varString, "");
+    var cargoRegistryArg = new Arg("Registry", "--registry", varString, "");
+    var cargoDevArg = new Arg("Dev", "--dev", varBool, "");
+    var cargoBuildArg = new Arg("Build", "--build", varBool, "");
+    var cargoTargetArg = new Arg("Target", "--target", varString, "");
+    var cargoNoRunArg = new Arg("NoRun", "--no-run", varBool, "Compile, but don't run benchmarks");
+    var cargoNoFailFastArg = new Arg("NoFailFast", "--no-fail-fast", varBool, "Run all benchmarks regardless of failure");
+    var cargoMessageFormatArg = new Arg("MessageFormat", "--message-format", varString, "Error format [possible values: human, short, json, json-diagnostic-short, json-diagnostic-rendered-ansi, json-render-diagnostics]");
+    var cargoWorkspaceArg = new Arg("Workspace", "--workspace", varBool, "Benchmark all packages in the workspace");
+    var cargoExcludeArg = new Arg("Exclude", "--exclude", varString, "Exclude packages from the benchmark");
+    var cargoAllArg = new Arg("All", "--all", varBool, "Alias for --workspace (deprecated)");
+    var cargoLibArg = new Arg("Lib", "--lib", varBool, "Benchmark only this package's library");
+    var cargoBinsArg = new Arg("Bins", "--bins", varBool, "Benchmark all binaries");
+    var cargoBinArg = new Arg("Bin", "--bin", varString, "Benchmark only the specified binary");
+    var cargoExamplesArg = new Arg("Examples", "--examples", varBool, "Benchmark all examples");
+    var cargoExampleArg = new Arg("Example", "--example", varString, "Benchmark only the specified example");
+    var cargoTestsArg = new Arg("Tests", "--tests", varBool, "Benchmark all targets that have `test = true` set");
+    var cargoTestArg = new Arg("Test", "--test", varString, "Benchmark only the specified test target");
+    var cargoBenchesArg = new Arg("Benches", "--benches", varBool, "Benchmark all targets that have `bench = true` set");
+    var cargoBenchArg = new Arg("Bench", "--bench", varString, "Benchmark only the specified bench target");
+    var cargoAllTargetsArg = new Arg("AllTargets", "--all-targets", varBool, "Benchmark all targets");
+    var cargoAllFeaturesArg = new Arg("AllFeatures", "--all-features", varBool, "Activate all available features");
+    var cargoJobsArg = new Arg("Jobs", "--jobs", varString, "Number of parallel jobs, defaults to # of CPUs.");
+    var cargoProfileArg = new Arg("Profile", "--profile", varString, "Build artifacts with the specified profile");
+    var cargoTargetDirArg = new Arg("TargetDir", "--target-dir", varString, "Directory for all generated artifacts");
+    var cargoUnitGraphArg = new Arg("UnitGraph", "--unit-graph", varBool, "Output build graph in JSON (unstable)");
+    var cargoTimingsArg = new Arg("Timings", "--timings", varBool, "Output a build timing report at the end of the build");
+    var cargoFutureIncompatReportArg = new Arg("FutureIncompatReport", "--future-incompat-report", varBool, "Outputs a future incompatibility report at the end of the build");
+    var cargoReleaseArg = new Arg("Release", "--release", varBool, "Build artifacts in release mode, with optimizations");
+    var cargoKeepGoingArg = new Arg("KeepGoing", "--keep-going", varBool, "Do not abort the build as soon as there is an error");
+    var cargoArtifactDirArg = new Arg("ArtifactDir", "--artifact-dir", varString, "Copy final artifacts to this directory (unstable)");
+    var cargoDocArg = new Arg("Doc", "--doc", varBool, "Clean only the documentation directory");
+    var cargoOpenArg = new Arg("Open", "--open", varBool, "Opens the docs in a browser after the operation");
+    var cargoNoDepsArg = new Arg("NoDeps", "--no-deps", varBool, "Don't build documentation for dependencies");
+    var cargoDocumentPrivateItemsArg = new Arg("DocumentPrivateItems", "--document-private-items", varBool, "Document private items");
+    var cargoOutputFormatArg = new Arg("OutputFormat", "--output-format", varString, "The output type to write (unstable) [possible values: html, json]");
+    var cargoEditionArg = new Arg("Edition", "--edition", varBool, "Fix in preparation for the next edition");
+    var cargoEditionIdiomsArg = new Arg("EditionIdioms", "--edition-idioms", varBool, "Fix warnings to migrate to the idioms of an edition");
+    var cargoBrokenCodeArg = new Arg("BrokenCode", "--broken-code", varBool, "Fix code even if it already has compiler errors");
+    var cargoAllowNoVcsArg = new Arg("AllowNoVcs", "--allow-no-vcs", varBool, "Fix code even if a VCS was not detected");
+    var cargoAllowDirtyArg = new Arg("AllowDirty", "--allow-dirty", varBool, "Fix code even if the working directory is dirty or has staged changes");
+    var cargoAllowStagedArg = new Arg("AllowStaged", "--allow-staged", varBool, "Fix code even if the working directory has staged changes");
+    var cargoIndexArg = new Arg("Index", "--index", varString, "Registry index URL to search packages in");
+    var cargoVcsArg = new Arg("Vcs", "--vcs", varString, "Initialize a new repository for the given version control system, overriding a global configuration. [possible values: git, hg, pijul, fossil, none]");
+    var cargoNameArg = new Arg("Name", "--name", varString, "Set the resulting package name, defaults to the directory name");
+    var cargoRootArg = new Arg("Root", "--root", varString, "Directory to install packages into");
+    var cargoForceArg = new Arg("Force", "--force", varBool, "Force overwriting existing crates or binaries");
+    var cargoNoTrackArg = new Arg("NoTrack", "--no-track", varBool, "Do not save tracking information");
+    var cargoDebugArg = new Arg("Debug", "--debug", varBool, "Build in debug mode instead of release mode");
+    var cargoFilterPlatformArg = new Arg("FilterPlatform", "--filter-platform", varString, "Only include resolve dependencies matching the given target tuple");
+    var cargoFormatVersionArg = new Arg("FormatVersion", "--format-version", varString, "Format version [possible values: 1]");
+    var cargoAddArg = new Arg("Add", "--add", varString, "Name of a user or team to invite as an owner");
+    var cargoRemoveArg = new Arg("Remove", "--remove", varString, "Name of a user or team to remove as an owner");
+    var cargoTokenArg = new Arg("Token", "--token", varString, "API token to use when authenticating");
+    var cargoNoVerifyArg = new Arg("NoVerify", "--no-verify", varBool, "Don't verify the contents by building them");
+    var cargoNoMetadataArg = new Arg("NoMetadata", "--no-metadata", varBool, "Ignore warnings about a lack of human-usable metadata");
+    var cargoExcludeLockfileArg = new Arg("ExcludeLockfile", "--exclude-lockfile", varBool, "Don't include the lock file when packaging");
+    var cargoPrintArg = new Arg("Print", "--print", varString, "Output compiler information without compiling");
+    var cargoCrateTypeArg = new Arg("CrateType", "--crate-type", varString, "Comma separated list of types of crates for the compiler to emit");
+    var cargoLimitArg = new Arg("Limit", "--limit", varString, "Limit the number of results (default: 10, max: 100)");
+    var cargoEdgesArg = new Arg("Edges", "--edges", varString, "The kinds of dependencies to display [possible values: all, normal, build, dev, features, public, no-normal, no-build, no-dev, no-proc-macro]");
+    var cargoInvertArg = new Arg("Invert", "--invert", varString, "Invert the tree direction and focus on the given package");
+    var cargoPruneArg = new Arg("Prune", "--prune", varString, "Prune the given package from the display of the dependency tree");
+    var cargoDepthArg = new Arg("Depth", "--depth", varString, "Maximum display depth of the dependency tree");
+    var cargoPrefixArg = new Arg("Prefix", "--prefix", varString, "Change the prefix (indentation) of how each entry is displayed [default: indent] [possible values: depth, indent, none]");
+    var cargoNoDedupeArg = new Arg("NoDedupe", "--no-dedupe", varBool, "Do not de-duplicate (repeats all shared dependencies)");
+    var cargoDuplicatesArg = new Arg("Duplicates", "--duplicates", varBool, "Show only dependencies which come in multiple versions (implies -i)");
+    var cargoCharsetArg = new Arg("Charset", "--charset", varString, "Character set to use in output [possible values: utf8, ascii]");
+    var cargoFormatArg = new Arg("Format", "--format", varString, "Format string used for printing dependencies [default: {p}]");
+    var cargoRecursiveArg = new Arg("Recursive", "--recursive", varBool, "Force updating all dependencies of [SPEC]... as well");
+    var cargoPreciseArg = new Arg("Precise", "--precise", varString, "Update [SPEC] to exactly PRECISE");
+    var cargoNoDeleteArg = new Arg("NoDelete", "--no-delete", varBool, "Don't delete older crates in the vendor directory");
+    var cargoSyncArg = new Arg("Sync", "--sync", varString, "Additional `Cargo.toml` to sync and vendor");
+    var cargoRespectSourceConfigArg = new Arg("RespectSourceConfig", "--respect-source-config", varBool, "Respect `[source]` config in `.cargo/config`");
+    var cargoVersionedDirsArg = new Arg("VersionedDirs", "--versioned-dirs", varBool, "Always include version in subdir name");
+    var cargoUndoArg = new Arg("Undo", "--undo", varBool, "Undo a yank, putting a version back into the index");
+
+    // The rustc options taken from the output of <c>rustc --help -v</c>.
+    var rustcHelpArg = new Arg("Help", "-h", varBool, "Display this message");
+    var rustcCfgArg = new Arg("Cfg", "--cfg", varString, "Configure the compilation environment. SPEC supports the syntax `&lt;NAME&gt;[='&lt;VALUE&gt;']`.");
+    var rustcCheckCfgArg = new Arg("CheckCfg", "--check-cfg", varString, "Provide list of expected cfgs for checking");
+    var rustcLArg = new Arg("L", "-L", varString, "Add a directory to the library search path. The optional KIND can be one of &lt;dependency|crate|native|framework|all&gt; (default: all). Link the generated crate(s) to the specified native library NAME. The optional KIND can be one of &lt;static|framework|dylib&gt; (default: dylib). Optional comma separated MODIFIERS &lt;bundle|verbatim|whole-archive|as-needed&gt; may be specified each with a prefix of either '+' to enable or '-' to disable.");
+    var rustcCrateTypeArg = new Arg("CrateType", "--crate-type", varString, "Comma separated list of types of crates for the compiler to emit");
+    var rustcCrateNameArg = new Arg("CrateName", "--crate-name", varString, "Specify the name of the crate being built");
+    var rustcEditionArg = new Arg("Edition", "--edition", varString, "Specify which edition of the compiler to use when compiling code. The default is 2015 and the latest stable edition is 2024.");
+    var rustcEmitArg = new Arg("Emit", "--emit", varString, "Comma separated list of types of output for the compiler to emit. Each TYPE has the default FILE name:");
+    var rustcPrintArg = new Arg("Print", "--print", varString, "Compiler information to print on stdout (or to a file) INFO may be one of &lt;all-target-specs-json|backend-has-mnemonic|backend-has-zstd|calling-conventions|cfg|check-cfg|code-models|crate-name|crate-root-lint-levels|deployment-target|file-names|host-tuple|link-args|native-static-libs|relocation-models|split-debuginfo|stack-protector-strategies|supported-crate-types|sysroot|target-cpus|target-features|target-libdir|target-list|target-spec-json|target-spec-json-schema|tls-models|wasm-proc-macro-tuple&gt;.");
+    var rustcGArg = new Arg("G", "-g", varBool, "Equivalent to -C debuginfo=2");
+    var rustcOArg = new Arg("O", "-O", varBool, "Equivalent to -C opt-level=3");
+    var rustcTestArg = new Arg("Test", "--test", varBool, "Build a test harness");
+    var rustcTargetArg = new Arg("Target", "--target", varString, "Target tuple for which the code is compiled");
+    var rustcAllowArg = new Arg("Allow", "-A", varString, "Set lint allowed");
+    var rustcWarnArg = new Arg("Warn", "-W", varString, "Set lint warnings");
+    var rustcForceWarnArg = new Arg("ForceWarn", "--force-warn", varString, "Set lint force-warn");
+    var rustcDenyArg = new Arg("Deny", "-D", varString, "Set lint denied");
+    var rustcCapLintsArg = new Arg("CapLints", "--cap-lints", varString, "Set the most restrictive lint level. More restrictive lints are capped at this level");
+    var rustcCodegenArg = new Arg("Codegen", "-C", varString, "Set a codegen option");
+    var rustcVersionArg = new Arg("Version", "-V", varBool, "Print version info and exit");
+    var rustcVerboseArg = new Arg("Verbose", "-v", varBool, "Use verbose output");
+    var rustcExternArg = new Arg("Extern", "--extern", varString, "Specify where an external rust library is located");
+    var rustcSysrootArg = new Arg("Sysroot", "--sysroot", varString, "Override the system root");
+    var rustcErrorFormatArg = new Arg("ErrorFormat", "--error-format", varString, "How errors and other messages are produced");
+    var rustcColorArg = new Arg("Color", "--color", varString, "Configure coloring of output:");
+    var rustcDiagnosticWidthArg = new Arg("DiagnosticWidth", "--diagnostic-width", varString, "Inform rustc of the width of the output so that diagnostics can be truncated to fit");
+    var rustcRemapPathPrefixArg = new Arg("RemapPathPrefix", "--remap-path-prefix", varString, "Remap source names in all output (compiler messages and output files)");
+    var rustcRemapPathScopeArg = new Arg("RemapPathScope", "--remap-path-scope", varString, "Defines which scopes of paths should be remapped by `--remap-path-prefix`");
+
+    var commands = new Command[]
+    {
+        new(
+            "Cargo",
+            "Run any cargo command.",
+            [
+                paraStart,
+                "The <c>cargo</c> command is the Rust package manager. The command and its arguments are passed in <c>Args</c>, so any cargo command that has no typed command line, for example <c>new Cargo(\"metadata\", \"--format-version\", \"1\")</c>, runs through this command line.",
+                paraFinish,
+                CreateCargoRef(string.Empty)
+            ],
+            "cargo",
+            [],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoAdd",
+            "Add dependencies to a Cargo.toml manifest file",
+            [
+                paraStart,
+                "Add dependencies to a Cargo.toml manifest file",
+                paraFinish,
+                "Usage: cargo add [OPTIONS] &lt;DEP&gt;[@&lt;VERSION&gt;] ...",
+                CreateCargoRef("add")
+            ],
+            "cargo",
+            ["add"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoNoDefaultFeaturesArg,
+                cargoDefaultFeaturesArg,
+                cargoFeaturesArg,
+                cargoOptionalArg,
+                cargoNoOptionalArg,
+                cargoPublicArg,
+                cargoNoPublicArg,
+                cargoRenameArg,
+                cargoDryRunArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                cargoPackageArg,
+                cargoPathArg,
+                cargoBaseArg,
+                cargoGitArg,
+                cargoBranchArg,
+                cargoTagArg,
+                cargoRevArg,
+                cargoRegistryArg,
+                cargoDevArg,
+                cargoBuildArg,
+                cargoTargetArg,
+                new Arg("Dependencies", "", varStrCollection, "The dependencies to add, in the &lt;c&gt;DEP[@VERSION]&lt;/c&gt; form.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoBench",
+            "Execute all benchmarks of a local package",
+            [
+                paraStart,
+                "Execute all benchmarks of a local package",
+                paraFinish,
+                "Usage: cargo bench [OPTIONS] [BENCHNAME] [-- [ARGS]...]",
+                CreateCargoRef("bench")
+            ],
+            "cargo",
+            ["bench"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoNoRunArg,
+                cargoNoFailFastArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("BenchName", "", varString, "Runs only the benchmarks whose names contain this string.") { IsProject = true },
+                new Arg("BenchmarkArguments", "", varStrCollection, "The arguments passed to the benchmark harness after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (BenchmarkArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(BenchmarkArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoBuild",
+            "Compile a local package and all of its dependencies",
+            [
+                paraStart,
+                "Compile a local package and all of its dependencies",
+                paraFinish,
+                "Usage: cargo build [OPTIONS]",
+                CreateCargoRef("build")
+            ],
+            "cargo",
+            ["build"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoFutureIncompatReportArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoArtifactDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg
+            }
+        ),
+        new(
+            "CargoCheck",
+            "Check a local package and all of its dependencies for errors",
+            [
+                paraStart,
+                "Check a local package and all of its dependencies for errors",
+                paraFinish,
+                "Usage: cargo check [OPTIONS]",
+                CreateCargoRef("check")
+            ],
+            "cargo",
+            ["check"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoFutureIncompatReportArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg
+            }
+        ),
+        new(
+            "CargoClean",
+            "Remove artifacts that cargo has generated in the past",
+            [
+                paraStart,
+                "Remove artifacts that cargo has generated in the past",
+                paraFinish,
+                "Usage: cargo clean [OPTIONS]",
+                CreateCargoRef("clean")
+            ],
+            "cargo",
+            ["clean"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoDocArg,
+                cargoDryRunArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoConfig",
+            "Inspect configuration values",
+            [
+                paraStart,
+                "Inspect configuration values",
+                paraFinish,
+                "Usage: cargo config [OPTIONS] &lt;COMMAND&gt;",
+                CreateCargoRef("config")
+            ],
+            "cargo",
+            ["config"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                new Arg("Subcommand", "", varString, "The config subcommand, for example &lt;c&gt;get&lt;/c&gt;, &lt;c&gt;set&lt;/c&gt;, &lt;c&gt;list&lt;/c&gt; or &lt;c&gt;unset&lt;/c&gt;.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoDoc",
+            "Build a package's documentation",
+            [
+                paraStart,
+                "Build a package's documentation",
+                paraFinish,
+                "Usage: cargo doc [OPTIONS]",
+                CreateCargoRef("doc")
+            ],
+            "cargo",
+            ["doc"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoOpenArg,
+                cargoNoDepsArg,
+                cargoDocumentPrivateItemsArg,
+                cargoOutputFormatArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg
+            }
+        ),
+        new(
+            "CargoFetch",
+            "Fetch dependencies of a package from the network",
+            [
+                paraStart,
+                "Fetch dependencies of a package from the network",
+                paraFinish,
+                "Usage: cargo fetch [OPTIONS]",
+                CreateCargoRef("fetch")
+            ],
+            "cargo",
+            ["fetch"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoTargetArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoFix",
+            "Automatically fix lint warnings reported by rustc",
+            [
+                paraStart,
+                "Automatically fix lint warnings reported by rustc",
+                paraFinish,
+                "Usage: cargo fix [OPTIONS]",
+                CreateCargoRef("fix")
+            ],
+            "cargo",
+            ["fix"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoEditionArg,
+                cargoEditionIdiomsArg,
+                cargoBrokenCodeArg,
+                cargoAllowNoVcsArg,
+                cargoAllowDirtyArg,
+                cargoAllowStagedArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg
+            }
+        ),
+        new(
+            "CargoGenerateLockfile",
+            "Generate the lockfile for a package",
+            [
+                paraStart,
+                "Generate the lockfile for a package",
+                paraFinish,
+                "Usage: cargo generate-lockfile [OPTIONS]",
+                CreateCargoRef("generate-lockfile")
+            ],
+            "cargo",
+            ["generate-lockfile"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg
+            }
+        ),
+        new(
+            "CargoInfo",
+            "Display information about a package",
+            [
+                paraStart,
+                "Display information about a package",
+                paraFinish,
+                "Usage: cargo info [OPTIONS] &lt;SPEC&gt;",
+                CreateCargoRef("info")
+            ],
+            "cargo",
+            ["info"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                new Arg("Spec", "", varString, "The package specification, for example &lt;c&gt;serde&lt;/c&gt; or &lt;c&gt;serde@1.0.0&lt;/c&gt;.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoInit",
+            "Create a new cargo package in an existing directory",
+            [
+                paraStart,
+                "Create a new cargo package in an existing directory",
+                paraFinish,
+                "Usage: cargo init [OPTIONS] [PATH]",
+                CreateCargoRef("init")
+            ],
+            "cargo",
+            ["init"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoVcsArg,
+                cargoBinArg,
+                cargoLibArg,
+                cargoEditionArg,
+                cargoNameArg,
+                cargoRegistryArg,
+                new Arg("Path", "", varString, "The directory of the new package.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoInstall",
+            "Install a Rust binary",
+            [
+                paraStart,
+                "Install a Rust binary",
+                paraFinish,
+                "Usage: cargo install [OPTIONS] [CRATE[@&lt;VER&gt;]]...",
+                CreateCargoRef("install")
+            ],
+            "cargo",
+            ["install"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                cargoGitArg,
+                cargoBranchArg,
+                cargoTagArg,
+                cargoRevArg,
+                cargoPathArg,
+                cargoRootArg,
+                cargoForceArg,
+                cargoDryRunArg,
+                cargoNoTrackArg,
+                cargoMessageFormatArg,
+                cargoIgnoreRustVersionArg,
+                cargoBinArg,
+                cargoBinsArg,
+                cargoExampleArg,
+                cargoExamplesArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoDebugArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoTimingsArg,
+                new Arg("Crates", "", varStrCollection, "The crates to install, in the &lt;c&gt;CRATE[@VER]&lt;/c&gt; form, or the path of a crate directory.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoLocateProject",
+            "Print a JSON representation of a Cargo.toml file's location",
+            [
+                paraStart,
+                "Print a JSON representation of a Cargo.toml file's location",
+                paraFinish,
+                "Usage: cargo locate-project [OPTIONS]",
+                CreateCargoRef("locate-project")
+            ],
+            "cargo",
+            ["locate-project"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoWorkspaceArg,
+                cargoMessageFormatArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoLogin",
+            "Log in to a registry.",
+            [
+                paraStart,
+                "Log in to a registry.",
+                paraFinish,
+                "Usage: cargo login [OPTIONS] [-- [args]...]",
+                CreateCargoRef("login")
+            ],
+            "cargo",
+            ["login"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoRegistryArg,
+                new Arg("TokenArguments", "", varStrCollection, "The arguments passed to the credential provider after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (TokenArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(TokenArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoLogout",
+            "Remove an API token from the registry locally",
+            [
+                paraStart,
+                "Remove an API token from the registry locally",
+                paraFinish,
+                "Usage: cargo logout [OPTIONS]",
+                CreateCargoRef("logout")
+            ],
+            "cargo",
+            ["logout"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoRegistryArg
+            }
+        ),
+        new(
+            "CargoMetadata",
+            "Output the resolved dependencies of a package, the concrete used versions including overrides, in",
+            [
+                paraStart,
+                "Output the resolved dependencies of a package, the concrete used versions including overrides, in",
+                paraFinish,
+                "Usage: cargo metadata [OPTIONS]",
+                CreateCargoRef("metadata")
+            ],
+            "cargo",
+            ["metadata"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoFilterPlatformArg,
+                cargoNoDepsArg,
+                cargoFormatVersionArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoNew",
+            "Create a new cargo package at &lt;path&gt;",
+            [
+                paraStart,
+                "Create a new cargo package at &lt;path&gt;",
+                paraFinish,
+                "Usage: cargo new [OPTIONS] &lt;PATH&gt;",
+                CreateCargoRef("new")
+            ],
+            "cargo",
+            ["new"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoVcsArg,
+                cargoBinArg,
+                cargoLibArg,
+                cargoEditionArg,
+                cargoNameArg,
+                cargoRegistryArg,
+                new Arg("Path", "", varString, "The directory of the new package.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoOwner",
+            "Manage the owners of a crate on the registry",
+            [
+                paraStart,
+                "Manage the owners of a crate on the registry",
+                paraFinish,
+                "Usage: cargo owner [OPTIONS] [CRATE]",
+                CreateCargoRef("owner")
+            ],
+            "cargo",
+            ["owner"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoAddArg,
+                cargoRemoveArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                cargoTokenArg,
+                new Arg("Crate", "", varString, "The crate to manage the owners of.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoPackage",
+            "Assemble the local package into a distributable tarball",
+            [
+                paraStart,
+                "Assemble the local package into a distributable tarball",
+                paraFinish,
+                "Usage: cargo package [OPTIONS]",
+                CreateCargoRef("package")
+            ],
+            "cargo",
+            ["package"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                cargoNoVerifyArg,
+                cargoNoMetadataArg,
+                cargoAllowDirtyArg,
+                cargoExcludeLockfileArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoPkgid",
+            "Print a fully qualified package specification",
+            [
+                paraStart,
+                "Print a fully qualified package specification",
+                paraFinish,
+                "Usage: cargo pkgid [OPTIONS] [SPEC]",
+                CreateCargoRef("pkgid")
+            ],
+            "cargo",
+            ["pkgid"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoPackageArg,
+                cargoManifestPathArg,
+                new Arg("Spec", "", varString, "The package specification to print.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoPublish",
+            "Upload a package to the registry",
+            [
+                paraStart,
+                "Upload a package to the registry",
+                paraFinish,
+                "Usage: cargo publish [OPTIONS]",
+                CreateCargoRef("publish")
+            ],
+            "cargo",
+            ["publish"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoDryRunArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                cargoNoVerifyArg,
+                cargoAllowDirtyArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoRemove",
+            "Remove dependencies from a Cargo.toml manifest file",
+            [
+                paraStart,
+                "Remove dependencies from a Cargo.toml manifest file",
+                paraFinish,
+                "Usage: cargo remove [OPTIONS] &lt;DEP_ID&gt;...",
+                CreateCargoRef("remove")
+            ],
+            "cargo",
+            ["remove"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoDryRunArg,
+                cargoDevArg,
+                cargoBuildArg,
+                cargoTargetArg,
+                cargoPackageArg,
+                cargoManifestPathArg,
+                new Arg("Dependencies", "", varStrCollection, "The dependencies to remove from the manifest.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoReport",
+            "Generate and display various kinds of reports",
+            [
+                paraStart,
+                "Generate and display various kinds of reports",
+                paraFinish,
+                "Usage: cargo report [OPTIONS] &lt;COMMAND&gt;",
+                CreateCargoRef("report")
+            ],
+            "cargo",
+            ["report"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                new Arg("Subcommand", "", varString, "The report subcommand: &lt;c&gt;future-incompatibilities&lt;/c&gt; or &lt;c&gt;timings&lt;/c&gt;.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoRun",
+            "Run a binary or example of the local package",
+            [
+                paraStart,
+                "Run a binary or example of the local package",
+                paraFinish,
+                "Usage: cargo run [OPTIONS] [ARGS]...",
+                CreateCargoRef("run")
+            ],
+            "cargo",
+            ["run"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoBinArg,
+                cargoExampleArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("ProgramArguments", "", varStrCollection, "The arguments passed to the program after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (ProgramArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(ProgramArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoRustc",
+            "Compile a package, and pass extra options to the compiler",
+            [
+                paraStart,
+                "Compile a package, and pass extra options to the compiler",
+                paraFinish,
+                "Usage: cargo rustc [OPTIONS] [ARGS]...",
+                CreateCargoRef("rustc")
+            ],
+            "cargo",
+            ["rustc"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoPrintArg,
+                cargoCrateTypeArg,
+                cargoFutureIncompatReportArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("CompilerArguments", "", varStrCollection, "The extra arguments passed to &lt;c&gt;rustc&lt;/c&gt; after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (CompilerArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(CompilerArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoRustdoc",
+            "Build a package's documentation, using specified custom flags.",
+            [
+                paraStart,
+                "Build a package's documentation, using specified custom flags.",
+                paraFinish,
+                "Usage: cargo rustdoc [OPTIONS] [ARGS]...",
+                CreateCargoRef("rustdoc")
+            ],
+            "cargo",
+            ["rustdoc"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoOpenArg,
+                cargoMessageFormatArg,
+                cargoOutputFormatArg,
+                cargoPackageArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoKeepGoingArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("RustdocArguments", "", varStrCollection, "The extra arguments passed to &lt;c&gt;rustdoc&lt;/c&gt; after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (RustdocArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(RustdocArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoSearch",
+            "Search packages in the registry. Default registry is crates.io",
+            [
+                paraStart,
+                "Search packages in the registry. Default registry is crates.io",
+                paraFinish,
+                "Usage: cargo search [OPTIONS] [QUERY]...",
+                CreateCargoRef("search")
+            ],
+            "cargo",
+            ["search"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoLimitArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                new Arg("Queries", "", varStrCollection, "The strings to search for among the crate names.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoTest",
+            "Execute all unit and integration tests and build examples of a local package",
+            [
+                paraStart,
+                "Execute all unit and integration tests and build examples of a local package",
+                paraFinish,
+                "Usage: cargo test [OPTIONS] [TESTNAME] [-- [ARGS]...]",
+                CreateCargoRef("test")
+            ],
+            "cargo",
+            ["test"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoNoRunArg,
+                cargoNoFailFastArg,
+                cargoFutureIncompatReportArg,
+                cargoMessageFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoAllArg,
+                cargoLibArg,
+                cargoBinsArg,
+                cargoBinArg,
+                cargoExamplesArg,
+                cargoExampleArg,
+                cargoTestsArg,
+                cargoTestArg,
+                cargoBenchesArg,
+                cargoBenchArg,
+                cargoAllTargetsArg,
+                cargoDocArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoJobsArg,
+                cargoReleaseArg,
+                cargoProfileArg,
+                cargoTargetArg,
+                cargoTargetDirArg,
+                cargoUnitGraphArg,
+                cargoTimingsArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("TestName", "", varString, "Runs only the tests whose names contain this string.") { IsProject = true },
+                new Arg("TestArguments", "", varStrCollection, "The arguments passed to the test harness after &lt;c&gt;--&lt;/c&gt;.") { IsProject = true, IsCollection = true, AddArgOverride = "if (TestArguments.Any())\n        {\n            cmd = cmd.AddNotEmptyArgs(\"--\").AddNotEmptyArgs(TestArguments.ToArray());\n        }" }
+            },
+            ArgsLast: true
+        ),
+        new(
+            "CargoTree",
+            "Display a tree visualization of a dependency graph",
+            [
+                paraStart,
+                "Display a tree visualization of a dependency graph",
+                paraFinish,
+                "Usage: cargo tree [OPTIONS]",
+                CreateCargoRef("tree")
+            ],
+            "cargo",
+            ["tree"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoEdgesArg,
+                cargoInvertArg,
+                cargoPruneArg,
+                cargoDepthArg,
+                cargoPrefixArg,
+                cargoNoDedupeArg,
+                cargoDuplicatesArg,
+                cargoCharsetArg,
+                cargoFormatArg,
+                cargoPackageArg,
+                cargoWorkspaceArg,
+                cargoExcludeArg,
+                cargoFeaturesArg,
+                cargoAllFeaturesArg,
+                cargoNoDefaultFeaturesArg,
+                cargoTargetArg,
+                cargoManifestPathArg
+            }
+        ),
+        new(
+            "CargoUninstall",
+            "Remove a Rust binary",
+            [
+                paraStart,
+                "Remove a Rust binary",
+                paraFinish,
+                "Usage: cargo uninstall [OPTIONS] [SPEC]...",
+                CreateCargoRef("uninstall")
+            ],
+            "cargo",
+            ["uninstall"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoRootArg,
+                cargoPackageArg,
+                cargoBinArg,
+                new Arg("Specs", "", varStrCollection, "The specifications of the binaries to uninstall.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoUpdate",
+            "Update dependencies as recorded in the local lock file",
+            [
+                paraStart,
+                "Update dependencies as recorded in the local lock file",
+                paraFinish,
+                "Usage: cargo update [OPTIONS] [SPEC]...",
+                CreateCargoRef("update")
+            ],
+            "cargo",
+            ["update"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoDryRunArg,
+                cargoRecursiveArg,
+                cargoPreciseArg,
+                cargoWorkspaceArg,
+                cargoManifestPathArg,
+                cargoIgnoreRustVersionArg,
+                new Arg("Specs", "", varStrCollection, "The specifications of the dependencies to update.") { IsProject = true, IsCollection = true }
+            }
+        ),
+        new(
+            "CargoVendor",
+            "Vendor all dependencies for a project locally",
+            [
+                paraStart,
+                "Vendor all dependencies for a project locally",
+                paraFinish,
+                "Usage: cargo vendor [OPTIONS] [path]",
+                CreateCargoRef("vendor")
+            ],
+            "cargo",
+            ["vendor"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoNoDeleteArg,
+                cargoSyncArg,
+                cargoRespectSourceConfigArg,
+                cargoVersionedDirsArg,
+                cargoManifestPathArg,
+                new Arg("Path", "", varString, "The directory the dependencies are vendored into.") { IsProject = true }
+            }
+        ),
+        new(
+            "CargoVersion",
+            "Show version information",
+            [
+                paraStart,
+                "Show version information",
+                paraFinish,
+                "Usage: cargo version [OPTIONS]",
+                CreateCargoRef("version")
+            ],
+            "cargo",
+            ["version"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg
+            }
+        ),
+        new(
+            "CargoYank",
+            "Remove a pushed crate from the index",
+            [
+                paraStart,
+                "Remove a pushed crate from the index",
+                paraFinish,
+                "Usage: cargo yank [OPTIONS] [CRATE]",
+                CreateCargoRef("yank")
+            ],
+            "cargo",
+            ["yank"],
+            new Arg[]
+            {
+                cargoQuietArg,
+                cargoColorArg,
+                cargoConfigArg,
+                cargoHelpArg,
+                cargoLockedArg,
+                cargoOfflineArg,
+                cargoFrozenArg,
+                cargoVersionArg,
+                cargoListArg,
+                cargoUndoArg,
+                cargoIndexArg,
+                cargoRegistryArg,
+                cargoTokenArg,
+                new Arg("Crate", "", varString, "The crate to yank or unyank.") { IsProject = true }
+            }
+        ),
+        new(
+            "Rustc",
+            "Compile a Rust crate with the rustc compiler.",
+            [
+                paraStart,
+                "The <c>rustc</c> command is the Rust compiler that cargo drives. It accepts the low-level options, including the codegen options after <c>-C</c>, the lint levels after <c>-W</c>, <c>-D</c>, <c>-F</c> and <c>-A</c>, and the metadata options. The source file is the positional argument.",
+                paraFinish,
+                CreateRustcRef()
+            ],
+            "rustc",
+            [],
+            new Arg[]
+            {
+                rustcHelpArg,
+                rustcCfgArg,
+                rustcCheckCfgArg,
+                rustcLArg,
+                rustcCrateTypeArg,
+                rustcCrateNameArg,
+                rustcEditionArg,
+                rustcEmitArg,
+                rustcPrintArg,
+                rustcGArg,
+                rustcOArg,
+                rustcTestArg,
+                rustcTargetArg,
+                rustcAllowArg,
+                rustcWarnArg,
+                rustcForceWarnArg,
+                rustcDenyArg,
+                rustcCapLintsArg,
+                rustcCodegenArg,
+                rustcVersionArg,
+                rustcVerboseArg,
+                rustcExternArg,
+                rustcSysrootArg,
+                rustcErrorFormatArg,
+                rustcColorArg,
+                rustcDiagnosticWidthArg,
+                rustcRemapPathPrefixArg,
+                rustcRemapPathScopeArg,
+                new Arg("Input", "", varString, "The source file to compile.") { IsProject = true },
+            }
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var argsLast = command.ArgsLast;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed <#= argsLast ? "after all the other arguments, so the arguments that are not modelled explicitly, such as the arguments of the program or of the tool, are passed to it" : "after the options and before the positional arguments, so the arguments that are not modelled explicitly can be passed here" #>.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath, "<#= command.Tool #>");
+<#
+        var globalBools = args.Where(i => i.IsGlobal && !i.IsCollection && i.Type.StartsWith("bool")).ToArray();
+        var globalValues = args.Where(i => i.IsGlobal && !i.IsCollection && !i.Type.StartsWith("bool") && !string.IsNullOrWhiteSpace(i.ArgName)).ToArray();
+        if (globalBools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < globalBools.Length; i++)
+            {
+#>
+            ("<#= globalBools[i].ArgName #>", <#= globalBools[i].PropertyName #>)<#= i < globalBools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        foreach (var arg in globalValues)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var collections = args.Where(i => !i.IsProject && !i.IsGlobal).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsProject && !i.IsGlobal).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsProject && !i.IsGlobal).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        if (!argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and precede the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (!string.IsNullOrWhiteSpace(arg.AddArgOverride))
+            {
+#>        <#= arg.AddArgOverride #>
+<#
+            }
+            else if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        if (argsLast)
+        {
+#>
+        // The unmodelled arguments follow all the other ones.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "<#= command.Tool #>" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsGlobal { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string AddArgOverride { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string Tool,
+        string[] CommandArgs,
+        Arg[] Args,
+        bool ArgsLast = false)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string Tool { get; } = Tool;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public bool ArgsLast { get; } = ArgsLast;
+    }
+#>

@@ -1,0 +1,20 @@
+using HostApi;
+
+// Prints the installed Go version
+new GoVersion()
+    .Run().EnsureSuccess();
+
+// Prints the Go build environment
+new GoEnv()
+    .WithJson(true)
+    .Run().EnsureSuccess();
+
+// Lists the modules of the current module and of the module cache
+new GoList()
+    .WithModules(true)
+    .Run().EnsureSuccess();
+
+// Any Go command that has no typed command line runs through GoCustom,
+// for example the environment variable query
+new GoCustom("env", "GOROOT")
+    .Run().EnsureSuccess();

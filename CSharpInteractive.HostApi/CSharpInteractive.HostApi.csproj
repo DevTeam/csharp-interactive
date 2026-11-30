@@ -125,6 +125,61 @@
             <DependentUpon>PythonCommands.tt</DependentUpon>
         </Compile>
 
+        <None Update="JenkinsCommands.tt">
+            <LastGenOutput>JenkinsCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="JenkinsCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>JenkinsCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="GitLabCommands.tt">
+            <LastGenOutput>GitLabCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="GitLabCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>GitLabCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="RustCommands.tt">
+            <LastGenOutput>RustCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="RustCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>RustCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="GoCommands.tt">
+            <LastGenOutput>GoCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="GoCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>GoCommands.tt</DependentUpon>
+        </Compile>
+
+        <None Update="NodeCommands.tt">
+            <LastGenOutput>NodeCommands.cs</LastGenOutput>
+            <Generator>TextTemplatingFileGenerator</Generator>
+        </None>
+
+        <Compile Update="NodeCommands.cs">
+            <AutoGen>True</AutoGen>
+            <DesignTime>True</DesignTime>
+            <DependentUpon>NodeCommands.tt</DependentUpon>
+        </Compile>
+
         <None Update="CMakeCommands.tt">
             <LastGenOutput>CMakeCommands.cs</LastGenOutput>
             <Generator>TextTemplatingFileGenerator</Generator>

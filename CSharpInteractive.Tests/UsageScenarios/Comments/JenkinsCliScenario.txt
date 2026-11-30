@@ -1,0 +1,18 @@
+using HostApi;
+
+// Prints the version of the controller
+new JenkinsVersion()
+    .Run().EnsureSuccess();
+
+// Lists the built-in commands of the controller
+new JenkinsHelp()
+    .Run().EnsureSuccess();
+
+// Describes the build command
+new JenkinsHelp("build")
+    .Run().EnsureSuccess();
+
+// Any command and any global option that has no typed command line runs through JenkinsCustom,
+// for example the server URL, which precedes the command name
+new JenkinsCustom("-s", url!, "who-am-i")
+    .Run().EnsureSuccess();

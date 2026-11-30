@@ -1,0 +1,17 @@
+using HostApi;
+
+// Prints the installed and the latest version of the GitLab CLI
+new GitLabVersion()
+    .Run().EnsureSuccess();
+
+// Requests a GitLab API endpoint and prints the response as JSON
+var project = "";
+new GitLabApi("projects/gitlab-org%2Fcli")
+    .WithOutput("json")
+    .Run(o => project = o.Line.Trim())
+    .EnsureSuccess();
+Info(project);
+
+// Any glab command that has no typed command line runs through GitLabCustom
+new GitLabCustom("config", "get", "host")
+    .Run().EnsureSuccess();

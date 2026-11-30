@@ -1,0 +1,958 @@
+﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Jenkins;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef(string command) =>
+        command.Length == 0
+            ? "<br/><a href=\"https://www.jenkins.io/doc/book/managing/cli/\">Jenkins CLI reference</a><br/>"
+            : $"<br/><a href=\"https://www.jenkins.io/doc/book/managing/cli/#built-in-cli-commands\">Jenkins CLI reference</a><br/>";
+
+    const string varString = "string";
+    const string varBool = "bool?";
+    const string varInt = "int?";
+    const string varStrCollection = "IEnumerable<string>";
+
+    var commands = new Command[]
+    {
+        new(
+            "Jenkins",
+            "Run any Jenkins CLI command.",
+            [
+                paraStart,
+                "The Jenkins CLI runs built-in commands on a Jenkins controller. The command and its arguments are passed in <c>Args</c>, so any command and any option that has no typed command line runs through this command line.",
+                paraFinish,
+                CreateCliRef(string.Empty)
+            ],
+            [],
+            new Arg[]
+            {
+            },
+            ArgsLast: true
+        ),
+        new(
+            "JenkinsAddJobToView",
+            "Adds jobs to view.",
+            [
+                paraStart,
+                "Adds jobs to view.",
+                paraFinish,
+                CreateCliRef("AddJobToViewCommand")
+            ],
+            ["add-job-to-view"],
+            new Arg[]
+            {
+                new Arg("View", "", varString, "Name of the view") { IsProject = true },
+                new Arg("Jobs", "", varStrCollection, "Job names") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsBuild",
+            "Builds a job, and optionally waits until its completion.",
+            [
+                paraStart,
+                "Builds a job, and optionally waits until its completion.",
+                paraFinish,
+                CreateCliRef("BuildCommand")
+            ],
+            ["build"],
+            new Arg[]
+            {
+                new Arg("F", "-f", varBool, "Follow the build progress. Like -s only interrupts are not passed through to the build."),
+                new Arg("S", "-s", varBool, "Wait until the completion/abortion of the command. Interrupts are passed through to the build."),
+                new Arg("W", "-w", varBool, "Wait until the start of the command"),
+                new Arg("C", "-c", varBool, "Check for SCM changes before starting the build, and if there's no change, exit without doing a build"),
+                new Arg("P", "-p", varStrCollection, "Specify the build parameters in the key=value format.") { IsCollection = true },
+                new Arg("V", "-v", varBool, "Prints out the console output of the build. Use with -s"),
+                new Arg("R", "-r", varString, ""),
+                new Arg("JOB", "", varString, "Name of the job to build") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsCancelQuietDown",
+            "Cancel the effect of the 'quiet-down' command.",
+            [
+                paraStart,
+                "Cancel the effect of the 'quiet-down' command.",
+                paraFinish,
+                CreateCliRef("CancelQuietDownCommand")
+            ],
+            ["cancel-quiet-down"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsClearQueue",
+            "Clears the build queue.",
+            [
+                paraStart,
+                "Clears the build queue.",
+                paraFinish,
+                CreateCliRef("ClearQueueCommand")
+            ],
+            ["clear-queue"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsConnectNode",
+            "Reconnect to a node(s)",
+            [
+                paraStart,
+                "Reconnect to a node(s)",
+                paraFinish,
+                CreateCliRef("ConnectNodeCommand")
+            ],
+            ["connect-node"],
+            new Arg[]
+            {
+                new Arg("F", "-f", varBool, "Cancel any currently pending connect operation and retry from scratch"),
+                new Arg("NAME", "", varStrCollection, "Agent name, or empty string for built-in node") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsConsole",
+            "Retrieves console output of a build.",
+            [
+                paraStart,
+                "Retrieves console output of a build.",
+                paraFinish,
+                CreateCliRef("ConsoleCommand")
+            ],
+            ["console"],
+            new Arg[]
+            {
+                new Arg("F", "-f", varBool, "If the build is in progress, stay around and append console output as it comes, like 'tail -f'"),
+                new Arg("N", "-n", varString, "Display the last N lines"),
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true },
+                new Arg("BUILD", "", varString, "Build number or permalink to point to the build. Defaults to the last build") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsCopyJob",
+            "Copies a job.",
+            [
+                paraStart,
+                "Copies a job.",
+                paraFinish,
+                CreateCliRef("CopyJobCommand")
+            ],
+            ["copy-job"],
+            new Arg[]
+            {
+                new Arg("SRC", "", varString, "Name of the job to copy") { IsProject = true },
+                new Arg("DST", "", varString, "Name of the new job to be created.") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsCreateJob",
+            "Creates a new job by reading stdin as a configuration XML file.",
+            [
+                paraStart,
+                "Creates a new job by reading stdin as a configuration XML file.",
+                paraFinish,
+                CreateCliRef("CreateJobCommand")
+            ],
+            ["create-job"],
+            new Arg[]
+            {
+                new Arg("NAME", "", varString, "Name of the job to create") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsCreateNode",
+            "Creates a new node by reading stdin as a XML configuration.",
+            [
+                paraStart,
+                "Creates a new node by reading stdin as a XML configuration.",
+                paraFinish,
+                CreateCliRef("CreateNodeCommand")
+            ],
+            ["create-node"],
+            new Arg[]
+            {
+                new Arg("NODE", "", varString, "Name of the node") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsCreateView",
+            "Creates a new view by reading stdin as a XML configuration.",
+            [
+                paraStart,
+                "Creates a new view by reading stdin as a XML configuration.",
+                paraFinish,
+                CreateCliRef("CreateViewCommand")
+            ],
+            ["create-view"],
+            new Arg[]
+            {
+                new Arg("ViewName", "", varString, "Name of the view to use instead of the one in XML") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsDeleteBuilds",
+            "Deletes build record(s).",
+            [
+                paraStart,
+                "Deletes build record(s).",
+                paraFinish,
+                CreateCliRef("DeleteBuildsCommand")
+            ],
+            ["delete-builds"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsDeleteJob",
+            "Deletes job(s).",
+            [
+                paraStart,
+                "Deletes job(s).",
+                paraFinish,
+                CreateCliRef("DeleteJobCommand")
+            ],
+            ["delete-job"],
+            new Arg[]
+            {
+                new Arg("Jobs", "", varStrCollection, "Name of the job(s) to delete") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsDeleteNode",
+            "Deletes node(s)",
+            [
+                paraStart,
+                "Deletes node(s)",
+                paraFinish,
+                CreateCliRef("DeleteNodeCommand")
+            ],
+            ["delete-node"],
+            new Arg[]
+            {
+                new Arg("Nodes", "", varStrCollection, "Names of nodes to delete") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsDeleteView",
+            "Deletes view(s).",
+            [
+                paraStart,
+                "Deletes view(s).",
+                paraFinish,
+                CreateCliRef("DeleteViewCommand")
+            ],
+            ["delete-view"],
+            new Arg[]
+            {
+                new Arg("Views", "", varStrCollection, "View names to delete") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsDisablePlugin",
+            "The Jenkins DisablePlugin command.",
+            [
+                paraStart,
+                "The Jenkins DisablePlugin command.",
+                paraFinish,
+                CreateCliRef("DisablePluginCommand")
+            ],
+            ["disable-plugin"],
+            new Arg[]
+            {
+                new Arg("Restart", "-restart", varBool, "Restart Jenkins after disabling plugins."),
+                new Arg("Strategy", "-strategy", varString, ""),
+                new Arg("Quiet", "-quiet", varBool, "Be quiet, print only the error messages"),
+                new Arg("Plugin1", "", varStrCollection, "Plugins to be disabled.") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsDisconnectNode",
+            "Disconnects from a node.",
+            [
+                paraStart,
+                "Disconnects from a node.",
+                paraFinish,
+                CreateCliRef("DisconnectNodeCommand")
+            ],
+            ["disconnect-node"],
+            new Arg[]
+            {
+                new Arg("M", "-m", varString, "Record the reason about why you are disconnecting this node"),
+                new Arg("NAME", "", varStrCollection, "Agent name, or empty string for built-in node") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsEnablePlugin",
+            "Enables one or more installed plugins transitively.",
+            [
+                paraStart,
+                "Enables one or more installed plugins transitively.",
+                paraFinish,
+                CreateCliRef("EnablePluginCommand")
+            ],
+            ["enable-plugin"],
+            new Arg[]
+            {
+                new Arg("Restart", "-restart", varBool, "Restart Jenkins after enabling plugins."),
+                new Arg("PluginNames", "", varStrCollection, "Enables the plugins with the given short names and their dependencies.") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsGetJob",
+            "Dumps the job definition XML to stdout.",
+            [
+                paraStart,
+                "Dumps the job definition XML to stdout.",
+                paraFinish,
+                CreateCliRef("GetJobCommand")
+            ],
+            ["get-job"],
+            new Arg[]
+            {
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsGetNode",
+            "Dumps the node definition XML to stdout.",
+            [
+                paraStart,
+                "Dumps the node definition XML to stdout.",
+                paraFinish,
+                CreateCliRef("GetNodeCommand")
+            ],
+            ["get-node"],
+            new Arg[]
+            {
+                new Arg("NODE", "", varString, "Name of the node") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsGetView",
+            "Dumps the view definition XML to stdout.",
+            [
+                paraStart,
+                "Dumps the view definition XML to stdout.",
+                paraFinish,
+                CreateCliRef("GetViewCommand")
+            ],
+            ["get-view"],
+            new Arg[]
+            {
+                new Arg("View", "", varString, "Name of the view to obtain") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsGroovy",
+            "Executes the specified Groovy script.",
+            [
+                paraStart,
+                "Executes the specified Groovy script.",
+                paraFinish,
+                CreateCliRef("GroovyCommand")
+            ],
+            ["groovy"],
+            new Arg[]
+            {
+                new Arg("SCRIPT", "", varString, "Script to be executed. Only '=' (to represent stdin) is supported.") { IsProject = true },
+                new Arg("ARGUMENTS", "", varStrCollection, "Command line arguments to pass into script.") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsGroovysh",
+            "Runs an interactive groovy shell.",
+            [
+                paraStart,
+                "Runs an interactive groovy shell.",
+                paraFinish,
+                CreateCliRef("GroovyshCommand")
+            ],
+            ["groovysh"],
+            new Arg[]
+            {
+                new Arg("ARGS", "", varStrCollection, "The ARGS argument.") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsHelp",
+            "Lists all the available commands or a detailed description of single command.",
+            [
+                paraStart,
+                "Lists all the available commands or a detailed description of single command.",
+                paraFinish,
+                CreateCliRef("HelpCommand")
+            ],
+            ["help"],
+            new Arg[]
+            {
+                new Arg("COMMAND", "", varString, "Name of the command") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsInstallPlugin",
+            "Installs a plugin either from a file, an URL, or from update center.",
+            [
+                paraStart,
+                "Installs a plugin either from a file, an URL, or from update center.",
+                paraFinish,
+                CreateCliRef("InstallPluginCommand")
+            ],
+            ["install-plugin"],
+            new Arg[]
+            {
+                new Arg("Name", "-name", varString, "No longer used."),
+                new Arg("Restart", "-restart", varBool, "Restart Jenkins upon successful installation."),
+                new Arg("Deploy", "-deploy", varBool, "Deploy plugins right away without postponing them until the reboot."),
+                new Arg("SOURCE", "", varStrCollection, "If this is an URL, Jenkins downloads the URL and installs that as a plugin.") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsListChanges",
+            "Dumps the changelog for the specified build(s).",
+            [
+                paraStart,
+                "Dumps the changelog for the specified build(s).",
+                paraFinish,
+                CreateCliRef("ListChangesCommand")
+            ],
+            ["list-changes"],
+            new Arg[]
+            {
+                new Arg("Format", "-format", varString, "Controls how the output from this command is printed.")
+            }
+        ),
+        new(
+            "JenkinsListJobs",
+            "Lists all jobs in a specific view or item group.",
+            [
+                paraStart,
+                "Lists all jobs in a specific view or item group.",
+                paraFinish,
+                CreateCliRef("ListJobsCommand")
+            ],
+            ["list-jobs"],
+            new Arg[]
+            {
+                new Arg("NAME", "", varString, "Name of the view") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsListPlugins",
+            "Outputs a list of installed plugins.",
+            [
+                paraStart,
+                "Outputs a list of installed plugins.",
+                paraFinish,
+                CreateCliRef("ListPluginsCommand")
+            ],
+            ["list-plugins"],
+            new Arg[]
+            {
+                new Arg("NAME", "", varString, "Name of a specific plugin") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsOfflineNode",
+            "Stop using a node for performing builds temporarily, until the next 'online-node' command.",
+            [
+                paraStart,
+                "Stop using a node for performing builds temporarily, until the next 'online-node' command.",
+                paraFinish,
+                CreateCliRef("OfflineNodeCommand")
+            ],
+            ["offline-node"],
+            new Arg[]
+            {
+                new Arg("M", "-m", varString, "Record the reason about why you are taking this node offline"),
+                new Arg("NAME", "", varStrCollection, "Agent name, or empty string for built-in node") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsOnlineNode",
+            "Resume using a node for performing builds, to cancel out the earlier 'offline-node' command.",
+            [
+                paraStart,
+                "Resume using a node for performing builds, to cancel out the earlier 'offline-node' command.",
+                paraFinish,
+                CreateCliRef("OnlineNodeCommand")
+            ],
+            ["online-node"],
+            new Arg[]
+            {
+                new Arg("NAME", "", varStrCollection, "Agent name, or empty string for built-in node") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsQuietDown",
+            "Quiet down Jenkins, in preparation for a restart. Don’t start any builds.",
+            [
+                paraStart,
+                "Quiet down Jenkins, in preparation for a restart. Don’t start any builds.",
+                paraFinish,
+                CreateCliRef("QuietDownCommand")
+            ],
+            ["quiet-down"],
+            new Arg[]
+            {
+                new Arg("Block", "-block", varBool, "Block until the system really quiets down and no builds are running. Note that running Pipeline jobs do not block the quiet down: they pause at the end of their current step"),
+                new Arg("Timeout", "-timeout", varString, "If non-zero, only block up to the specified number of milliseconds"),
+                new Arg("Reason", "-reason", varString, "Reason for quiet down that will be visible to users")
+            }
+        ),
+        new(
+            "JenkinsReloadConfiguration",
+            "Discard all the loaded data in memory and reload everything from file system. Useful when you modified config files directly on disk.",
+            [
+                paraStart,
+                "Discard all the loaded data in memory and reload everything from file system. Useful when you modified config files directly on disk.",
+                paraFinish,
+                CreateCliRef("ReloadConfigurationCommand")
+            ],
+            ["reload-configuration"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsReloadJob",
+            "Reload job(s)",
+            [
+                paraStart,
+                "Reload job(s)",
+                paraFinish,
+                CreateCliRef("ReloadJobCommand")
+            ],
+            ["reload-job"],
+            new Arg[]
+            {
+                new Arg("Jobs", "", varStrCollection, "Name of the job(s) to reload") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsRemoveJobFromView",
+            "Removes jobs from view.",
+            [
+                paraStart,
+                "Removes jobs from view.",
+                paraFinish,
+                CreateCliRef("RemoveJobFromViewCommand")
+            ],
+            ["remove-job-from-view"],
+            new Arg[]
+            {
+                new Arg("View", "", varString, "Name of the view") { IsProject = true },
+                new Arg("Jobs", "", varStrCollection, "Job names") { IsCollection = true, IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsRunRange",
+            "The Jenkins RunRange command.",
+            [
+                paraStart,
+                "The Jenkins RunRange command.",
+                paraFinish,
+                CreateCliRef("RunRangeCommand")
+            ],
+            ["run-range"],
+            new Arg[]
+            {
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true },
+                new Arg("RANGE", "", varString, "Range of the build records. 'N-M', 'N,M', or 'N'") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsSessionId",
+            "Outputs the session ID, which changes every time Jenkins restarts.",
+            [
+                paraStart,
+                "Outputs the session ID, which changes every time Jenkins restarts.",
+                paraFinish,
+                CreateCliRef("SessionIdCommand")
+            ],
+            ["session-id"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsSetBuildDescription",
+            "Sets the description of a build.",
+            [
+                paraStart,
+                "Sets the description of a build.",
+                paraFinish,
+                CreateCliRef("SetBuildDescriptionCommand")
+            ],
+            ["set-build-description"],
+            new Arg[]
+            {
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true },
+                new Arg("BUILD", "", varInt, "Number of the build") { IsProject = true },
+                new Arg("DESCRIPTION", "", varString, "Description to be set. '=' to read from stdin.") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsSetBuildDisplayName",
+            "Sets the displayName of a build.",
+            [
+                paraStart,
+                "Sets the displayName of a build.",
+                paraFinish,
+                CreateCliRef("SetBuildDisplayNameCommand")
+            ],
+            ["set-build-display-name"],
+            new Arg[]
+            {
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true },
+                new Arg("BUILD", "", varInt, "Number of the build") { IsProject = true },
+                new Arg("DISPLAYNAME", "", varString, "DisplayName to be set. '-' to read from stdin.") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsUpdateJob",
+            "Updates the job definition XML from stdin. The opposite of the get-job command.",
+            [
+                paraStart,
+                "Updates the job definition XML from stdin. The opposite of the get-job command.",
+                paraFinish,
+                CreateCliRef("UpdateJobCommand")
+            ],
+            ["update-job"],
+            new Arg[]
+            {
+                new Arg("JOB", "", varString, "Name of the job") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsUpdateNode",
+            "Updates the node definition XML from stdin. The opposite of the get-node command.",
+            [
+                paraStart,
+                "Updates the node definition XML from stdin. The opposite of the get-node command.",
+                paraFinish,
+                CreateCliRef("UpdateNodeCommand")
+            ],
+            ["update-node"],
+            new Arg[]
+            {
+                new Arg("NODE", "", varString, "Name of the node") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsUpdateView",
+            "Updates the view definition XML from stdin. The opposite of the get-view command.",
+            [
+                paraStart,
+                "Updates the view definition XML from stdin. The opposite of the get-view command.",
+                paraFinish,
+                CreateCliRef("UpdateViewCommand")
+            ],
+            ["update-view"],
+            new Arg[]
+            {
+                new Arg("View", "", varString, "Name of the view to update") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsVersion",
+            "Outputs the current version.",
+            [
+                paraStart,
+                "Outputs the current version.",
+                paraFinish,
+                CreateCliRef("VersionCommand")
+            ],
+            ["version"],
+            new Arg[]
+            {
+
+            }
+        ),
+        new(
+            "JenkinsWaitNodeOffline",
+            "Wait for a node to become offline.",
+            [
+                paraStart,
+                "Wait for a node to become offline.",
+                paraFinish,
+                CreateCliRef("WaitNodeOfflineCommand")
+            ],
+            ["wait-node-offline"],
+            new Arg[]
+            {
+                new Arg("NODE", "", varString, "Name of the node") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsWaitNodeOnline",
+            "Wait for a node to become online.",
+            [
+                paraStart,
+                "Wait for a node to become online.",
+                paraFinish,
+                CreateCliRef("WaitNodeOnlineCommand")
+            ],
+            ["wait-node-online"],
+            new Arg[]
+            {
+                new Arg("NODE", "", varString, "Name of the node") { IsProject = true }
+            }
+        ),
+        new(
+            "JenkinsWhoAmI",
+            "Reports your credential and permissions.",
+            [
+                paraStart,
+                "Reports your credential and permissions.",
+                paraFinish,
+                CreateCliRef("WhoAmICommand")
+            ],
+            ["who-am-i"],
+            new Arg[]
+            {
+
+            }
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var argsLast = command.ArgsLast;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed <#= argsLast ? "after all the other arguments, so the arguments that are not modelled explicitly, such as the arguments of the program or of the tool, are passed to it" : "after the options and before the positional arguments, so the arguments that are not modelled explicitly can be passed here" #>.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var collections = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        if (!argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and precede the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (!string.IsNullOrWhiteSpace(arg.AddArgOverride))
+            {
+#>        <#= arg.AddArgOverride #>
+<#
+            }
+            else if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        if (argsLast)
+        {
+#>
+        // The unmodelled arguments follow all the other ones.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+        public string AddArgOverride { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args,
+        bool ArgsLast = false)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public bool ArgsLast { get; } = ArgsLast;
+    }
+#>

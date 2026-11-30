@@ -115,9 +115,14 @@ internal partial class Composition
             .Bind<ICMakeEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<CMakeEnvironment>()
             .Bind<IGhEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<GhEnvironment>()
             .Bind<IGitEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<GitEnvironment>()
+            .Bind<IGitLabEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<GitLabEnvironment>()
+            .Bind<IJenkinsEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<JenkinsEnvironment>()
+            .Bind<IGoEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<GoEnvironment>()
             .Bind<IJdkEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<JdkEnvironment>()
             .Bind<IMavenEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<MavenEnvironment>()
             .Bind<IPythonEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PythonEnvironment>()
+            .Bind<INodeEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<NodeEnvironment>()
+            .Bind<IRustEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<RustEnvironment>()
             .Bind<ICakeEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<CakeEnvironment>()
             .Bind<IPowerShellEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PowerShellEnvironment>()
             .Bind<IPaketEnvironment>().Bind<ITraceSource>(Unique).As(PerBlock).To<PaketEnvironment>()
@@ -143,7 +148,7 @@ internal partial class Composition
             .Singleton<Log<TT>, Properties>(BaseTag, AnsiTag)
             .Singleton<TeamCityLog<TT>, TeamCityProperties, TeamCityInOut>(TeamCityTag)
             .Singleton<Root, Console, CISettings, ExitTracker, CISpecific<TT>, Settings, Info, ConsoleSource
-                , Statistics, TargetFrameworkMonikerParser, CMakeSettings, DockerSettings, GhSettings, GitSettings, JdkSettings, MavenSettings, PythonSettings, UnitySettings, CakeSettings, PowerShellSettings, PaketSettings, ProcessOutputWriter, BuildMessageLogWriter
+                , Statistics, TargetFrameworkMonikerParser, CMakeSettings, DockerSettings, GhSettings, GitSettings, GitLabSettings, GoSettings, JenkinsSettings, JdkSettings, MavenSettings, PythonSettings, UnitySettings, CakeSettings, PowerShellSettings, PaketSettings, NodeSettings, RustSettings, ProcessOutputWriter, BuildMessageLogWriter
                 , MessageIndicesReader, MessagesReader, PathResolverContext, ProcessInFlowRunner>()
             // Public services
             .Singleton((ITeamCityServiceMessages teamCityServiceMessages, IConsole console)

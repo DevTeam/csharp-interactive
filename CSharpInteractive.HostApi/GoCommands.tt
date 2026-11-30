@@ -1,0 +1,898 @@
+﻿<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Collections.Generic" #>
+// ReSharper disable UnusedMember.Global
+// ReSharper disable InconsistentNaming
+namespace HostApi;
+using Internal.Go;
+<#
+    const string paraStart = "<p>";
+    const string paraFinish = "</p>";
+
+    string CreateCliRef() =>
+        "<br/><a href=\"https://pkg.go.dev/cmd/go\">Go command</a><br/>";
+
+    string CreateModRef() =>
+        "<br/><a href=\"https://go.dev/ref/mod\">Go modules reference</a><br/>";
+
+    string CreateWorkRef() =>
+        "<br/><a href=\"https://go.dev/ref/mod#workspaces\">Go workspaces reference</a><br/>";
+
+    // The flags of the go tool itself and the build flags shared by several commands.
+    var directoryArg = new Arg("C", "-C", "string", "Change to the directory before running the command. Any files named on the command line are interpreted after changing directories. If used, this flag must be the first one in the command line.");
+    var forceArg = new Arg("A", "-a", "bool?", "Force rebuilding of the packages that are already up-to-date.");
+    var dryRunArg = new Arg("N", "-n", "bool?", "Print the commands but do not run them.");
+    var parallelismArg = new Arg("P", "-p", "int?", "The number of the programs, such as the build commands or the test binaries, that can be run in parallel. The default is GOMAXPROCS, normally the number of the CPU available.");
+    var raceArg = new Arg("Race", "-race", "bool?", "Enable the data race detection. Supported only on darwin/amd64, darwin/arm64, freebsd/amd64, linux/amd64, linux/arm64 (only for the 48-bit VMA), linux/ppc64le, linux/riscv64 and windows/amd64.");
+    var msanArg = new Arg("Msan", "-msan", "bool?", "Enable the interoperation with the memory sanitizer. Supported only on linux/amd64, linux/arm64, linux/loong64 and freebsd/amd64, and only with Clang/LLVM as the host C compiler.");
+    var asanArg = new Arg("Asan", "-asan", "bool?", "Enable the interoperation with the address sanitizer. Supported only on linux/arm64, linux/amd64 and linux/loong64.");
+    var coverArg = new Arg("Cover", "-cover", "bool?", "Enable the code coverage instrumentation.");
+    var coverModeArg = new Arg("CoverMode", "-covermode", "string", "The mode for the coverage analysis: <c>set</c>, <c>count</c> or <c>atomic</c>. The default is <c>set</c> unless <c>-race</c> is enabled, in which case it is <c>atomic</c>. Sets <c>-cover</c>.");
+    var coverPkgArg = new Arg("CoverPkg", "-coverpkg", "string", "For a build that targets a <c>main</c> package, apply the coverage analysis to each package whose import path matches the comma-separated patterns. Sets <c>-cover</c>.");
+    var verboseArg = new Arg("V", "-v", "bool?", "Print the names of the packages as they are compiled.");
+    var workArg = new Arg("Work", "-work", "bool?", "Print the name of the temporary work directory and do not delete it when exiting.");
+    var printCmdArg = new Arg("X", "-x", "bool?", "Print the commands.");
+    var asmFlagsArg = new Arg("AsmFlags", "-asmflags", "string", "The arguments to pass on each <c>go tool asm</c> invocation, in the format <c>'[pattern=]arg list'</c>.");
+    var buildModeArg = new Arg("BuildMode", "-buildmode", "string", "The build mode to use, for example <c>exe</c>, <c>pie</c> or <c>plugin</c>. See <c>go help buildmode</c> for more.");
+    var buildVcsArg = new Arg("BuildVcs", "-buildvcs", "string", "Whether to stamp the binaries with the version control information: <c>true</c>, <c>false</c> or <c>auto</c>, which is the default.");
+    var compilerArg = new Arg("Compiler", "-compiler", "string", "The name of the compiler to use, as in <c>runtime.Compiler</c>: <c>gccgo</c> or <c>gc</c>.");
+    var gccgoFlagsArg = new Arg("GccgoFlags", "-gccgoflags", "string", "The arguments to pass on each gccgo compiler and linker invocation, in the format <c>'[pattern=]arg list'</c>.");
+    var gcFlagsArg = new Arg("GcFlags", "-gcflags", "string", "The arguments to pass on each <c>go tool compile</c> invocation, in the format <c>'[pattern=]arg list'</c>.");
+    var installSuffixArg = new Arg("InstallSuffix", "-installsuffix", "string", "A suffix to use in the name of the package installation directory, in order to keep the output separate from the default builds.");
+    var buildJsonArg = new Arg("Json", "-json", "bool?", "Emit the build output in JSON suitable for the automated processing. See <c>go help buildjson</c> for the encoding details.");
+    var ldFlagsArg = new Arg("LdFlags", "-ldflags", "string", "The arguments to pass on each <c>go tool link</c> invocation, in the format <c>'[pattern=]arg list'</c>.");
+    var linkSharedArg = new Arg("LinkShared", "-linkshared", "bool?", "Build the code that will be linked against the shared libraries previously created with <c>-buildmode=shared</c>.");
+    var modArg = new Arg("Mod", "-mod", "string", "The module download mode to use: <c>readonly</c>, <c>vendor</c> or <c>mod</c>. See https://go.dev/ref/mod#build-commands for details.");
+    var modCacheRwArg = new Arg("ModCacheRw", "-modcacherw", "bool?", "Leave the newly-created directories in the module cache read-write instead of making them read-only.");
+    var modFileArg = new Arg("ModFile", "-modfile", "string", "In the module aware mode, read and possibly write an alternate <c>go.mod</c> file instead of the one in the module root directory. The <c>go.sum</c> path is derived by trimming the <c>.mod</c> extension and appending <c>.sum</c>.");
+    var overlayArg = new Arg("Overlay", "-overlay", "string", "Read a JSON config file that provides an overlay for the build operations, mapping each disk file path to its backing file path.");
+    var pkgDirArg = new Arg("PkgDir", "-pkgdir", "string", "Install and load all the packages from the directory instead of the usual locations.");
+    var tagsArg = new Arg("Tags", "-tags", "string", "A comma-separated list of the additional build tags to consider satisfied during the build. See <c>go help buildconstraint</c> for more.");
+    var trimPathArg = new Arg("TrimPath", "-trimpath", "bool?", "Remove all the file system paths from the resulting executable.");
+    var toolExecArg = new Arg("TooLexec", "-toolexec", "string", "A program to use to invoke the toolchain programs like vet and asm, in the format <c>'cmd args'</c>.");
+
+    // The subset of the build flags accepted by the analysis, the formatting and the generation commands.
+    var buildFlags = new[] { directoryArg, dryRunArg, printCmdArg, verboseArg, tagsArg, toolExecArg };
+
+    // The whole set of build flags accepted by the compilation commands.
+    var fullBuildFlags = new[]
+    {
+        directoryArg, forceArg, dryRunArg, parallelismArg, raceArg, msanArg, asanArg, coverArg,
+        coverModeArg, coverPkgArg, verboseArg, workArg, printCmdArg, asmFlagsArg, buildModeArg,
+        buildVcsArg, compilerArg, gccgoFlagsArg, gcFlagsArg, installSuffixArg, buildJsonArg,
+        ldFlagsArg, linkSharedArg, modArg, modCacheRwArg, modFileArg, overlayArg, pkgDirArg,
+        tagsArg, trimPathArg, toolExecArg
+    };
+
+    // The set of build flags accepted by go test, which documents the JSON output itself.
+    var testBuildFlags = fullBuildFlags.Where(i => !ReferenceEquals(i, buildJsonArg)).ToArray();
+
+    // The positionals, the common flags and the other arguments reused by several commands.
+    var packagesArg = new Arg("Packages", "", "IEnumerable<string>", "The packages, the import paths or the package patterns to operate on. See <c>go help packages</c> for the description of the patterns.") { IsProject = true, IsCollection = true };
+    var modulesArg = new Arg("Modules", "", "IEnumerable<string>", "The module patterns selecting the dependencies of the main module, or the module queries of the form <c>path@version</c>.") { IsProject = true, IsCollection = true };
+    var moduleDirsArg = new Arg("ModuleDirs", "", "IEnumerable<string>", "The paths to the workspace modules, each added to a use directive of the <c>go.work</c> file. With no paths an empty workspace is created.") { IsProject = true, IsCollection = true };
+    var outputArg = new Arg("Output", "-o", "string", "The output file or directory for the resulting binary or object. On Windows a file name must end in <c>.exe</c>.");
+    var diffArg = new Arg("Diff", "-diff", "bool?", "Instead of applying each fix, print the patch as a unified diff and exit with a non-zero status if the diff is not empty.");
+    var erroneousArg = new Arg("Erroneous", "-e", "bool?", "Attempt to proceed despite the errors encountered while loading the packages.");
+    var goVersionArg = new Arg("Go", "-go", "string", "Use the given Go version instead of the version indicated by the <c>go</c> directive of the <c>go.mod</c> file.");
+    var editPrintArg = new Arg("Print", "-print", "bool?", "Print the final file in its text format instead of writing it back.");
+    var editJsonArg = new Arg("Json", "-json", "bool?", "Print the final file in JSON format instead of writing it back.");
+
+    var commands = new Command[]
+    {
+        new(
+            "GoBuild",
+            "Compile the packages and their dependencies.",
+            [
+                paraStart,
+                "The <c>go build</c> command compiles the packages named by the import paths, along with their dependencies, but it does not install the results. When the packages name a single main package, it writes the resulting executable to an output file named after that source directory, or to the file named by <c>-o</c>.",
+                paraFinish,
+                paraStart,
+                "The package arguments accept the package patterns, for example <c>./...</c>. When no package is named, the package in the current directory is built.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["build"],
+            fullBuildFlags.Concat(new[]
+            {
+                outputArg,
+                new Arg("Pgo", "-pgo", "string", "The file path of a profile for the profile-guided optimization. The special name <c>auto</c> selects <c>default.pgo</c> in the package directory, and <c>off</c> turns the PGO off. The default is <c>auto</c>."),
+                packagesArg
+            }).ToArray()
+        ),
+        new(
+            "GoClean",
+            "Remove the object files and the cached files.",
+            [
+                paraStart,
+                "The <c>go clean</c> command removes the object files from the package source directories. The go command builds most of the objects in a temporary directory, so go clean is mainly concerned with the object files left by other tools or by the manual invocations of go build.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["clean"],
+            new Arg[]
+            {
+                packagesArg,
+                new Arg("Installed", "-i", "bool?", "Remove the corresponding installed archive or binary, what <c>go install</c> would create."),
+                new Arg("Recursive", "-r", "bool?", "Apply clean recursively to all the dependencies of the packages named by the import paths."),
+                new Arg("Cache", "-cache", "bool?", "Remove the entire go build cache."),
+                new Arg("TestCache", "-testcache", "bool?", "Expire all the test results in the go build cache."),
+                new Arg("ModCache", "-modcache", "bool?", "Remove the entire module download cache, including the unpacked source code of the versioned dependencies."),
+                new Arg("FuzzCache", "-fuzzcache", "bool?", "Remove the files stored in the go build cache for the fuzz testing."),
+                dryRunArg,
+                printCmdArg
+            }
+        ),
+        new(
+            "GoDoc",
+            "Show the documentation for a package or a symbol.",
+            [
+                paraStart,
+                "The <c>go doc</c> command prints the documentation comments associated with the item identified by its arguments, a package, a const, a func, a type, a var, a method or a struct field, followed by a one-line summary of each of the first-level items under that item.",
+                paraFinish,
+                paraStart,
+                "Doc accepts zero, one or two arguments. The go tool's usual package mechanism does not apply here: the package path elements like <c>.</c> and <c>...</c> are not implemented by go doc.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["doc"],
+            new Arg[]
+            {
+                new Arg("Package", "", "string", "The package to document: a qualified path or a proper suffix of a path. With no package, the package in the current directory is documented.") { IsProject = true },
+                new Arg("Symbol", "", "string", "The symbol, optionally with the method or the struct field, to document, for example <c>json.Number.Int64</c>.") { IsProject = true },
+                new Arg("All", "-all", "bool?", "Show all the documentation for the package."),
+                new Arg("RespectCase", "-c", "bool?", "Respect the case when matching the symbols."),
+                new Arg("Cmd", "-cmd", "bool?", "Treat a command, the package main, like a regular package. Otherwise the exported symbols of the package main are hidden when the top-level documentation of the package is shown."),
+                new Arg("Examples", "-ex", "bool?", "Include the executable examples."),
+                new Arg("Http", "-http", "bool?", "Serve the HTML docs over HTTP."),
+                new Arg("Short", "-short", "bool?", "Use the one-line representation for each symbol. It cannot be combined with <c>-all</c>."),
+                new Arg("Source", "-src", "bool?", "Show the full source code for the symbol, including the declaration and the definition."),
+                new Arg("Unexported", "-u", "bool?", "Show the documentation for the unexported as well as the exported symbols, methods and fields.")
+            }
+        ),
+        new(
+            "GoEnv",
+            "Print the Go environment information.",
+            [
+                paraStart,
+                "The <c>go env</c> command prints the Go environment information. By default it prints the information as a shell script, a batch file on Windows. If one or more variable names is given, it prints the value of each named variable on its own line.",
+                paraFinish,
+                "<br/><a href=\"https://pkg.go.dev/cmd/go#hdr-Environment_variables\">Go environment variables</a><br/>"
+            ],
+            ["env"],
+            new Arg[]
+            {
+                new Arg("Names", "", "IEnumerable<string>", "The environment variable names to print, one value per line.") { IsProject = true, IsCollection = true },
+                new Arg("Json", "-json", "bool?", "Print the environment in JSON format instead of as a shell script."),
+                new Arg("Changed", "-changed", "bool?", "Print only those settings whose effective value differs from the default value that would be obtained in an empty environment with no prior uses of the <c>-w</c> flag."),
+                new Arg("U", "-u", "bool?", "Unset the default setting of the named environment variables, which requires one or more names."),
+                new Arg("W", "-w", "bool?", "Change the default settings of the named environment variables, which requires one or more <c>NAME=VALUE</c> arguments.")
+            }
+        ),
+        new(
+            "GoFix",
+            "Apply the fixes suggested by the static checkers.",
+            [
+                paraStart,
+                "The <c>go fix</c> command runs the Go fix tool, cmd/fix, on the named packages and applies the suggested fixes.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["fix"],
+            buildFlags.Concat(new[]
+            {
+                packagesArg,
+                diffArg,
+                new Arg("FixTool", "-fixtool", "string", "Select a different analysis tool with the alternative or the additional fixers, in the same way as the <c>-vettool</c> flag of go vet.")
+            }).ToArray()
+        ),
+        new(
+            "GoFmt",
+            "Run gofmt on the package sources.",
+            [
+                paraStart,
+                "The <c>go fmt</c> command runs the command <c>gofmt -l -w</c> on the packages named by the import paths. It prints the names of the files that are modified. To run gofmt with the specific options, run gofmt itself.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["fmt"],
+            new Arg[]
+            {
+                packagesArg,
+                dryRunArg,
+                printCmdArg
+            }
+        ),
+        new(
+            "GoGenerate",
+            "Generate the Go files by processing the source.",
+            [
+                paraStart,
+                "The <c>go generate</c> command runs the commands described by the <c>//go:generate</c> directives within the existing files. Those commands can run any process, but the intent is to create or update the Go source files. Go generate is never run automatically by go build, go test and so on, it must be run explicitly.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["generate"],
+            buildFlags.Concat(new[]
+            {
+                packagesArg,
+                new Arg("Run", "-run", "string", "If non-empty, a regular expression to select the directives whose full original source text, excluding the trailing spaces and the final newline, matches the expression."),
+                new Arg("Skip", "-skip", "string", "If non-empty, a regular expression to suppress the directives whose full original source text, excluding the trailing spaces and the final newline, matches the expression. A directive matching both <c>-run</c> and <c>-skip</c> is skipped.")
+            }).ToArray()
+        ),
+        new(
+            "GoGet",
+            "Add the dependencies to the current module and install them.",
+            [
+                paraStart,
+                "The <c>go get</c> command resolves its command-line arguments to packages at specific module versions, updates <c>go.mod</c> to require those versions, and downloads the source code into the module cache. To remove a dependency, use <c>path@none</c>.",
+                paraFinish,
+                paraStart,
+                "In the earlier versions of Go, <c>go get</c> was used to build and install the packages. Now it is dedicated to adjusting the dependencies in <c>go.mod</c>, and <c>go install</c> is used to build and install the commands instead.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["get"],
+            new Arg[]
+            {
+                packagesArg,
+                new Arg("Tests", "-t", "bool?", "Consider the modules needed to build the tests of the packages specified on the command line."),
+                new Arg("Update", "-u", "bool?", "Update the modules providing the dependencies of the packages named on the command line to use the newer minor or patch releases when available. The <c>-u=patch</c> form can be passed through <c>Args</c>."),
+                new Arg("Tool", "-tool", "bool?", "Add a matching <c>tool</c> line to <c>go.mod</c> for each listed package. With <c>@none</c> the line is removed."),
+                printCmdArg
+            }
+        ),
+        new(
+            "GoInstall",
+            "Compile and install the packages and their dependencies.",
+            [
+                paraStart,
+                "The <c>go install</c> command compiles and installs the packages named by the import paths. The executables are installed in the directory named by the <c>GOBIN</c> environment variable, which defaults to <c>$GOPATH/bin</c> or <c>$HOME/go/bin</c>.",
+                paraFinish,
+                paraStart,
+                "If the arguments have the version suffixes like <c>@latest</c> or <c>@v1.0.0</c>, go install builds the packages in the module aware mode, ignoring the <c>go.mod</c> file in the current directory or any parent directory, if there is one.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["install"],
+            fullBuildFlags.Concat(new[] { packagesArg }).ToArray()
+        ),
+        new(
+            "GoList",
+            "List the packages or the modules.",
+            [
+                paraStart,
+                "The <c>go list</c> command lists the named packages, one per line. The most commonly-used flags are <c>-f</c> and <c>-json</c>, which control the form of the output printed for each package. The <c>-m</c> flag causes list to list the modules instead of the packages.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["list"],
+            new Arg[]
+            {
+                packagesArg,
+                new Arg("Format", "-f", "string", "An alternate format for the list, using the syntax of the package template. The default output is equivalent to <c>'{{.ImportPath}}'</c>."),
+                new Arg("Json", "-json", "string", "Print the package data in JSON format. The optional comma-separated value lists the fields that must always appear in the JSON output.") { Separator = "=" },
+                new Arg("Modules", "-m", "bool?", "List the modules instead of the packages."),
+                new Arg("Compiled", "-compiled", "bool?", "Set <c>CompiledGoFiles</c> to the Go source files presented to the compiler."),
+                new Arg("Deps", "-deps", "bool?", "Iterate over the named packages and all their dependencies in the depth-first post-order, setting <c>DepOnly</c> for the dependencies."),
+                new Arg("Erroneous", "-e", "bool?", "Change the handling of the erroneous packages, processing them with the usual printing instead of printing the errors to the standard error."),
+                new Arg("Export", "-export", "bool?", "Set <c>Export</c> to the name of the file containing the up-to-date export information of the package, and <c>BuildID</c> to the build ID of the compiled package."),
+                new Arg("Find", "-find", "bool?", "Identify the named packages but do not resolve their dependencies. It cannot be combined with <c>-deps</c>, <c>-test</c> or <c>-export</c>."),
+                new Arg("Test", "-test", "bool?", "Report the test binaries of the named packages as well."),
+                new Arg("Updates", "-u", "bool?", "Add the information about the available upgrades of the modules."),
+                new Arg("Versions", "-versions", "bool?", "Set the <c>Versions</c> field of the module to the list of all the known versions, ordered by the semantic versioning."),
+                new Arg("Retracted", "-retracted", "bool?", "Report the information about the retracted module versions."),
+                new Arg("Reuse", "-reuse", "string", "With <c>-m</c>, the name of the file containing the JSON output of a previous <c>go list -m -json</c> invocation with the same set of the modifier flags, to avoid redownloading the information about the unchanged modules."),
+                linkSharedArg,
+                modFileArg
+            }
+        ),
+        new(
+            "GoMod",
+            "Provide access to the operations on the modules.",
+            [
+                paraStart,
+                "The <c>go mod</c> command provides access to the operations on the modules. The subcommands are <c>download</c>, <c>edit</c>, <c>graph</c>, <c>init</c>, <c>tidy</c>, <c>vendor</c>, <c>verify</c> and <c>why</c>, and each of them has its own typed command.",
+                paraFinish,
+                paraStart,
+                "Note that the support for the modules is built into all the go commands, not just go mod. For example, the day-to-day adding, removing, upgrading and downgrading of the dependencies should be done using <c>go get</c>.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod"],
+            []
+        ),
+        new(
+            "GoModDownload",
+            "Download the modules to the local cache.",
+            [
+                paraStart,
+                "The <c>go mod download</c> command downloads the named modules, which can be the module patterns selecting the dependencies of the main module or the module queries of the form <c>path@version</c>. With no arguments it applies to the modules needed to build and test the packages in the main module.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "download"],
+            new Arg[]
+            {
+                modulesArg,
+                printCmdArg,
+                new Arg("Json", "-json", "bool?", "Print a sequence of the JSON objects describing each downloaded module or failure."),
+                new Arg("Reuse", "-reuse", "string", "The name of the file containing the JSON output of a previous <c>go mod download -json</c> invocation, to avoid redownloading the unchanged modules.")
+            }
+        ),
+        new(
+            "GoModEdit",
+            "Edit go.mod from the tools or the scripts.",
+            [
+                paraStart,
+                "The <c>go mod edit</c> command provides a command-line interface for editing <c>go.mod</c>, for use primarily by the tools or the scripts. It reads only <c>go.mod</c> and does not look up the information about the modules involved. By default it reads and writes the <c>go.mod</c> file of the main module.",
+                paraFinish,
+                paraStart,
+                "The editing flags specify a sequence of the editing operations, and the flags that add or drop a line may be repeated. The changes are applied in the order given.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "edit"],
+            new Arg[]
+            {
+                new Arg("File", "", "string", "The <c>go.mod</c> file to edit, the one of the main module by default.") { IsProject = true },
+                new Arg("Fmt", "-fmt", "bool?", "Reformat the <c>go.mod</c> file without making other changes. This reformatting is implied by any other modification."),
+                new Arg("Module", "-module", "string", "Change the module path, in other words the module line of the <c>go.mod</c> file."),
+                goVersionArg,
+                new Arg("Toolchain", "-toolchain", "string", "Set the Go toolchain to use, for example <c>go1.26</c>. The name <c>none</c> removes the toolchain directive."),
+                new Arg("Godebug", "-godebug", "IEnumerable<string>", "Add a <c>godebug key=value</c> line, replacing any existing godebug lines with the given key.") { IsCollection = true },
+                new Arg("DropGodebug", "-dropgodebug", "IEnumerable<string>", "Drop any existing godebug lines with the given key.") { IsCollection = true },
+                new Arg("Require", "-require", "IEnumerable<string>", "Add a requirement on the given module path and version, in the format <c>path@version</c>, overriding any existing requirement on the path.") { IsCollection = true },
+                new Arg("DropRequire", "-droprequire", "IEnumerable<string>", "Drop the requirement on the given module path.") { IsCollection = true },
+                new Arg("Exclude", "-exclude", "IEnumerable<string>", "Add an exclusion for the given module path and version, in the format <c>path@version</c>.") { IsCollection = true },
+                new Arg("DropExclude", "-dropexclude", "IEnumerable<string>", "Drop the exclusion for the given module path and version.") { IsCollection = true },
+                new Arg("Replace", "-replace", "IEnumerable<string>", "Add a replacement of the given module path and version pair, in the format <c>old[@v]=new[@v]</c>.") { IsCollection = true },
+                new Arg("DropReplace", "-dropreplace", "IEnumerable<string>", "Drop the replacement of the given module path and version pair.") { IsCollection = true },
+                new Arg("Retract", "-retract", "IEnumerable<string>", "Add a retraction on the given version, either a single version like <c>v1.2.3</c> or a closed interval like <c>[v1.1.0,v1.1.9]</c>.") { IsCollection = true },
+                new Arg("DropRetract", "-dropretract", "IEnumerable<string>", "Drop the retraction on the given version.") { IsCollection = true },
+                new Arg("Tool", "-tool", "IEnumerable<string>", "Add a tool declaration for the given path.") { IsCollection = true },
+                new Arg("DropTool", "-droptool", "IEnumerable<string>", "Drop the tool declaration for the given path.") { IsCollection = true },
+                new Arg("Ignore", "-ignore", "IEnumerable<string>", "Add an ignore declaration for the given path.") { IsCollection = true },
+                new Arg("DropIgnore", "-dropignore", "IEnumerable<string>", "Drop the ignore declaration for the given path.") { IsCollection = true },
+                editPrintArg,
+                editJsonArg,
+                directoryArg,
+                dryRunArg,
+                printCmdArg
+            }
+        ),
+        new(
+            "GoModGraph",
+            "Print the module requirement graph.",
+            [
+                paraStart,
+                "The <c>go mod graph</c> command prints the module requirement graph, with the replacements applied, in text form. Each line in the output has two space-separated fields: a module and one of its requirements, and each module is identified as <c>path@version</c>, except for the main module.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "graph"],
+            new Arg[]
+            {
+                goVersionArg,
+                printCmdArg
+            }
+        ),
+        new(
+            "GoModInit",
+            "Initialize a new module in the current directory.",
+            [
+                paraStart,
+                "The <c>go mod init</c> command initializes and writes a new <c>go.mod</c> file in the current directory, creating a new module rooted at the current directory. The <c>go.mod</c> file must not already exist.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "init"],
+            new Arg[]
+            {
+                new Arg("ModulePath", "", "string", "The module path of the new module. When omitted, the path is inferred from the import comments in the <c>.go</c> files and the current directory, if it is in GOPATH.") { IsProject = true }
+            }
+        ),
+        new(
+            "GoModTidy",
+            "Add the missing modules and remove the unused ones.",
+            [
+                paraStart,
+                "The <c>go mod tidy</c> command makes sure that <c>go.mod</c> matches the source code in the module. It adds any missing modules necessary to build the current module's packages and dependencies, removes the unused modules, and adds or removes the missing or unnecessary entries of <c>go.sum</c>.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "tidy"],
+            new Arg[]
+            {
+                erroneousArg,
+                verboseArg,
+                printCmdArg,
+                diffArg,
+                goVersionArg,
+                new Arg("Compat", "-compat", "string", "Preserve the additional checksums needed for the <c>go</c> command of the indicated major Go release to load the module graph successfully, and error out if that version would load any imported package from a different module version.")
+            }
+        ),
+        new(
+            "GoModVendor",
+            "Make a vendored copy of the dependencies.",
+            [
+                paraStart,
+                "The <c>go mod vendor</c> command resets the main module's vendor directory to include all the packages needed to build and test all the main module's packages. It does not include the test code of the vendored packages.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "vendor"],
+            new Arg[]
+            {
+                erroneousArg,
+                verboseArg,
+                new Arg("OutputDir", "-o", "string", "Create the vendor directory at the given path instead of <c>vendor</c>.")
+            }
+        ),
+        new(
+            "GoModVerify",
+            "Verify that the dependencies have the expected content.",
+            [
+                paraStart,
+                "The <c>go mod verify</c> command checks that the dependencies of the current module, which are stored in a local downloaded source cache, have not been modified since being downloaded. If all the modules are unmodified, it prints <c>all modules verified.</c>",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "verify"],
+            []
+        ),
+        new(
+            "GoModWhy",
+            "Explain why the packages or the modules are needed.",
+            [
+                paraStart,
+                "The <c>go mod why</c> command shows the shortest path in the import graph from the main module to each of the listed packages. With the <c>-m</c> flag it treats the arguments as a list of modules and finds a path to any package in each of the modules.",
+                paraFinish,
+                CreateModRef()
+            ],
+            ["mod", "why"],
+            new Arg[]
+            {
+                packagesArg,
+                new Arg("Modules", "-m", "bool?", "Treat the arguments as a list of modules and find a path to any package in each of the modules."),
+                new Arg("Vendor", "-vendor", "bool?", "Exclude the tests of the dependencies.")
+            }
+        ),
+        new(
+            "GoRun",
+            "Compile and run a Go program.",
+            [
+                paraStart,
+                "The <c>go run</c> command compiles and runs the named main Go package. Typically the package is specified as a list of the <c>.go</c> source files from a single directory, but it may also be an import path, a file system path or a pattern matching a single known package, as in <c>go run .</c>.",
+                paraFinish,
+                paraStart,
+                "By default go run runs the compiled binary directly, and with the <c>-exec</c> flag it invokes the binary through the given program.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["run"],
+            fullBuildFlags.Concat(new[]
+            {
+                new Arg("Package", "", "string", "The main package to compile and run.") { IsProject = true },
+                new Arg("Exec", "-exec", "string", "Invoke the compiled binary through the given program: <c>xprog a.out arguments...</c>.")
+            }).ToArray(),
+            ArgsLast: true
+        ),
+        new(
+            "GoTelemetry",
+            "Manage the telemetry data and the settings.",
+            [
+                paraStart,
+                "The <c>go telemetry</c> command manages the Go telemetry data and settings. The telemetry can be in one of the three modes: <c>off</c>, <c>local</c> or <c>on</c>. In the local mode the counter data is written to the local file system, but is not uploaded to the remote servers.",
+                paraFinish,
+                "<br/><a href=\"https://go.dev/doc/telemetry\">Go telemetry</a><br/>"
+            ],
+            ["telemetry"],
+            new Arg[]
+            {
+                new Arg("Mode", "", "string", "The telemetry mode to set: <c>off</c>, <c>local</c> or <c>on</c>. With no argument the current mode is printed.") { IsProject = true }
+            }
+        ),
+        new(
+            "GoTest",
+            "Test the packages.",
+            [
+                paraStart,
+                "The <c>go test</c> command automates the testing of the packages named by the import paths. It recompiles each package along with any files with names matching the file pattern <c>*_test.go</c>, and prints a summary of the test results followed by the detailed output for each failed package.",
+                paraFinish,
+                paraStart,
+                "As part of building a test binary, go test runs go vet on the package and its test source files. To disable it, use <c>-vet=off</c>, and to run all the checks, use <c>-vet=all</c>. The <c>-json</c> flag also converts the test output to JSON.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["test"],
+            testBuildFlags.Concat(new[]
+            {
+                packagesArg,
+                new Arg("TestBinaryArgs", "-args", "bool?", "Pass the remainder of the command line, everything after <c>-args</c>, to the test binary uninterpreted and unchanged. Because the flag consumes the remainder of the command line, the package list must appear before this flag."),
+                new Arg("Compile", "-c", "bool?", "Compile the test binary to <c>pkg.test</c> in the current directory but do not run it. The file name or the target directory can be changed with <c>-o</c>."),
+                new Arg("Exec", "-exec", "string", "Run the test binary using the given program, in the same way as in <c>go run</c>."),
+                new Arg("Json", "-json", "bool?", "Convert the test output to JSON suitable for the automated processing, as described by <c>go doc test2json</c>. Also emits the build output in JSON."),
+                outputArg
+            }).ToArray()
+        ),
+        new(
+            "GoTool",
+            "Run the specified go tool.",
+            [
+                paraStart,
+                "The <c>go tool</c> command runs the go tool command identified by the arguments. Go ships with a number of the builtin tools, and additional tools may be defined in the <c>go.mod</c> of the current module with the <c>tool</c> directive, which <c>go get -tool</c> can add. With no arguments it prints the list of the known tools.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["tool"],
+            new Arg[]
+            {
+                new Arg("Command", "", "string", "The go tool command to run: the full package path of a tool declared with a <c>tool</c> directive or its binary name, which is the last element of the package path, when it is unique among the declared tools.") { IsProject = true },
+                dryRunArg,
+                directoryArg,
+                overlayArg,
+                modCacheRwArg,
+                modFileArg
+            },
+            ArgsLast: true
+        ),
+        new(
+            "GoVersion",
+            "Print the Go version.",
+            [
+                paraStart,
+                "The <c>go version</c> command prints the build information for the Go binary files. It reports the Go version used to build each of the named files. If no files are named, it prints its own version information, and if a directory is named, it walks that directory recursively looking for the recognized Go binaries.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["version"],
+            new Arg[]
+            {
+                new Arg("Files", "", "IEnumerable<string>", "The Go binary files or directories to report the version for.") { IsProject = true, IsCollection = true },
+                new Arg("ModulesInfo", "-m", "bool?", "Print the embedded module version information of each file, when available."),
+                new Arg("Verbose", "-v", "bool?", "Report the unrecognized files found during a directory scan."),
+                new Arg("Json", "-json", "bool?", "Output the <c>runtime/debug.BuildInfo</c> in JSON format. It requires <c>-m</c>.")
+            }
+        ),
+        new(
+            "GoVet",
+            "Report the likely mistakes in the packages.",
+            [
+                paraStart,
+                "The <c>go vet</c> command runs the Go vet tool, cmd/vet, on the named packages and reports the diagnostics. The <c>-vettool</c> flag selects a different analysis tool with the alternative or the additional checks.",
+                paraFinish,
+                CreateCliRef()
+            ],
+            ["vet"],
+            buildFlags.Concat(new[]
+            {
+                packagesArg,
+                new Arg("Context", "-c", "int?", "Display the offending line with this many lines of context, -1 by default."),
+                new Arg("Json", "-json", "bool?", "Emit the JSON output."),
+                new Arg("Fix", "-fix", "bool?", "Instead of printing each diagnostic, apply its first fix, if any."),
+                diffArg,
+                new Arg("VetTool", "-vettool", "string", "Select a different analysis tool with the alternative or the additional checks, built atop <c>golang.org/x/tools/go/analysis/unitchecker</c>.")
+            }).ToArray()
+        ),
+        new(
+            "GoWork",
+            "Provide access to the operations on the workspaces.",
+            [
+                paraStart,
+                "The <c>go work</c> command provides access to the operations on the workspaces. The subcommands are <c>edit</c>, <c>init</c>, <c>sync</c>, <c>use</c> and <c>vendor</c>, and each of them has its own typed command.",
+                paraFinish,
+                paraStart,
+                "A workspace is specified by a <c>go.work</c> file that specifies a set of the module directories with the <c>use</c> directive. These modules are used as the root modules by the go command for the builds and the related operations.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work"],
+            []
+        ),
+        new(
+            "GoWorkEdit",
+            "Edit go.work from the tools or the scripts.",
+            [
+                paraStart,
+                "The <c>go work edit</c> command provides a command-line interface for editing <c>go.work</c>, for use primarily by the tools or the scripts. It only reads <c>go.work</c> and does not look up the information about the modules involved. If no file is specified, it looks for a <c>go.work</c> file in the current directory and its parent directories.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work", "edit"],
+            new Arg[]
+            {
+                new Arg("File", "", "string", "The <c>go.work</c> file to edit.") { IsProject = true },
+                new Arg("Fmt", "-fmt", "bool?", "Reformat the <c>go.work</c> file without making other changes. This reformatting is implied by any other modification."),
+                new Arg("Godebug", "-godebug", "IEnumerable<string>", "Add a <c>godebug key=value</c> line, replacing any existing godebug lines with the given key.") { IsCollection = true },
+                new Arg("DropGodebug", "-dropgodebug", "IEnumerable<string>", "Drop any existing godebug lines with the given key.") { IsCollection = true },
+                new Arg("Use", "-use", "IEnumerable<string>", "Add a use directive from the <c>go.work</c> file's set of the module directories.") { IsCollection = true },
+                new Arg("DropUse", "-dropuse", "IEnumerable<string>", "Drop the use directive from the <c>go.work</c> file's set of the module directories.") { IsCollection = true },
+                new Arg("Replace", "-replace", "IEnumerable<string>", "Add a replacement of the given module path and version pair, in the format <c>old[@v]=new[@v]</c>.") { IsCollection = true },
+                new Arg("DropReplace", "-dropreplace", "IEnumerable<string>", "Drop the replacement of the given module path and version pair.") { IsCollection = true },
+                goVersionArg,
+                new Arg("Toolchain", "-toolchain", "string", "Set the Go toolchain to use, for example <c>go1.26</c>. The name <c>none</c> removes the toolchain directive."),
+                editPrintArg,
+                editJsonArg
+            }
+        ),
+        new(
+            "GoWorkInit",
+            "Initialize a workspace file.",
+            [
+                paraStart,
+                "The <c>go work init</c> command initializes and writes a new <c>go.work</c> file in the current directory, creating a new workspace at the current directory. Each argument path is added to a use directive, and the current go version is also listed in the <c>go.work</c> file.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work", "init"],
+            new Arg[] { moduleDirsArg }
+        ),
+        new(
+            "GoWorkSync",
+            "Sync the workspace build list to the modules.",
+            [
+                paraStart,
+                "The <c>go work sync</c> command syncs the workspace's build list back to the workspace's modules. The build list is generated using the Minimal Version Selection algorithm and then synced back to each of the modules specified in the workspace.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work", "sync"],
+            []
+        ),
+        new(
+            "GoWorkUse",
+            "Add the modules to the workspace file.",
+            [
+                paraStart,
+                "The <c>go work use</c> command provides a command-line interface for adding the directories, optionally recursively, to a <c>go.work</c> file. A use directive is added for each argument directory that exists, and removed for each one that does not.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work", "use"],
+            new Arg[]
+            {
+                moduleDirsArg,
+                new Arg("Recursive", "-r", "bool?", "Search recursively for the modules in the argument directories. The symlinks to the directories inside the argument tree are ignored.")
+            }
+        ),
+        new(
+            "GoWorkVendor",
+            "Make a vendored copy of the workspace dependencies.",
+            [
+                paraStart,
+                "The <c>go work vendor</c> command resets the workspace's vendor directory to include all the packages needed to build and test all the workspace's packages. It does not include the test code of the vendored packages.",
+                paraFinish,
+                CreateWorkRef()
+            ],
+            ["work", "vendor"],
+            new Arg[]
+            {
+                erroneousArg,
+                verboseArg,
+                new Arg("OutputDir", "-o", "string", "Create the vendor directory at the given path instead of <c>vendor</c>.")
+            }
+        )
+    };
+#>
+<#
+    foreach (var command in commands)
+    {
+        var name = command.Name;
+        var description = command.Description;
+        var comments = command.Comments;
+        var words = command.CommandArgs;
+        var args = command.Args;
+        var orderedArgs = args.Where(i => i.IsCollection).Concat(args.Where(i => !i.IsCollection)).ToArray();
+        var argsLast = command.ArgsLast;
+#>
+
+/// <summary>
+/// <#= description #>
+<#
+        foreach (var comment in comments)
+        {
+#>
+/// <#= comment #>
+<#
+        }
+#>
+/// </summary>
+/// <param name="Args">Specifies the set of command line arguments to use when starting the tool. They are placed <#= argsLast ? "after all the other arguments, so the arguments that are not modelled explicitly, such as the arguments of the program or of the tool, are passed to it" : "after the options and before the positional arguments, so the arguments that are not modelled explicitly can be passed here" #>.</param>
+/// <param name="Vars">Specifies the set of environment variables that apply to this process and its child processes.</param>
+<#
+        foreach (var arg in args.Where(i => i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ExecutablePath">Overrides the tool executable path.</param>
+/// <param name="WorkingDirectory">Specifies the working directory for the tool to be started.</param>
+<#
+        foreach (var arg in args.Where(i => !i.IsCollection))
+        {
+#>
+/// <param name="<#= arg.PropertyName #>"><#= arg.Comments #></param>
+<#
+        }
+#>
+/// <param name="ShortName">Specifies a short name for this operation.</param>
+[Target]
+public partial record <#= name #>(
+    IEnumerable<string> Args,
+    IEnumerable<(string name, string value)> Vars,
+<#
+        var initializer = string.Join(", ", new[] { "args", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        var fullInitializer = string.Join(", ", new[] { "[]", "[]" }.Concat(Enumerable.Repeat("[]", args.Count(i => i.IsCollection))));
+        foreach (var arg in orderedArgs)
+        {
+            var type = arg.Type;
+            var defaultValue = string.Empty;
+            if (!string.IsNullOrWhiteSpace(arg.DefaultValue))
+            {
+                defaultValue = $" = {arg.DefaultValue}";
+            }
+            else if (type == "string")
+            {
+                defaultValue = " = \"\"";
+            }
+            else if (!arg.IsCollection)
+            {
+                defaultValue = " = null";
+            }
+#>
+    <#= type #> <#= arg.PropertyName #><#= defaultValue #>,
+<#
+        }
+#>
+    string ExecutablePath = "",
+    string WorkingDirectory = "",
+    string ShortName = "")
+{
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    /// <param name="args">Specifies the set of command line arguments to use when starting the tool.</param>
+    public <#= name #>(params string[] args)
+        : this(<#= initializer #>)
+    {
+    }
+
+    /// <summary>
+    /// Create a new instance of the command.
+    /// </summary>
+    public <#= name #>()
+        : this(<#= fullInitializer #>)
+    {
+    }
+
+    /// <inheritdoc/>
+    public IStartInfo GetStartInfo(IHost host)
+    {
+        if (host == null) throw new ArgumentNullException(nameof(host));
+        var cmd = host.CreateCommandLine(ExecutablePath);
+<#
+        var commandWords = string.Join(", ", words.Select(i => $"\"{i}\"").ToArray());
+        if (words.Length > 0)
+        {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= commandWords #>);
+<#
+        }
+
+        var collections = args.Where(i => !i.IsProject).Where(i => i.IsCollection).ToArray();
+        var values = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && !i.Type.StartsWith("bool")).ToArray();
+        var bools = args.Where(i => !i.IsProject).Where(i => !i.IsCollection && !string.IsNullOrWhiteSpace(i.ArgName) && i.Type.StartsWith("bool")).ToArray();
+        var positionals = args.Where(i => i.IsProject).ToArray();
+        foreach (var arg in collections)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        foreach (var arg in values)
+        {
+#>
+        cmd = cmd.AddArgs(<#= arg.PropertyName #>.ToArgs("<#= arg.ArgName #>", "<#= arg.Separator #>"));
+<#
+        }
+
+        if (bools.Length > 0)
+        {
+#>
+        cmd = cmd.AddBooleanArgs(
+<#
+            for (var i = 0; i < bools.Length; i++)
+            {
+#>
+            ("<#= bools[i].ArgName #>", <#= bools[i].PropertyName #>)<#= i < bools.Length - 1 ? "," : "" #>
+<#
+            }
+#>
+        );
+<#
+        }
+
+        if (!argsLast)
+        {
+#>
+        // The unmodelled arguments follow the options and precede the positional arguments.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+
+        foreach (var arg in positionals)
+        {
+            if (arg.IsCollection)
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArray());
+<#
+            }
+            else
+            {
+#>
+        cmd = cmd.AddNotEmptyArgs(<#= arg.PropertyName #>.ToArg());
+<#
+            }
+        }
+
+        if (argsLast)
+        {
+#>
+        // The unmodelled arguments follow all the other ones.
+        cmd = cmd.AddNotEmptyArgs(Args.ToArray());
+<#
+        }
+#>
+
+        return cmd
+            .WithShortName(ToString())
+            .WithWorkingDirectory(WorkingDirectory)
+            .WithVars(Vars.ToArray());
+    }
+
+<#
+        var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
+#>
+    /// <inheritdoc/>
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+}
+<#
+    }
+#>
+<#+
+    public record Arg(
+        string PropertyName,
+        string ArgName,
+        string Type,
+        string Comments)
+    {
+        public string PropertyName { get; } = PropertyName;
+        public string ArgName { get; set; } = ArgName;
+        public string Type { get; } = Type;
+        public string Comments { get; set; } = Comments;
+        public bool IsProject { get; set; }
+        public bool IsCollection { get; set; }
+        public string Separator { get; set; } = "";
+        public string DefaultValue { get; set; }
+    }
+
+    public record Command(
+        string Name,
+        string Description,
+        string[] Comments,
+        string[] CommandArgs,
+        Arg[] Args,
+        bool ArgsLast = false)
+    {
+        public string Name { get; } = Name;
+        public string Description { get; } = Description;
+        public string[] Comments { get; } = Comments;
+        public string[] CommandArgs { get; } = CommandArgs;
+        public Arg[] Args { get; } = Args;
+        public bool ArgsLast { get; } = ArgsLast;
+    }
+#>

@@ -9,11 +9,16 @@ using Docker;
 using DotNet;
 using Gh;
 using Git;
+using GitLab;
+using Go;
+using Jenkins;
 using Jdk;
 using Mvn;
+using Node;
 using Paket;
 using Pwsh;
 using Py;
+using Rust;
 using Unity;
 
 internal record HostComponents(
@@ -22,9 +27,14 @@ internal record HostComponents(
     IDotNetSettings DotNetSettings,
     IGhSettings GhSettings,
     IGitSettings GitSettings,
+    IGitLabSettings GitLabSettings,
+    IGoSettings GoSettings,
+    IJenkinsSettings JenkinsSettings,
     IJdkSettings JdkSettings,
     IMavenSettings MavenSettings,
+    INodeSettings NodeSettings,
     IPythonSettings PythonSettings,
+    IRustSettings RustSettings,
     IUnitySettings UnitySettings,
     ICmakeSettings CmakeSettings,
     ICakeSettings CakeSettings,
