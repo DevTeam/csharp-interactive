@@ -35,6 +35,12 @@ internal class StatisticsPresenter(ILog<StatisticsPresenter> log) : IPresenter<I
                     break;
             }
 
+            // A message the user has already seen is counted above but not repeated here.
+            if (item.IsShown)
+            {
+                continue;
+            }
+
             log.Info(item.Text.AddPrefix(_ => Tab));
         }
 

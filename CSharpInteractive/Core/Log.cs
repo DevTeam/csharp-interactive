@@ -4,65 +4,39 @@ namespace CSharpInteractive.Core;
 
 using HostApi;
 
-[ExcludeFromCodeCoverage]
-internal class Log<T>(
-    ISettings settings,
-    IStdOut stdOut,
-    IStdErr stdErr,
-    IStatisticsRegistry statisticsRegistry)
-    : ILog<T>
+/// <summary>
+/// The log of a host that writes to the standard streams.
+/// </summary>
+/// <typeparam name="T">The type the log belongs to; its name is the default trace origin.</typeparam>
+internal class Log<T> : ILog<T>
 {
-    public void Error(ErrorId id, params Text[] error)
-    {
-        if (error.Length == 0)
-        {
-            return;
-        }
+    private readonly ISettings _settings;
+    private readonly IOutputSink _outputSink;
+    private readonly IStatisticsRegistry _statisticsRegistry;
 
-        error = error.WithDefaultColor(Color.Error);
-        statisticsRegistry.Register(StatisticsType.Error, error);
-        stdErr.WriteLine(error);
+    public Log(
+        ISettings settings,
+        IStdOut stdOut,
+        IStdErr stdErr,
+        IStatisticsRegistry statisticsRegistry)
+    {
+        _settings = settings;
+        _outputSink = new ConsoleOutputSink(stdOut, stdErr);
+        _statisticsRegistry = statisticsRegistry;
     }
 
-    public void Warning(params Text[] warning)
-    {
-        if (warning.Length == 0)
-        {
-            return;
-        }
+    public void Error(ErrorId id, params Text[] error) =>
+        LogRules<T>.Error(_settings, _outputSink, _statisticsRegistry, id, error);
 
-        warning = warning.WithDefaultColor(Color.Warning);
-        statisticsRegistry.Register(StatisticsType.Warning, warning);
-        stdOut.WriteLine(warning);
-    }
+    public void Warning(params Text[] warning) =>
+        LogRules<T>.Warning(_outputSink, _statisticsRegistry, warning);
 
-    public void Summary(params Text[] summary)
-    {
-        if (summary.Length == 0)
-        {
-            return;
-        }
+    public void Summary(params Text[] summary) =>
+        LogRules<T>.Summary(_outputSink, _statisticsRegistry, summary);
 
-        summary = summary.WithDefaultColor(Color.Highlighted);
-        statisticsRegistry.Register(StatisticsType.Summary, summary);
-        stdOut.WriteLine(summary);
-    }
+    public void Info(params Text[] message) =>
+        LogRules<T>.Info(_settings, _outputSink, message);
 
-    public void Info(params Text[] message)
-    {
-        if (settings.VerbosityLevel >= VerbosityLevel.Normal)
-        {
-            stdOut.WriteLine(message.WithDefaultColor(Color.Default));
-        }
-    }
-
-    public void Trace(Func<Text[]> traceMessagesFactory, string origin)
-    {
-        // ReSharper disable once InvertIf
-        if (settings.VerbosityLevel >= VerbosityLevel.Diagnostic)
-        {
-            origin = string.IsNullOrWhiteSpace(origin) ? typeof(T).Name : origin.Trim();
-            stdOut.WriteLine((new Text($"{origin,-40}") + traceMessagesFactory()).WithDefaultColor(Color.Trace));
-        }
-    }
+    public void Trace(Func<Text[]> traceMessagesFactory, string origin = "") =>
+        LogRules<T>.Trace(_settings, _outputSink, traceMessagesFactory, origin);
 }

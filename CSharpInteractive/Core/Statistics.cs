@@ -48,14 +48,17 @@ internal class Statistics : IStatisticsRegistry, IStatistics, ICommandLineStatis
         return Disposable.Create(() => _stopwatch.Stop());
     }
 
-    public void Register(StatisticsType type, Text[] message)
+    public void Register(StatisticsType type, Text[] message) =>
+        Register(type, message, false);
+
+    public void Register(StatisticsType type, Text[] message, bool isShown)
     {
         message = message.Trim();
         if (!message.IsEmptyOrWhiteSpace())
         {
             lock (_lockObject)
             {
-                _items.Add(new StatisticsItem(type, message));
+                _items.Add(new StatisticsItem(type, message, isShown));
             }
         }
     }

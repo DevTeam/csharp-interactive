@@ -1,0 +1,105 @@
+// ReSharper disable UnusedTypeParameter
+
+namespace CSharpInteractive.Core;
+
+using HostApi;
+
+/// <summary>
+/// The rules every log follows, so a caller does not care which implementation is active.
+/// </summary>
+/// <remarks>
+/// <list type="bullet">
+/// <item><see cref="Error"/>, <see cref="Warning"/> and <see cref="Summary"/> ignore an empty text and
+/// register the rest in the statistics;</item>
+/// <item><see cref="Info"/> writes a line when the verbosity level is at least <see cref="VerbosityLevel.Normal"/>,
+/// so a call without a text prints an empty line;</item>
+/// <item><see cref="Trace"/> writes a line only at <see cref="VerbosityLevel.Diagnostic"/> and prefixes it
+/// with the origin, which is the type name by default.</item>
+/// </list>
+/// A message goes to the single <see cref="IOutputSink"/>, which knows the level, the category and whether
+/// the user sees the message at once.
+/// </remarks>
+internal static class LogRules<T>
+{
+    public static void Error(
+        ISettings settings,
+        IOutputSink outputSink,
+        IStatisticsRegistry statisticsRegistry,
+        ErrorId id,
+        Text[] error)
+    {
+        if (error.Length == 0)
+        {
+            return;
+        }
+
+        error = error.WithDefaultColor(Color.Error);
+        Register(outputSink, statisticsRegistry, StatisticsType.Error, error);
+        outputSink.Write(OutputMessage.Error(id, OutputCategory.Host, error));
+    }
+
+    public static void Warning(
+        IOutputSink outputSink,
+        IStatisticsRegistry statisticsRegistry,
+        Text[] warning)
+    {
+        if (warning.Length == 0)
+        {
+            return;
+        }
+
+        warning = warning.WithDefaultColor(Color.Warning);
+        Register(outputSink, statisticsRegistry, StatisticsType.Warning, warning);
+        outputSink.Write(OutputMessage.Warning(OutputCategory.Host, warning));
+    }
+
+    public static void Summary(
+        IOutputSink outputSink,
+        IStatisticsRegistry statisticsRegistry,
+        Text[] summary)
+    {
+        if (summary.Length == 0)
+        {
+            return;
+        }
+
+        summary = summary.WithDefaultColor(Color.Highlighted);
+        Register(outputSink, statisticsRegistry, StatisticsType.Summary, summary);
+        outputSink.Write(new OutputMessage(OutputLevel.Summary, OutputCategory.Host, summary));
+    }
+
+    public static void Info(ISettings settings, IOutputSink outputSink, Text[] message)
+    {
+        if (settings.VerbosityLevel < VerbosityLevel.Normal)
+        {
+            return;
+        }
+
+        outputSink.Write(OutputMessage.Info(OutputCategory.Host, message.WithDefaultColor(Color.Default), StandardStream.Out));
+    }
+
+    public static void Trace(ISettings settings, IOutputSink outputSink, Func<Text[]> traceMessagesFactory, string origin)
+    {
+        if (settings.VerbosityLevel < VerbosityLevel.Diagnostic)
+        {
+            return;
+        }
+
+        origin = string.IsNullOrWhiteSpace(origin) ? typeof(T).Name : origin.Trim();
+        var text = (new Text($"{origin,-40}") + traceMessagesFactory()).WithDefaultColor(Color.Trace);
+        outputSink.Write(new OutputMessage(OutputLevel.Trace, OutputCategory.Host, text));
+    }
+
+    private static void Register(IOutputSink outputSink, IStatisticsRegistry statisticsRegistry, StatisticsType type, Text[] text)
+    {
+        // A message the user already sees is counted but not repeated by the summary.
+        // A message that only the build log shows keeps its text there, so the console summary does not repeat it.
+        if (outputSink.ShowsImmediately)
+        {
+            statisticsRegistry.Register(type, text, true);
+            return;
+        }
+
+        statisticsRegistry.Register(type, text);
+    }
+}
