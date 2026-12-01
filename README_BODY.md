@@ -90,6 +90,35 @@ dotnet csi [options] [--] [script] [script arguments]
 
 Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
+## Output
+
+The host writes its own messages and the output of child processes to `stdOut` and `stdErr` through one serialized channel, so a line from a child process never splits a line of the host or a TeamCity service message.
+
+### Colors
+
+The host colorizes its output on a terminal and follows the usual environment conventions for CI:
+
+| Variable | Effect |
+|---|---|
+| `NO_COLOR` | Set to a non-empty value to disable any color, including the ANSI escape sequences. |
+| `FORCE_COLOR` | Set to a non-empty value to write the ANSI escape sequences into a redirected stream, which is what a CI log viewer needs. |
+| `TERM=dumb` | A terminal without attributes: no ANSI escape sequences are written. |
+
+A redirected stream is never colorized unless `FORCE_COLOR` is set, and the console color of the host is not changed for such a stream. When `FORCE_COLOR` is set, the codes of a redirected stream are the same as on a terminal.
+
+### Encoding of a child process output
+
+By default the output of a child process is decoded automatically: a valid UTF-8 sequence is decoded as UTF-8, and the rest uses the OEM code page of the current culture. Set `CSI_CHILD_OUTPUT_ENCODING` to select the decoding explicitly:
+
+| Value | Encoding |
+|---|---|
+| `utf-8`, `utf8` | UTF-8 without a byte order mark. |
+| `oem`, `console` | The OEM code page of the current culture, for example 866. |
+| `ansi` | The ANSI code page of the current culture, for example 1251. |
+| A number, for example `1251` | That code page. |
+
+An unknown value is ignored and traced, so the automatic detection is used. The automatic detection is a heuristic: text that is a valid UTF-8 sequence is decoded as UTF-8, so a code page that produces such a sequence would be read as UTF-8. Set the variable when a child process is known to write a specific encoding.
+
 ## NuGet packages
 
 | Package | Use it to | Install |
