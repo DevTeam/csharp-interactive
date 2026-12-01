@@ -88,7 +88,7 @@ internal class ProcessManager : IProcessManager
     {
         if (timeout != TimeSpan.Zero)
         {
-            return _process.WaitForExit((int)timeout.TotalMilliseconds);
+            return _process.WaitForExit(GetMilliseconds(timeout));
         }
 
         _process.WaitForExit();
@@ -158,6 +158,26 @@ internal class ProcessManager : IProcessManager
         {
             _processOutputWriter.Write(output);
         }
+    }
+
+    /// <summary>
+    /// Converts a timeout to the milliseconds for the <see cref="Process.WaitForExit(int)"/>.
+    /// </summary>
+    /// <remarks>
+    /// A cast of a huge <see cref="TimeSpan.TotalMilliseconds"/> to <see cref="int"/> is negative, and
+    /// <see cref="Process.WaitForExit(int)"/> rejects any negative value except -1. Such a timeout means
+    /// "wait indefinitely", so it is saturated to <see cref="int.MaxValue"/>.
+    /// </remarks>
+    internal static int GetMilliseconds(TimeSpan timeout)
+    {
+        var milliseconds = timeout.TotalMilliseconds;
+        if (milliseconds >= int.MaxValue)
+        {
+            return int.MaxValue;
+        }
+
+        // A negative timeout other than -1 means the same as -1: wait indefinitely.
+        return milliseconds <= 0 ? Timeout.Infinite : (int)milliseconds;
     }
 
     public void Dispose()

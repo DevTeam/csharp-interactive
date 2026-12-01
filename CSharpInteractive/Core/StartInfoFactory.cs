@@ -3,13 +3,13 @@
 namespace CSharpInteractive.Core;
 
 using System.Diagnostics;
-using System.Text;
 using HostApi;
 
 internal class StartInfoFactory(
     ILog<StartInfoFactory> log,
     IEnvironment environment,
-    IStartInfoDescription startInfoDescription) : IStartInfoFactory
+    IStartInfoDescription startInfoDescription,
+    IHostEnvironment hostEnvironment) : IStartInfoFactory
 {
     public ProcessStartInfo Create(IStartInfo info)
     {
@@ -23,6 +23,7 @@ internal class StartInfoFactory(
             log.Trace(() => [new Text($"The working directory has been replaced with the directory \"{workingDirectory}\".")], description);
         }
 
+        var outputEncoding = ProcessOutputEncoding.Resolve(hostEnvironment.GetEnvironmentVariable(ProcessOutputEncoding.OverrideVariableName));
         var startInfo = new ProcessStartInfo
         {
             FileName = info.ExecutablePath,
@@ -31,11 +32,11 @@ internal class StartInfoFactory(
             CreateNoWindow = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
-            StandardErrorEncoding = Encoding.UTF8,
-            StandardOutputEncoding = Encoding.UTF8
+            StandardErrorEncoding = outputEncoding,
+            StandardOutputEncoding = outputEncoding
         };
 
-        log.Trace(() => [new Text($"File name: \"{startInfo.FileName}\".")], description);
+        log.Trace(() => [new Text($"File name: \"{startInfo.FileName}\"."), Text.NewLine, new Text($"Output encoding: {outputEncoding.WebName} ({outputEncoding.CodePage}).")], description);
 
         foreach (var arg in info.Args)
         {

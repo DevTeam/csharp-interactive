@@ -4,6 +4,7 @@ public class StartInfoFactoryTests
 {
     private readonly Mock<IEnvironment> _environment = new();
     private readonly Mock<IStartInfoDescription> _startInfoDescription = new();
+    private readonly Mock<IHostEnvironment> _hostEnvironment = new();
 
     [Fact]
     public void ShouldCreateStartInfo()
@@ -41,8 +42,56 @@ public class StartInfoFactoryTests
         startInfo.WorkingDirectory.ShouldBe("WD");
     }
 
+    [Fact]
+    public void ShouldNotForceUtf8ForChildProcessOutput()
+    {
+        // Given
+        var instance = CreateInstance();
+
+        // When
+        var startInfo = instance.Create(new CommandLine("WhoAmI"));
+
+        // Then
+        startInfo.StandardOutputEncoding.ShouldBeSameAs(startInfo.StandardErrorEncoding);
+        // The console tools of Windows write the OEM code page, so a forced UTF-8 turns their Cyrillic into '????'.
+        startInfo.StandardOutputEncoding.ShouldNotBe(System.Text.Encoding.UTF8);
+        startInfo.StandardOutputEncoding.ShouldBeOfType<AutoDetectEncoding>();    }
+
+    [Theory]
+    [InlineData("utf-8")]
+    [InlineData("UTF8")]
+    [InlineData("65001")]
+    public void ShouldUseUtf8WhenOverridden(string overrideValue)
+    {
+        // Given
+        _hostEnvironment.Setup(i => i.GetEnvironmentVariable(ProcessOutputEncoding.OverrideVariableName)).Returns(overrideValue);
+        var instance = CreateInstance();
+
+        // When
+        var startInfo = instance.Create(new CommandLine("WhoAmI"));
+
+        // Then
+        startInfo.StandardOutputEncoding!.WebName.ShouldBe(System.Text.Encoding.UTF8.WebName);
+        startInfo.StandardErrorEncoding!.WebName.ShouldBe(System.Text.Encoding.UTF8.WebName);
+    }
+
+    [Fact]
+    public void ShouldFallBackToAutoDetectWhenOverrideIsUnknown()
+    {
+        // Given
+        _hostEnvironment.Setup(i => i.GetEnvironmentVariable(ProcessOutputEncoding.OverrideVariableName)).Returns("unknown-encoding");
+        var instance = CreateInstance();
+
+        // When
+        var startInfo = instance.Create(new CommandLine("WhoAmI"));
+
+        // Then
+        startInfo.StandardOutputEncoding.ShouldBeOfType<AutoDetectEncoding>();
+    }
+
     private StartInfoFactory CreateInstance() =>
         new(Mock.Of<ILog<StartInfoFactory>>(),
             _environment.Object,
-            _startInfoDescription.Object);
+            _startInfoDescription.Object,
+            _hostEnvironment.Object);
 }
