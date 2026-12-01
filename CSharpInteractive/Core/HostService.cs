@@ -27,8 +27,14 @@ internal class HostService(
 
     public void WriteLine() => stdOut.WriteLine();
 
-    public void WriteLine<T>(T line, Color color = Color.Default) =>
-        stdOut.WriteLine(new Text(line?.ToString() ?? string.Empty, color));
+    // The concrete implementation is reached through IHost, so the overloads are chosen against the interface.
+    public void WriteLine<T>(T line, Color color = Color.Default)
+    {
+        var text = line is Text value
+            ? value.Color == Color.Default ? value with {Color = color} : value
+            : new Text(line?.ToString() ?? string.Empty, color);
+        stdOut.WriteLine(text);
+    }
 
     public void WriteLine(params Text[] line) => stdOut.WriteLine(line);
 
@@ -42,7 +48,7 @@ internal class HostService(
 
     public void Error(params Text[] error) => log.Error(new ErrorId("Unknown"), error);
 
-    public void Error(string errorId, params Text[] error) => log.Error(new ErrorId("Unknown"), error);
+    public void Error(string errorId, params Text[] error) => log.Error(new ErrorId(errorId), error);
 
     public void Warning(string? warning)
     {

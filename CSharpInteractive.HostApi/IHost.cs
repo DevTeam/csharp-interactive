@@ -5,6 +5,7 @@
 namespace HostApi;
 
 using System.Diagnostics.Contracts;
+using System.Runtime.CompilerServices;
 
 /// <summary>
 /// An abstraction for API host.
@@ -63,6 +64,7 @@ public interface IHost
     /// <param name="line">Any value that will be converted to a line.</param>
     /// <param name="color">Line color, optional.</param>
     /// <typeparam name="T">The type of the value to be converted to a line.</typeparam>
+    [OverloadResolutionPriority(0)]
     void WriteLine<T>(T line, Color color = Color.Default);
 
     /// <summary>
@@ -74,6 +76,7 @@ public interface IHost
     /// </example>
     /// </summary>
     /// <param name="line">Any value that will be converted to a line.</param>
+    [OverloadResolutionPriority(1)]
     void WriteLine(params Text[] line);
 
     /// <summary>
@@ -87,6 +90,7 @@ public interface IHost
     /// </summary>
     /// <param name="error">Error message.</param>
     /// <param name="errorId">Unique error identifier, optional.</param>
+    [OverloadResolutionPriority(2)]
     void Error(string? error, string? errorId = null);
 
     /// <summary>
@@ -98,6 +102,7 @@ public interface IHost
     /// </example>
     /// </summary>
     /// <param name="error">Error message.</param>
+    [OverloadResolutionPriority(0)]
     void Error(params Text[] error);
 
     /// <summary>
@@ -110,6 +115,7 @@ public interface IHost
     /// </summary>
     /// <param name="errorId">Unique error identifier, optional.</param>
     /// <param name="error">Error message.</param>
+    [OverloadResolutionPriority(1)]
     void Error(string errorId, params Text[] error);
 
     /// <summary>

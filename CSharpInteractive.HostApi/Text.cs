@@ -1,7 +1,5 @@
 ﻿namespace HostApi;
 
-using System.Text;
-
 /// <summary>
 /// Represents text with a color.
 /// </summary>
@@ -55,20 +53,7 @@ public readonly record struct Text(string Value = "", Color Color = Color.Defaul
     public static implicit operator Text (string text) => new(text);
 
     /// <inheritdoc/>
-    public override string ToString()
-    {
-        var sb = new StringBuilder();
-        sb.Append(Value);
-        // ReSharper disable once InvertIf
-        if (Color != Color.Default)
-        {
-            sb.Append('[');
-            sb.Append(Color);
-            sb.Append(']');
-        }
-
-        return sb.ToString();
-    }
+    public override string ToString() => Value;
 
     /// <summary>
     /// Combines two <see cref="Text"/> instances into an array.

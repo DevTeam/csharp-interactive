@@ -62,6 +62,61 @@ public class HostServiceTests
     }
 
     [Fact]
+    public void ShouldWriteLineWithColor()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.WriteLine("Out", Color.Highlighted);
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Out" && text[0].Color == Color.Highlighted)));
+    }
+
+    [Fact]
+    public void ShouldWriteLineOfColoredTextViaGenericOverload()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.WriteLine<Text>(new Text("Out", Color.Error));
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Out" && text[0].Color == Color.Error)));
+    }
+
+    [Fact]
+    public void ShouldWriteLineOfTextWithDefaultColorUsingExplicitColor()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.WriteLine<Text>(new Text("Out"), Color.Trace);
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Out" && text[0].Color == Color.Trace)));
+    }
+
+    [Fact]
+    public void ShouldWriteLineOfTextArray()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.WriteLine(new Text("Out", Color.Highlighted), new Text("In"));
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.Is<Text[]>(text =>
+            text.Length == 2
+            && text[0].Value == "Out" && text[0].Color == Color.Highlighted
+            && text[1].Value == "In" && text[1].Color == Color.Default)));
+    }
+
+    [Fact]
     public void ShouldSendError()
     {
         // Given
@@ -72,6 +127,90 @@ public class HostServiceTests
 
         // Then
         _log.Verify(i => i.Error(new ErrorId("Id"), "Err"));
+    }
+
+    [Fact]
+    public void ShouldSendErrorOfSingleTextWithUnknownId()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error(new Text("Err"));
+
+        // Then
+        _log.Verify(i => i.Error(new ErrorId("Unknown"), It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Err")));
+    }
+
+    [Fact]
+    public void ShouldSendErrorOfSingleTextWithRealId()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error("ERR1", new Text("Err"));
+
+        // Then
+        _log.Verify(i => i.Error(new ErrorId("ERR1"), It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Err")));
+    }
+
+    [Fact]
+    public void ShouldSendErrorOfColoredTextWithRealId()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error("ERR1", "Err".WithColor(Color.Error));
+
+        // Then
+        _log.Verify(i => i.Error(
+            new ErrorId("ERR1"),
+            It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Err" && text[0].Color == Color.Error)));
+    }
+
+    [Fact]
+    public void ShouldSendErrorOfSeveralTextsWithRealId()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error("ERR1", new Text("a"), new Text("b"));
+
+        // Then
+        _log.Verify(i => i.Error(
+            new ErrorId("ERR1"),
+            It.Is<Text[]>(text => text.Length == 2 && text[0].Value == "a" && text[1].Value == "b")));
+    }
+
+    [Fact]
+    public void ShouldSendErrorOfSeveralTextsWithUnknownId()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error(new Text("a"), new Text("b"));
+
+        // Then
+        _log.Verify(i => i.Error(
+            new ErrorId("Unknown"),
+            It.Is<Text[]>(text => text.Length == 2 && text[0].Value == "a" && text[1].Value == "b")));
+    }
+
+    [Fact]
+    public void ShouldNotSendNullError()
+    {
+        // Given
+        var host = CreateInstance();
+
+        // When
+        host.Error(null);
+
+        // Then
+        _log.Verify(i => i.Error(It.IsAny<ErrorId>(), It.IsAny<Text[]>()), Times.Never);
     }
 
     [Fact]
@@ -155,6 +294,6 @@ public class HostServiceTests
     private static bool CheckTrace(IReadOnlyList<Text> text) =>
         text is [{Value: "Trace", Color: Color.Default}];
 
-    private HostService CreateInstance() =>
-        new(_log.Object, _settings.Object, _stdOut.Object, _properties.Object);
+    private IHost CreateInstance() =>
+        new HostService(_log.Object, _settings.Object, _stdOut.Object, _properties.Object);
 }
