@@ -23,11 +23,17 @@ public class ProcessOutputEncodingTests
     public void ShouldResolveOemCodePage(string value) =>
         ProcessOutputEncoding.TryParse(value)?.CodePage.ShouldBe(ProcessOutputEncoding.GetOemEncoding().CodePage);
 
+    // The ANSI code page of the current culture, for example 1251 in a Russian culture and 1252 in an English one.
+    [Fact]
+    public void ShouldResolveAnsiCodePage() =>
+        ProcessOutputEncoding.TryParse("ansi")?.CodePage.ShouldBe(System.Globalization.CultureInfo.CurrentCulture.TextInfo.ANSICodePage);
+
+    // A code page number is resolved as that very code page, whatever the current culture is.
     [Theory]
-    [InlineData("ansi")]
     [InlineData("1251")]
-    public void ShouldResolveAnsiCodePage(string value) =>
-        ProcessOutputEncoding.TryParse(value)?.CodePage.ShouldBe(System.Globalization.CultureInfo.CurrentCulture.TextInfo.ANSICodePage);
+    [InlineData("1252")]
+    public void ShouldResolveCodePageNumberOfAnsiCandidate(string value) =>
+        ProcessOutputEncoding.TryParse(value)?.CodePage.ShouldBe(int.Parse(value, System.Globalization.CultureInfo.InvariantCulture));
 
     [Fact]
     public void ShouldResolveCodePageNumber() =>
