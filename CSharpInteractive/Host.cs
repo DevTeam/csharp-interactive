@@ -150,6 +150,17 @@ public static class Components
     public static void WriteLine(params Text[] line) => CurHost.WriteLine(line);
 
     /// <summary>
+    /// Writes a text with its own color to stdOut.
+    /// <example>
+    /// <code>
+    /// WriteLine(new Text("Hello !", Color.Highlighted));
+    /// </code>
+    /// </example>
+    /// </summary>
+    /// <param name="line">Text to be written.</param>
+    public static void WriteLine(Text line) => CurHost.WriteLine(line);
+
+    /// <summary>
     /// Writes an error to stdErr. This error will affect the summary run statistics.
     /// <example>
     /// <code>
@@ -184,6 +195,18 @@ public static class Components
     /// <param name="errorId">Unique error identifier, optional.</param>
     /// <param name="error">Error message.</param>
     public static void Error(string errorId, params Text[] error) => CurHost.Error(errorId, error);
+
+    /// <summary>
+    /// Writes an error to stdErr. This error will affect the summary run statistics.
+    /// <example>
+    /// <code>
+    /// Error("ERR327", new Text("Error details", Color.Error));
+    /// </code>
+    /// </example>
+    /// </summary>
+    /// <param name="errorId">Unique error identifier.</param>
+    /// <param name="error">Error message.</param>
+    public static void Error(string errorId, Text error) => CurHost.Error(errorId, error);
 
     /// <summary>
     /// Writes a warning to stdOut. This warning will affect the summary run statistics.

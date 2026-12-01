@@ -38,6 +38,8 @@ internal class HostService(
 
     public void WriteLine(params Text[] line) => stdOut.WriteLine(line);
 
+    public void WriteLine(Text line) => stdOut.WriteLine(line);
+
     public void Error(string? error, string? errorId = null)
     {
         if (error != null)
@@ -49,6 +51,8 @@ internal class HostService(
     public void Error(params Text[] error) => log.Error(new ErrorId("Unknown"), error);
 
     public void Error(string errorId, params Text[] error) => log.Error(new ErrorId(errorId), error);
+
+    public void Error(string errorId, Text error) => log.Error(new ErrorId(errorId), error);
 
     public void Warning(string? warning)
     {

@@ -12,12 +12,14 @@ public class HostApiContractTests
 {
     private const string GenericCall = "WriteLine<T>";
     private const string TextArrayCall = "WriteLine(Text[])";
+    private const string TextCall = "WriteLine(Text)";
     private const string ErrorTextArrayCall = "Error(string, Text[])";
     private const string ErrorTextCall = "Error(Text[])";
     private const string ErrorStringCall = "Error(string, string?)";
+    private const string ErrorIdTextCall = "Error(string, Text)";
 
     [Fact]
-    public void ShouldResolveWriteLineOfColoredTextAsTextArray()
+    public void ShouldResolveWriteLineOfColoredTextAsSingleText()
     {
         // Given
         var (host, recorder) = CreateHost();
@@ -26,12 +28,12 @@ public class HostApiContractTests
         host.WriteLine(new Text("X", Color.Highlighted));
 
         // Then
-        recorder.Calls.ShouldBe([TextArrayCall]);
+        recorder.Calls.ShouldBe([TextCall]);
         recorder.Lines.ShouldBe([new Text("X", Color.Highlighted)]);
     }
 
     [Fact]
-    public void ShouldResolveWriteLineOfTextAsTextArray()
+    public void ShouldResolveWriteLineOfTextAsSingleText()
     {
         // Given
         var (host, recorder) = CreateHost();
@@ -40,12 +42,12 @@ public class HostApiContractTests
         host.WriteLine(new Text("X"));
 
         // Then
-        recorder.Calls.ShouldBe([TextArrayCall]);
+        recorder.Calls.ShouldBe([TextCall]);
         recorder.Lines.ShouldBe([new Text("X")]);
     }
 
     [Fact]
-    public void ShouldResolveWriteLineOfColoredStringAsTextArray()
+    public void ShouldResolveWriteLineOfColoredStringAsSingleText()
     {
         // Given
         var (host, recorder) = CreateHost();
@@ -54,7 +56,7 @@ public class HostApiContractTests
         host.WriteLine("X".WithColor(Color.Highlighted));
 
         // Then
-        recorder.Calls.ShouldBe([TextArrayCall]);
+        recorder.Calls.ShouldBe([TextCall]);
         recorder.Lines.ShouldBe([new Text("X", Color.Highlighted)]);
     }
 
@@ -116,7 +118,7 @@ public class HostApiContractTests
     }
 
     [Fact]
-    public void ShouldResolveErrorWithIdAndTextAsIdPlusTextArray()
+    public void ShouldResolveErrorWithIdAndTextAsIdPlusSingleText()
     {
         // Given
         var (host, recorder) = CreateHost();
@@ -125,13 +127,13 @@ public class HostApiContractTests
         host.Error("ERR1", new Text("detail"));
 
         // Then
-        recorder.Calls.ShouldBe([ErrorTextArrayCall]);
+        recorder.Calls.ShouldBe([ErrorIdTextCall]);
         recorder.ErrorIds.ShouldBe(["ERR1"]);
         recorder.Lines.ShouldBe([new Text("detail")]);
     }
 
     [Fact]
-    public void ShouldResolveErrorWithIdAndColoredStringAsIdPlusTextArray()
+    public void ShouldResolveErrorWithIdAndColoredStringAsIdPlusSingleText()
     {
         // Given
         var (host, recorder) = CreateHost();
@@ -140,7 +142,7 @@ public class HostApiContractTests
         host.Error("ERR1", "detail".WithColor(Color.Error));
 
         // Then
-        recorder.Calls.ShouldBe([ErrorTextArrayCall]);
+        recorder.Calls.ShouldBe([ErrorIdTextCall]);
         recorder.ErrorIds.ShouldBe(["ERR1"]);
         recorder.Lines.ShouldBe([new Text("detail", Color.Error)]);
     }
@@ -200,6 +202,38 @@ public class HostApiContractTests
         // Then
         recorder.Calls.ShouldBe([ErrorStringCall]);
         recorder.ErrorIds.ShouldBe(["ERR327"]);
+    }
+
+    [Fact]
+    public void ShouldNotResolveSingleStringErrorAsStringAndText()
+    {
+        // Given
+        // A lone string must stay a message without an identifier, not move to Error(string, Text).
+        var (host, recorder) = CreateHost();
+
+        // When
+        host.Error("Error info");
+
+        // Then
+        recorder.Calls.ShouldBe([ErrorStringCall]);
+        recorder.ErrorIds.ShouldBe([string.Empty]);
+        recorder.Lines.ShouldBe([new Text("Error info")]);
+    }
+
+    [Fact]
+    public void ShouldSendErrorWithIdAndSeveralTextsThroughRealId()
+    {
+        // Given
+        // Two texts keep the params overload, but the identifier must still reach the log.
+        var (host, recorder) = CreateHost();
+
+        // When
+        host.Error("MyId", new Text("Some "), new Text("error", Color.Error));
+
+        // Then
+        recorder.Calls.ShouldBe([ErrorTextArrayCall]);
+        recorder.ErrorIds.ShouldBe(["MyId"]);
+        recorder.Lines.ShouldBe([new Text("Some "), new Text("error", Color.Error)]);
     }
 
     [Fact]
@@ -278,6 +312,12 @@ public class HostApiContractTests
             Lines.AddRange(line);
         }
 
+        public void WriteLine(Text line)
+        {
+            Calls.Add(TextCall);
+            Lines.Add(line);
+        }
+
         public void Error(string? error, string? errorId = null)
         {
             Calls.Add(ErrorStringCall);
@@ -296,6 +336,13 @@ public class HostApiContractTests
             Calls.Add(ErrorTextArrayCall);
             ErrorIds.Add(errorId);
             Lines.AddRange(error);
+        }
+
+        public void Error(string errorId, Text error)
+        {
+            Calls.Add(ErrorIdTextCall);
+            ErrorIds.Add(errorId);
+            Lines.Add(error);
         }
 
         public void Warning(string? warning) { }

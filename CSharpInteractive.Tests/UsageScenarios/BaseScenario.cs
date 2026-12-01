@@ -78,11 +78,15 @@ public class BaseScenario : IHost, IDisposable
 
     public void WriteLine(params Text[] line) => Composition.Shared.Root.Host.WriteLine(line);
 
+    public void WriteLine(Text line) => Composition.Shared.Root.Host.WriteLine(line);
+
     public void Error(string? error, string? errorId = null) => Composition.Shared.Root.Host.Error(error, errorId);
 
     public void Error(params Text[] error) => Composition.Shared.Root.Host.Error(error.WithDefaultColor(Color.Error));
 
     public void Error(string errorId, params Text[] error) => Composition.Shared.Root.Host.Error(errorId, error.WithDefaultColor(Color.Error));
+
+    public void Error(string errorId, Text error) => Composition.Shared.Root.Host.Error(errorId, error);
 
     public void Warning(string? warning) => Composition.Shared.Root.Host.Warning(warning);
 

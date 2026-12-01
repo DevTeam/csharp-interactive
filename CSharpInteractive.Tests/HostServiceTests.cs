@@ -177,12 +177,15 @@ public class HostServiceTests
         var host = CreateInstance();
 
         // When
-        host.Error("ERR1", new Text("a"), new Text("b"));
+        host.Error("MyId", new Text("Some "), new Text("error", Color.Error));
 
         // Then
         _log.Verify(i => i.Error(
-            new ErrorId("ERR1"),
-            It.Is<Text[]>(text => text.Length == 2 && text[0].Value == "a" && text[1].Value == "b")));
+            new ErrorId("MyId"),
+            It.Is<Text[]>(text =>
+                text.Length == 2
+                && text[0].Value == "Some " && text[0].Color == Color.Default
+                && text[1].Value == "error" && text[1].Color == Color.Error)));
     }
 
     [Fact]
@@ -207,7 +210,7 @@ public class HostServiceTests
         var host = CreateInstance();
 
         // When
-        host.Error(null);
+        host.Error((string?)null);
 
         // Then
         _log.Verify(i => i.Error(It.IsAny<ErrorId>(), It.IsAny<Text[]>()), Times.Never);

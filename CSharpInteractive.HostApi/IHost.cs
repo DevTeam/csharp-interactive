@@ -5,7 +5,6 @@
 namespace HostApi;
 
 using System.Diagnostics.Contracts;
-using System.Runtime.CompilerServices;
 
 /// <summary>
 /// An abstraction for API host.
@@ -64,7 +63,6 @@ public interface IHost
     /// <param name="line">Any value that will be converted to a line.</param>
     /// <param name="color">Line color, optional.</param>
     /// <typeparam name="T">The type of the value to be converted to a line.</typeparam>
-    [OverloadResolutionPriority(0)]
     void WriteLine<T>(T line, Color color = Color.Default);
 
     /// <summary>
@@ -76,8 +74,23 @@ public interface IHost
     /// </example>
     /// </summary>
     /// <param name="line">Any value that will be converted to a line.</param>
-    [OverloadResolutionPriority(1)]
     void WriteLine(params Text[] line);
+
+    /// <summary>
+    /// Writes a text with its own color to stdOut.
+    /// <example>
+    /// <code>
+    /// WriteLine(new Text("Hello !", Color.Highlighted));
+    /// WriteLine("Hello !".WithColor(Color.Highlighted));
+    /// </code>
+    /// </example>
+    /// </summary>
+    /// <remarks>
+    /// A single <see cref="Text"/> converts to <c>Text[]</c> implicitly, so without this overload the call
+    /// falls into <see cref="WriteLine{T}"/>, which converts the text by <see cref="Text.ToString"/> and loses the color.
+    /// </remarks>
+    /// <param name="line">Text to be written.</param>
+    void WriteLine(Text line);
 
     /// <summary>
     /// Writes an error to stdErr. This error will affect the summary run statistics.
@@ -90,7 +103,6 @@ public interface IHost
     /// </summary>
     /// <param name="error">Error message.</param>
     /// <param name="errorId">Unique error identifier, optional.</param>
-    [OverloadResolutionPriority(2)]
     void Error(string? error, string? errorId = null);
 
     /// <summary>
@@ -102,7 +114,6 @@ public interface IHost
     /// </example>
     /// </summary>
     /// <param name="error">Error message.</param>
-    [OverloadResolutionPriority(0)]
     void Error(params Text[] error);
 
     /// <summary>
@@ -115,8 +126,24 @@ public interface IHost
     /// </summary>
     /// <param name="errorId">Unique error identifier, optional.</param>
     /// <param name="error">Error message.</param>
-    [OverloadResolutionPriority(1)]
     void Error(string errorId, params Text[] error);
+
+    /// <summary>
+    /// Writes a single text error with the given identifier to stdErr. This error will affect the summary run statistics.
+    /// <example>
+    /// <code>
+    /// Error("ERR327", new Text("Error details", Color.Error));
+    /// Error("ERR327", "Error details".WithColor(Color.Error));
+    /// </code>
+    /// </example>
+    /// </summary>
+    /// <remarks>
+    /// A single <see cref="Text"/> converts to <c>Text[]</c> implicitly, so without this overload the call fits both
+    /// <see cref="Error(string, Text[])"/> and <see cref="Error(Text[])"/> and becomes ambiguous (<c>CS0121</c>).
+    /// </remarks>
+    /// <param name="errorId">Unique error identifier.</param>
+    /// <param name="error">Error message.</param>
+    void Error(string errorId, Text error);
 
     /// <summary>
     /// Writes a warning to stdOut. This warning will affect the summary run statistics.
