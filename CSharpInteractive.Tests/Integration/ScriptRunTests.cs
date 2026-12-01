@@ -165,8 +165,11 @@ public class ScriptRunTests
         // Then
         result.ExitCode.ShouldBe(0, result.ToString());
         result.StdErr.ShouldBeEmpty(result.ToString());
-        result.StdOut.Count.ShouldBe(InitialLinesCount + 5, result.ToString());
-        result.StdOut.Contains("My warning").ShouldBeTrue(result.ToString());
+        // The message is shown once when it is written and only counted by the summary,
+        // so no line of the summary repeats its text.
+        result.StdOut.Count.ShouldBe(InitialLinesCount + 4, result.ToString());
+        result.StdOut.Count(i => i.Contains("My warning")).ShouldBe(1, result.ToString());
+        result.StdOut.Contains("1 Warning").ShouldBeTrue(result.ToString());
     }
 
     [Fact]
@@ -302,8 +305,10 @@ public class ScriptRunTests
 
         // Then
         result.ExitCode.ShouldBe(1, result.ToString());
-        result.StdOut.Count(i => i.Contains("CS0103")).ShouldBe(1, result.ToString());
+        // A diagnostic goes to the error stream and is counted, but not repeated, by the summary.
         result.StdErr.Count(i => i.Contains("CS0103")).ShouldBe(1, result.ToString());
+        result.StdOut.Any(i => i.Contains("CS0103")).ShouldBeFalse(result.ToString());
+        result.StdOut.Contains("1 Error").ShouldBeTrue(result.ToString());
     }
 
     [Fact]
@@ -316,8 +321,10 @@ public class ScriptRunTests
 
         // Then
         result.ExitCode.ShouldBe(1, result.ToString());
+        // An error goes to the error stream and is counted, but not repeated, by the summary.
         result.StdErr.Count(i => i.Contains("System.Exception: Test")).ShouldBe(1, result.ToString());
-        result.StdOut.Count(i => i.Contains("System.Exception: Test")).ShouldBe(1, result.ToString());
+        result.StdOut.Any(i => i.Contains("System.Exception: Test")).ShouldBeFalse(result.ToString());
+        result.StdOut.Contains("1 Error").ShouldBeTrue(result.ToString());
     }
 
     [Theory]
