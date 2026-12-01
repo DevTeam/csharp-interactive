@@ -6,8 +6,10 @@ using System.Text;
 
 internal class TextToColorStrings : ITextToColorStrings
 {
+    // A null value is a reset: the color returns to the default one.
     private static readonly Dictionary<int, ConsoleColor?> Colors = new()
     {
+        {0, null},
         {39, null},
         {30, ConsoleColor.Black},
         {31, ConsoleColor.DarkRed},
@@ -36,12 +38,14 @@ internal class TextToColorStrings : ITextToColorStrings
             {
                 foreach (var colorStr in color.Split(';', StringSplitOptions.RemoveEmptyEntries))
                 {
-                    if (!int.TryParse(colorStr, out var colorId) || !Colors.TryGetValue(colorId, out var colorVal) || !colorVal.HasValue)
+                    if (!int.TryParse(colorStr, out var colorId) || !Colors.TryGetValue(colorId, out var colorVal))
                     {
+                        // An unknown parameter does not change the color.
                         continue;
                     }
 
-                    curColor = colorVal.Value;
+                    // A null value in the table is a reset to the default color.
+                    curColor = colorVal ?? defaultColor;
                     break;
                 }
             }
@@ -108,6 +112,12 @@ internal class TextToColorStrings : ITextToColorStrings
                     if (isColor && sb.Length > 1)
                     {
                         color = sb.ToString()[1..];
+                        sb.Clear();
+                    }
+                    else if (isColor && sb.Length == 1)
+                    {
+                        // "\e[m" is the empty SGR parameter: the same reset as "\e[0m".
+                        color = "0";
                         sb.Clear();
                     }
                     else

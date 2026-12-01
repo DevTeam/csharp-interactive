@@ -32,11 +32,16 @@ public class TextToColorStringsTests
         new object[] {"", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "")}},
         new object[] {"Xyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}},
         new object[] {"\e[93mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Yellow, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}},
-        new object[] {"\e[mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "\e[mXyz"), (ConsoleColor.DarkCyan, "Abc")}},
+        new object[] {"\e[mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}},
         new object[] {"\e[aamXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "\e[aamXyz"), (ConsoleColor.DarkCyan, "Abc")}},
         new object[] {"\e[aa;36mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "\e[aa;36mXyz"), (ConsoleColor.DarkCyan, "Abc")}},
         new object[] {"\e[1;36mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.DarkCyan, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}},
-        new object[] {"\e[36;1mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.DarkCyan, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}}
+        new object[] {"\e[36;1mXyz\e[36mAbc", new (ConsoleColor?, string)[] {(ConsoleColor.DarkCyan, "Xyz"), (ConsoleColor.DarkCyan, "Abc")}},
+        new object[] {"\e[32mG\e[39mN", new (ConsoleColor?, string)[] {(ConsoleColor.DarkGreen, "G"), (ConsoleColor.Blue, "N")}},
+        new object[] {"\e[32mG\e[0mN", new (ConsoleColor?, string)[] {(ConsoleColor.DarkGreen, "G"), (ConsoleColor.Blue, "N")}},
+        new object[] {"\e[32mG\e[mN", new (ConsoleColor?, string)[] {(ConsoleColor.DarkGreen, "G"), (ConsoleColor.Blue, "N")}},
+        new object[] {"\e\e[mXyz", new (ConsoleColor?, string)[] {(ConsoleColor.Blue, "\e"), (ConsoleColor.Blue, "Xyz")}},
+        new object[] {"\e[31mR\e[32mG\e[39mN\e[33mY", new (ConsoleColor?, string)[] {(ConsoleColor.DarkRed, "R"), (ConsoleColor.DarkGreen, "G"), (ConsoleColor.Blue, "N"), (ConsoleColor.DarkYellow, "Y")}}
     };
 
     [Theory]
@@ -66,11 +71,15 @@ public class TextToColorStringsTests
         new object[] {"\e|[93mXyz", new[] {("", "\e|[93mXyz")}},
         new object[] {"\e[93amXyz", new[] {("", "\e[93amXyz")}},
         new object[] {"[93mXyz", new[] {("", "[93mXyz")}},
-        new object[] {"\e[mXyz", new[] {("", "\e[mXyz")}},
+        new object[] {"\e[mXyz", new[] {("0", "Xyz")}},
         new object[] {"\e\e[93mXyz", new[] {("", "\e"), ("93", "Xyz")}},
-        new object[] {"\e\e[mXyz", new[] {("", "\e"), ("", "\e\e[mXyz")}},
+        new object[] {"\e\e[mXyz", new[] {("", "\e"), ("0", "Xyz")}},
         new object[] {"\e[[93mXyz", new[] {("", "\e[[93mXyz")}},
-        new object[] {"\e[[[93mXyz", new[] {("", "\e[[[93mXyz")}}
+        new object[] {"\e[[[93mXyz", new[] {("", "\e[[[93mXyz")}},
+        new object[] {"\e[32mG\e[39mN", new[] {("32", "G"), ("39", "N")}},
+        new object[] {"\e[32mG\e[0mN", new[] {("32", "G"), ("0", "N")}},
+        new object[] {"\e[32mG\e[mN", new[] {("32", "G"), ("0", "N")}},
+        new object[] {"\e[0mXyz", new[] {("0", "Xyz")}}
     };
 
     private static TextToColorStrings CreateInstance() =>

@@ -1,4 +1,4 @@
-﻿namespace CSharpInteractive.Core;
+namespace CSharpInteractive.Core;
 
 using HostApi;
 
@@ -15,5 +15,10 @@ internal class ConsoleInOut(
 
     void IStdOut.WriteLine(params Text[] line) => Write(line + Text.NewLine);
 
-    private void WriteStdErr(params Text[] text) => console.WriteToErr(text.SelectMany(i => textToColorStrings.Convert(i.Value, colorTheme.GetConsoleColor(i.Color))).ToArray());
+    private void WriteStdErr(params Text[] text) => console.WriteToErr(text.SelectMany(i => textToColorStrings.Convert(i.Value, GetStdErrColor(i.Color))).ToArray());
+
+    // A text with the default color has no color of its own: the error stream passes null
+    // so that IConsole applies its own error color instead of a color taken from the theme.
+    private ConsoleColor? GetStdErrColor(Color color) =>
+        color == Color.Default ? null : colorTheme.GetConsoleColor(color);
 }

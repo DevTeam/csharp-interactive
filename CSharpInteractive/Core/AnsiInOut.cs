@@ -1,4 +1,4 @@
-﻿// ReSharper disable ClassNeverInstantiated.Global
+// ReSharper disable ClassNeverInstantiated.Global
 
 namespace CSharpInteractive.Core;
 
@@ -27,19 +27,30 @@ internal class AnsiInOut(IColorTheme colorTheme) : IStdOut, IStdErr
     {
         lock (_lockObject)
         {
+            var hasColor = false;
             foreach (var item in text)
             {
-                Write(writer, item, defaultColor);
+                hasColor |= Write(writer, item, defaultColor);
+            }
+
+            // Do not leave the last color active for the following output of the host or a child process.
+            if (hasColor)
+            {
+                writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
             }
         }
     }
 
-    private void Write(TextWriter writer, Text text, Color defaultColor)
+    private bool Write(TextWriter writer, Text text, Color defaultColor)
     {
         var color = text.Color == Color.Default ? defaultColor : text.Color;
-        writer.Write(
-            color == Color.Default
-                ? text.Value
-                : $"{EscapeSymbol}[{colorTheme.GetAnsiColor(color)}m{text.Value}{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
+        if (color == Color.Default)
+        {
+            writer.Write(text.Value);
+            return false;
+        }
+
+        writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(color)}m{text.Value}{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
+        return true;
     }
 }

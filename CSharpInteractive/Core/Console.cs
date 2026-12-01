@@ -1,4 +1,4 @@
-﻿namespace CSharpInteractive.Core;
+namespace CSharpInteractive.Core;
 
 using HostApi;
 
@@ -12,12 +12,14 @@ internal class Console(IColorTheme colorTheme) : IConsole, IConsoleHandler
     private readonly object _lockObject = new();
 #endif
     private readonly ConsoleColor _errorColor = colorTheme.GetConsoleColor(Color.Error);
-    
+
     public event EventHandler<string>? OutputHandler;
     public event EventHandler<string>? ErrorHandler;
 
     public void WriteToOut(params (ConsoleColor? color, string output)[] text)
     {
+        var outputHandler = OutputHandler;
+        List<string>? written = null;
         lock (_lockObject)
         {
             var foregroundColor = System.Console.ForegroundColor;
@@ -30,12 +32,11 @@ internal class Console(IColorTheme colorTheme) : IConsole, IConsoleHandler
                         System.Console.ForegroundColor = color.Value;
                     }
 
-                    if (OutputHandler is { } outputHandler)
-                    {
-                        outputHandler(this, output);
-                    }
-
                     System.Console.Out.Write(output);
+                    if (outputHandler != null)
+                    {
+                        (written ??= new List<string>(text.Length)).Add(output);
+                    }
                 }
             }
             finally
@@ -43,10 +44,21 @@ internal class Console(IColorTheme colorTheme) : IConsole, IConsoleHandler
                 System.Console.ForegroundColor = foregroundColor;
             }
         }
+
+        // Handlers are invoked outside the lock: a handler is free to write to the console itself.
+        if (written != null)
+        {
+            foreach (var output in written)
+            {
+                outputHandler!(this, output);
+            }
+        }
     }
 
     public void WriteToErr(params (ConsoleColor? color, string output)[] text)
     {
+        var errorHandler = ErrorHandler;
+        List<string>? written = null;
         lock (_lockObject)
         {
             var foregroundColor = System.Console.ForegroundColor;
@@ -60,17 +72,25 @@ internal class Console(IColorTheme colorTheme) : IConsole, IConsoleHandler
                         System.Console.ForegroundColor = color.Value;
                     }
 
-                    if (ErrorHandler is { } errorHandler)
-                    {
-                        errorHandler(this, error);
-                    }
-                    
                     System.Console.Error.Write(error);
+                    if (errorHandler != null)
+                    {
+                        (written ??= new List<string>(text.Length)).Add(error);
+                    }
                 }
             }
             finally
             {
                 System.Console.ForegroundColor = foregroundColor;
+            }
+        }
+
+        // Handlers are invoked outside the lock: a handler is free to write to the console itself.
+        if (written != null)
+        {
+            foreach (var error in written)
+            {
+                errorHandler!(this, error);
             }
         }
     }
