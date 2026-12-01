@@ -1,14 +1,15 @@
-﻿namespace CSharpInteractive.Core;
+namespace CSharpInteractive.Core;
 
 using HostApi;
 
 // ReSharper disable once ClassNeverInstantiated.Global
-[ExcludeFromCodeCoverage]
-internal class ColorTheme : IColorTheme
+internal class ColorTheme(IOutputDevice device) : IColorTheme
 {
     public ConsoleColor GetConsoleColor(Color color)
     {
-        if (System.Console.BackgroundColor != ConsoleColor.White)
+        // An unknown background means a terminal that cannot report it: the dark background palette is used,
+        // because the light one would make the default text invisible on a dark terminal.
+        if (device.BackgroundColor != ConsoleColor.White)
         {
             return color switch
             {

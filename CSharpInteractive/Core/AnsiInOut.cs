@@ -4,53 +4,70 @@ namespace CSharpInteractive.Core;
 
 using HostApi;
 
-[ExcludeFromCodeCoverage]
-internal class AnsiInOut(IColorTheme colorTheme) : IStdOut, IStdErr
+internal class AnsiInOut(
+    IColorTheme colorTheme,
+    IOutputDevice device,
+    IOutputGate outputGate,
+    IColorPolicy colorPolicy) : IStdOut, IStdErr
 {
     private const char EscapeSymbol = '\e';
-#if NET9_0_OR_GREATER
-    private readonly Lock _lockObject = new();
-#else
-    private readonly object _lockObject = new();
-#endif
 
     public void Write(params Text[] text) =>
-        Write(System.Console.Out, text, Color.Default);
+        Write(device.Out, StandardStream.Out, text, Color.Default, addNewLine: false);
 
     void IStdOut.WriteLine(params Text[] line) =>
-        Write(System.Console.Out, line + Text.NewLine, Color.Default);
+        Write(device.Out, StandardStream.Out, line, Color.Default, addNewLine: true);
 
     public void WriteLine(params Text[] errorLine) =>
-        Write(System.Console.Error, errorLine + Text.NewLine, Color.Error);
+        Write(device.Error, StandardStream.Error, errorLine, Color.Error, addNewLine: true);
 
-    private void Write(TextWriter writer, IEnumerable<Text> text, Color defaultColor)
+    private void Write(TextWriter writer, StandardStream stream, IEnumerable<Text> text, Color defaultColor, bool addNewLine)
     {
-        lock (_lockObject)
+        outputGate.Write(() =>
         {
-            var hasColor = false;
+            // A redirected stream is not a terminal: an escape sequence would land in a file or a CI log as garbage.
+            var supportsColor = colorPolicy.SupportsAnsiColor(stream);
+            var activeColor = Color.Default;
             foreach (var item in text)
             {
-                hasColor |= Write(writer, item, defaultColor);
+                var color = item.Color == Color.Default ? defaultColor : item.Color;
+                if (!supportsColor || color == Color.Default)
+                {
+                    if (activeColor != Color.Default)
+                    {
+                        // A fragment with the default color still needs the reset of the previous one.
+                        WriteReset(writer);
+                        activeColor = Color.Default;
+                    }
+
+                    writer.Write(item.Value);
+                    continue;
+                }
+
+                // The color is written only once per run of equally colored fragments.
+                if (color != activeColor)
+                {
+                    writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(color)}m");
+                    activeColor = color;
+                }
+
+                writer.Write(item.Value);
             }
 
             // Do not leave the last color active for the following output of the host or a child process.
-            if (hasColor)
+            if (activeColor != Color.Default)
             {
-                writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
+                WriteReset(writer);
             }
-        }
+
+            if (addNewLine)
+            {
+                // The line break is never colored, so a wrapped line does not paint the rest of the terminal.
+                writer.Write(Text.NewLine.Value);
+            }
+        });
     }
 
-    private bool Write(TextWriter writer, Text text, Color defaultColor)
-    {
-        var color = text.Color == Color.Default ? defaultColor : text.Color;
-        if (color == Color.Default)
-        {
-            writer.Write(text.Value);
-            return false;
-        }
-
-        writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(color)}m{text.Value}{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
-        return true;
-    }
+    private void WriteReset(TextWriter writer) =>
+        writer.Write($"{EscapeSymbol}[{colorTheme.GetAnsiColor(Color.Default)}m");
 }

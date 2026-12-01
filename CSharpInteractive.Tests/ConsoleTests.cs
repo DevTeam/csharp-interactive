@@ -3,6 +3,7 @@ namespace CSharpInteractive.Tests;
 public class ConsoleTests
 {
     private readonly Mock<IColorTheme> _colorTheme = new();
+    private readonly FakeOutputDevice _device = new();
 
     public ConsoleTests()
     {
@@ -82,6 +83,86 @@ public class ConsoleTests
         received.ShouldBe(["a", "b"]);
     }
 
-    private Core.Console CreateInstance() =>
-        new(_colorTheme.Object);
+    [Fact]
+    public void ShouldWriteToTheOutputStream()
+    {
+        // Given
+        var instance = CreateInstance();
+
+        // When
+        instance.WriteToOut((null, "out"));
+
+        // Then
+        _device.OutText.ShouldBe("out");
+        _device.ErrorText.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void ShouldApplyErrorColorToErrWithDefaultColor()
+    {
+        // Given
+        _colorTheme.Setup(i => i.GetConsoleColor(Color.Error)).Returns(ConsoleColor.Red);
+        var instance = CreateInstance();
+
+        // When
+        instance.WriteToErr((null, "err"));
+
+        // Then
+        _device.ErrorText.ShouldBe("err");
+        _device.Colors.ShouldContain((string.Empty, ConsoleColor.Red));
+    }
+
+    [Fact]
+    public void ShouldRestoreForegroundColor()
+    {
+        // Given
+        _colorTheme.Setup(i => i.GetConsoleColor(Color.Error)).Returns(ConsoleColor.Red);
+        _device.ForegroundColor = ConsoleColor.Blue;
+        var instance = CreateInstance();
+
+        // When
+        instance.WriteToErr((null, "err"));
+
+        // Then
+        _device.ForegroundColor.ShouldBe(ConsoleColor.Blue);
+    }
+
+    [Fact]
+    public void ShouldNotTouchColorOfRedirectedStream()
+    {
+        // Given
+        _device.WithRedirectedStreams();
+        var instance = CreateInstance();
+
+        // When
+        instance.WriteToOut((ConsoleColor.Red, "out"));
+
+        // Then
+        _device.OutText.ShouldBe("out");
+        _device.Colors.ShouldBeEmpty();
+        _device.ForegroundColor.ShouldBe(ConsoleColor.Gray);
+    }
+
+    [Fact]
+    public void ShouldNotTouchColorWhenColorIsDisabled()
+    {
+        // Given
+        _device.WithNoColorSupport();
+        var instance = CreateInstance();
+
+        // When
+        instance.WriteToOut((ConsoleColor.Red, "out"));
+
+        // Then
+        _device.OutText.ShouldBe("out");
+        _device.Colors.ShouldBeEmpty();
+    }
+
+    private Core.Console CreateInstance()
+    {
+        // The real policy is used: the redirection of the device decides whether the color is touched.
+        var hostEnvironment = new Mock<IHostEnvironment>();
+        hostEnvironment.Setup(i => i.GetEnvironmentVariable(It.IsAny<string>())).Returns((string?)null);
+        return new Core.Console(_colorTheme.Object, _device, new OutputGate(), new ColorPolicy(hostEnvironment.Object, _device));
+    }
 }

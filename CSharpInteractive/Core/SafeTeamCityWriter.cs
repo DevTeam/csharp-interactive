@@ -1,4 +1,4 @@
-﻿// ReSharper disable ClassNeverInstantiated.Global
+// ReSharper disable ClassNeverInstantiated.Global
 namespace CSharpInteractive.Core;
 
 using JetBrains.TeamCity.ServiceMessages;
@@ -6,128 +6,60 @@ using JetBrains.TeamCity.ServiceMessages.Write.Special;
 using Pure.DI;
 using static Pure.DI.Tag;
 
-internal class SafeTeamCityWriter([Tag(BaseTag)] ITeamCityWriter writer): ITeamCityWriter
+/// <summary>
+/// Serializes the TeamCity service messages with every other write to the standard streams.
+/// </summary>
+/// <remarks>
+/// The writer takes the same <see cref="IOutputGate"/> as <see cref="Console"/> and <see cref="AnsiInOut"/>.
+/// The gate is reentrant, so a service message that the underlying writer puts on the stream through the console
+/// does not deadlock.
+/// </remarks>
+internal class SafeTeamCityWriter(
+    [Tag(BaseTag)] ITeamCityWriter writer,
+    IOutputGate outputGate) : ITeamCityWriter
 {
-#if NET9_0_OR_GREATER
-    private readonly Lock _lockObject = new();
-#else
-    private readonly object _lockObject = new();
-#endif
+    public ITeamCityWriter OpenBlock(string blockName) =>
+        outputGate.Write(() => writer.OpenBlock(blockName));
 
-    public ITeamCityWriter OpenBlock(string blockName)
-    {
-        lock (_lockObject)
-        {
-            return writer.OpenBlock(blockName);
-        }
-    }
+    public ITeamCityWriter OpenFlow() =>
+        outputGate.Write(writer.OpenFlow);
 
-    public ITeamCityWriter OpenFlow()
-    {
-        lock (_lockObject)
-        {
-            return writer.OpenFlow();
-        }
-    }
+    public void WriteMessage(string text) =>
+        outputGate.Write(() => writer.WriteMessage(text));
 
-    public void WriteMessage(string text)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteMessage(text);
-        }
-    }
+    public void WriteWarning(string text) =>
+        outputGate.Write(() => writer.WriteWarning(text));
 
-    public void WriteWarning(string text)
-    {
-        writer.WriteWarning(text);
-    }
+    public void WriteError(string text, string? errorDetails = null) =>
+        outputGate.Write(() => writer.WriteError(text, errorDetails));
 
-    public void WriteError(string text, string? errorDetails = null)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteError(text, errorDetails);
-        }
-    }
+    public ITeamCityTestsSubWriter OpenTestSuite(string suiteName) =>
+        outputGate.Write(() => writer.OpenTestSuite(suiteName));
 
-    public ITeamCityTestsSubWriter OpenTestSuite(string suiteName)
-    {
-        lock (_lockObject)
-        {
-            return writer.OpenTestSuite(suiteName);
-        }
-    }
+    public ITeamCityTestWriter OpenTest(string testName) =>
+        outputGate.Write(() => writer.OpenTest(testName));
 
-    public ITeamCityTestWriter OpenTest(string testName)
-    {
-        lock (_lockObject)
-        {
-            return writer.OpenTest(testName);
-        }
-    }
+    public ITeamCityWriter OpenCompilationBlock(string compilerName) =>
+        outputGate.Write(() => writer.OpenCompilationBlock(compilerName));
 
-    public ITeamCityWriter OpenCompilationBlock(string compilerName)
-    {
-        lock (_lockObject)
-        {
-            return writer.OpenCompilationBlock(compilerName);
-        }
-    }
+    public void PublishArtifact(string rules) =>
+        outputGate.Write(() => writer.PublishArtifact(rules));
 
-    public void PublishArtifact(string rules)
-    {
-        lock (_lockObject)
-        {
-            writer.PublishArtifact(rules);
-        }
-    }
+    public void WriteBuildNumber(string buildNumber) =>
+        outputGate.Write(() => writer.WriteBuildNumber(buildNumber));
 
-    public void WriteBuildNumber(string buildNumber)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteBuildNumber(buildNumber);
-        }
-    }
+    public void WriteBuildProblem(string identity, string description) =>
+        outputGate.Write(() => writer.WriteBuildProblem(identity, description));
 
-    public void WriteBuildProblem(string identity, string description)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteBuildProblem(identity, description);
-        }
-    }
+    public void WriteBuildParameter(string parameterName, string parameterValue) =>
+        outputGate.Write(() => writer.WriteBuildParameter(parameterName, parameterValue));
 
-    public void WriteBuildParameter(string parameterName, string parameterValue)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteBuildParameter(parameterName, parameterValue);
-        }
-    }
+    public void WriteBuildStatistics(string statisticsKey, string statisticsValue) =>
+        outputGate.Write(() => writer.WriteBuildStatistics(statisticsKey, statisticsValue));
 
-    public void WriteBuildStatistics(string statisticsKey, string statisticsValue)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteBuildStatistics(statisticsKey, statisticsValue);
-        }
-    }
+    public void Dispose() =>
+        outputGate.Write(writer.Dispose);
 
-    public void Dispose()
-    {
-        lock (_lockObject)
-        {
-            writer.Dispose();
-        }
-    }
-
-    public void WriteRawMessage(IServiceMessage message)
-    {
-        lock (_lockObject)
-        {
-            writer.WriteRawMessage(message);
-        }
-    }
+    public void WriteRawMessage(IServiceMessage message) =>
+        outputGate.Write(() => writer.WriteRawMessage(message));
 }

@@ -137,6 +137,10 @@ internal partial class Composition
                 , UniqueNameGenerator, NuGetAssetsReader, Cleaner, TextToColorStrings, FileExplorer, Utf8Encoding
                 , BuildOutputProcessor, TeamCityContext, SummaryPresenter, ProcessResultHandler>()
             .Singleton(() => new CancellationTokenSource())
+            // One gate for every write to the standard streams and one color policy for the whole host.
+            .Bind<IOutputDevice>().As(Singleton).To<ConsoleDevice>()
+            .Bind<IOutputGate>().As(Singleton).To<OutputGate>()
+            .Bind<IColorPolicy>().As(Singleton).To<ColorPolicy>()
             .Singleton((ICISpecific<IStdOut> stdOut) => stdOut.Instance)
             .Singleton((ICISpecific<IStdErr> stdErr) => stdErr.Instance)
             .Singleton((ICISpecific<ILog<TT>> log) => log.Instance)
