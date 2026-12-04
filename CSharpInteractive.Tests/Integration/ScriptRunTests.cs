@@ -212,6 +212,25 @@ public class ScriptRunTests
     }
 
     [Fact]
+    public void ShouldSupportReset()
+    {
+        // Given
+
+        // When
+        var result = TestTool.Run(
+            """WriteLine("Before");""",
+            "#reset",
+            """WriteLine("After");""");
+
+        // Then
+        result.ExitCode.ShouldBe(0, result.ToString());
+        result.StdErr.ShouldBeEmpty(result.ToString());
+        result.StdOut.Count.ShouldBe(InitialLinesCount + 2, result.ToString());
+        result.StdOut.Contains("Before").ShouldBeTrue(result.ToString());
+        result.StdOut.Contains("After").ShouldBeTrue(result.ToString());
+    }
+
+    [Fact]
     public void ShouldSupportLoad()
     {
         // Given

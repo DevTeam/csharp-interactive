@@ -43,7 +43,8 @@ internal class Info(
             Text.Tab, new("DownArrow    ", Color.Header), new("Replace the current submission with a subsequent submission (after having previously navigated backwards)."), Text.NewLine,
             Text.Tab, new("Ctrl-C       ", Color.Header), new("Exit the REPL."), Text.NewLine,
             new("REPL commands:", Color.Header), Text.NewLine,
-            Text.Tab, new("#help        ", Color.Header), new("Display help on available commands and key bindings."), Text.NewLine
+            Text.Tab, new("#help        ", Color.Header), new("Display help on available commands and key bindings."), Text.NewLine,
+            Text.Tab, new("#reset       ", Color.Header), new("Discard all variables and types that were defined by the previous submissions."), Text.NewLine
         };
 
         var settingLines =

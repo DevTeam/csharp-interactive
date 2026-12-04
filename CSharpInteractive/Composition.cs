@@ -78,7 +78,7 @@ internal partial class Composition
             .Transient(() => ScriptOptions.Default.AllowUnsafe ? AllowUnsafe.On : AllowUnsafe.Off)
 
             .Transient<LineCodeSource>("LineCodeTag")
-            .Transient<ConfigurableScriptOptionsFactory, HelpCommandFactory, HelpCommandRunner>(Unique)
+            .Transient<ConfigurableScriptOptionsFactory, HelpCommandFactory, HelpCommandRunner, ResetCommandFactory>(Unique)
             .Transient<ScriptCommandFactory, SourceResolver, MetadataResolver, AssembliesProvider, ScriptSubmissionAnalyzer>()
 
             .PerBlock<TextReplacer, RuntimeExplorer, ExitCodeParser, StringService, DiagnosticsPresenter, ScriptStatePresenter>()

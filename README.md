@@ -90,6 +90,8 @@ dotnet csi [options] [--] [script] [script arguments]
 
 Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
+`#help` shows the available REPL commands and key bindings. `#reset` discards the variables and types that the previous submissions defined, so the next ones start from a clean state; a script file can use it too, for example to reuse a name.
+
 ## Output
 
 The host writes its own messages and the output of child processes to `stdOut` and `stdErr` through one serialized channel, so a line from a child process never splits a line of the host or a TeamCity service message.
