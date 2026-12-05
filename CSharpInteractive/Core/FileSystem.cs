@@ -19,5 +19,9 @@ internal class FileSystem : IFileSystem
 
     public void WriteAllLines(string file, IEnumerable<string> lines) => File.WriteAllLines(file, lines);
 
+    public void WriteAllText(string file, string text) => File.WriteAllText(file, text);
+
+    public void CreateDirectory(string path) => Directory.CreateDirectory(path);
+
     public IStreamReader OpenReader(string file) => new StreamReader(File.Open(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
 }

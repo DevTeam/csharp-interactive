@@ -135,12 +135,16 @@ internal partial class Composition
             .PerBlock<StartInfoDescription, HostEnvironment, ColorTheme, TeamCityLineFormatter, FileSystem, MSBuildArgumentsTool
                 , CommandLineParser, TracePresenter, StatisticsPresenter, NuGetRestoreService, NuGetLogger
                 , UniqueNameGenerator, NuGetAssetsReader, Cleaner, TextToColorStrings, FileExplorer, Utf8Encoding
-                , BuildOutputProcessor, TeamCityContext, SummaryPresenter, ProcessResultHandler>()
+                , BuildOutputProcessor, TeamCityContext, ProcessResultHandler
+                , ReportFactory, ReportWriter>()
             .Singleton(() => new CancellationTokenSource())
             // One gate for every write to the standard streams and one color policy for the whole host.
             .Bind<IOutputDevice>().As(Singleton).To<ConsoleDevice>()
             .Bind<IOutputGate>().As(Singleton).To<OutputGate>()
             .Bind<IColorPolicy>().As(Singleton).To<ColorPolicy>()
+            // The summary is the only place a report is written, so both the end of a run and an interruption produce one.
+            .Bind<IPresenter<Summary>>(BaseTag).As(PerBlock).To<SummaryPresenter>()
+            .Bind<IPresenter<Summary>>().As(PerBlock).To<ReportPresenter>()
             .Singleton((ICISpecific<IStdOut> stdOut) => stdOut.Instance)
             .Singleton((ICISpecific<IStdErr> stdErr) => stdErr.Instance)
             .Singleton((ICISpecific<ILog<TT>> log) => log.Instance)

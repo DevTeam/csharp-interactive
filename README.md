@@ -81,6 +81,7 @@ dotnet csi [options] [--] [script] [script arguments]
 | `--help` | Show command-line help. | `/?`, `-h`, `/h`, `/help` |
 | `--version` | Show the tool version. | `/version` |
 | `--source <source>` | Use a NuGet source URL or UNC path. | `-s`, `/s`, `/source` |
+| `--report <file>` | Write a machine-readable JSON report of the run to the file. | `/report` |
 | `--property <key=value>` | Set a property exposed through `Props`. | `-p`, `/p`, `/property` |
 | `--property:<key=value>` | Set properties in MSBuild style, for example `-p:key1=val1;key2=val2`. | `-p:`, `/p:`, `/property:` |
 
@@ -95,6 +96,36 @@ Run `dotnet csi` without a script path to evaluate C# statements interactively.
 ## Output
 
 The host writes its own messages and the output of child processes to `stdOut` and `stdErr` through one serialized channel, so a line from a child process never splits a line of the host or a TeamCity service message.
+
+### Run report
+
+Pass `--report <file>` to get the result of a run as JSON instead of parsing the console output. The report is written for a successful run, a failed run and a run stopped by `Ctrl-C` or `Environment.Exit`, and the outcome in it is the same as the exit code of the tool:
+
+```json
+{
+  "SchemaVersion": 1,
+  "Tool": { "Name": "dotnet-csi", "Version": "1.2.4", "Runtime": ".NET 11.0.0" },
+  "Run": { "Success": false, "ExitCode": 1, "Verdict": "Running FAILED.", "ElapsedMilliseconds": 1234 },
+  "Counts": { "Commands": 1, "Errors": 1, "Warnings": 0, "Tests": 2, "FailedTests": 1, "IgnoredTests": 0, "PassedTests": 1 },
+  "Commands": [
+    {
+      "ShortName": "dotnet build",
+      "ExecutablePath": "dotnet",
+      "WorkingDirectory": "/repo",
+      "Args": ["build"],
+      "State": "Finished",
+      "ExitCode": 0,
+      "ElapsedMilliseconds": 1234,
+      "Errors": [{ "State": "BuildProblem", "Text": "...", "Code": "CS1002", "File": "a.cs", "LineNumber": 1 }],
+      "Warnings": [],
+      "Tests": [{ "State": "Failed", "SuiteName": "Suite", "Name": "Test", "Message": "..." }]
+    }
+  ],
+  "Messages": [{ "Type": "Error", "Text": "...", "Shown": true }]
+}
+```
+
+`Run.Success` is `null` for a run that was stopped before its outcome was known. The tests are the distinct tests of every build, so a test reported twice counts once by its worst state — the same rule the console summary uses. The environment variables of a child process are not part of the report, because they may hold a secret. A missing parent directory of the report file is created.
 
 ### Colors
 

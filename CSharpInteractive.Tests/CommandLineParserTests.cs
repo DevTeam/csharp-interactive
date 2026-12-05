@@ -138,6 +138,25 @@ public class CommandLineParserTests
             }
         },
 
+        // report
+        new object[]
+        {
+            new[] {"--report", "report.json"},
+            CommandLineArgumentType.ScriptFile,
+            new[] {new CommandLineArgument(CommandLineArgumentType.Report, "report.json")}
+        },
+
+        new object[]
+        {
+            new[] {"/Report", "report.json", "scriptFile"},
+            CommandLineArgumentType.ScriptFile,
+            new[]
+            {
+                new CommandLineArgument(CommandLineArgumentType.Report, "report.json"),
+                new CommandLineArgument(CommandLineArgumentType.ScriptFile, "scriptFile")
+            }
+        },
+
         // not @file when starting from @@
         new object[]
         {

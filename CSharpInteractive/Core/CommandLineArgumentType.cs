@@ -7,5 +7,6 @@ internal enum CommandLineArgumentType
     ScriptProperty,
     Help,
     Version,
-    NuGetSource
+    NuGetSource,
+    Report
 }

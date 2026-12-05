@@ -39,6 +39,7 @@ internal class ScriptRunner(
             }
 
             var actualExitCode = exitCode ?? (summary.Success == false || statistics.Items.Any(i => i.Type == StatisticsType.Error) ? 1 : 0);
+            summary = summary.WithExitCode(actualExitCode);
             log.Trace(() => [new Text($"Exit code: {actualExitCode}.")]);
             return actualExitCode;
         }

@@ -1,4 +1,3 @@
-// ReSharper disable UnusedType.Global
 // ReSharper disable ClassNeverInstantiated.Global
 // ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable RedundantExplicitParamsArrayCreation
@@ -12,9 +11,9 @@ internal class SummaryPresenter(
     IPresenter<IStatistics> statisticsPresenter)
     : IPresenter<Summary>
 {
-    internal const string RunningSucceeded = "Running succeeded.";
-    internal const string RunningSucceededWithWarnings = "Running succeeded with warnings.";
-    internal const string RunningFailed = "Running FAILED.";
+    internal const string RunningSucceeded = RunVerdicts.SucceededText;
+    internal const string RunningSucceededWithWarnings = RunVerdicts.SucceededWithWarningsText;
+    internal const string RunningFailed = RunVerdicts.FailedText;
 
     public void Show(Summary summary)
     {
@@ -25,19 +24,7 @@ internal class SummaryPresenter(
             statisticsPresenter.Show(statistics);
         }
 
-        var statisticsItems = statistics.Items;
-        if (summary.Success == false || statisticsItems.Any(i => i.Type == StatisticsType.Error))
-        {
-            log.Info(new Text(RunningFailed, Color.Error));
-            return;
-        }
-
-        if (statisticsItems.Any(i => i.Type == StatisticsType.Warning))
-        {
-            log.Info(new Text(RunningSucceededWithWarnings, Color.Warning));
-            return;
-        }
-
-        log.Info(new Text(RunningSucceeded, Color.Success));
+        var verdict = RunVerdicts.Get(summary, statistics);
+        log.Info(new Text(verdict.GetText(), verdict.GetColor()));
     }
 }

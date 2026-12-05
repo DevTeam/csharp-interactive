@@ -48,6 +48,11 @@ internal class CommandLineParser(
                             argumentType = null;
                             continue;
 
+                        case CommandLineArgumentType.Report:
+                            yield return new CommandLineArgument(CommandLineArgumentType.Report, argument);
+                            argumentType = null;
+                            continue;
+
                         case CommandLineArgumentType.ScriptProperty:
                             foreach (var propertyArgument in CreatePropertyArguments(argument))
                             {
@@ -86,6 +91,11 @@ internal class CommandLineParser(
                         case "-s":
                         case "/s":
                             argumentType = CommandLineArgumentType.NuGetSource;
+                            continue;
+
+                        case "--report":
+                        case "/report":
+                            argumentType = CommandLineArgumentType.Report;
                             continue;
 
                         case "--property":

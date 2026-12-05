@@ -27,7 +27,8 @@ public class SettingsTests
             new CommandLineArgument(CommandLineArgumentType.ScriptFile, "myScript"),
             new CommandLineArgument(CommandLineArgumentType.ScriptArgument, "Arg1"),
             new CommandLineArgument(CommandLineArgumentType.NuGetSource, "Src2"),
-            new CommandLineArgument(CommandLineArgumentType.ScriptArgument, "Arg2")
+            new CommandLineArgument(CommandLineArgumentType.ScriptArgument, "Arg2"),
+            new CommandLineArgument(CommandLineArgumentType.Report, "report.json")
         ]);
 
         // Then
@@ -37,6 +38,7 @@ public class SettingsTests
         settings.CodeSources.ToArray().ShouldBe([codeSource]);
         settings.NuGetSources.ToArray().ShouldBe(["Src1", "Src2"]);
         settings.ScriptArguments.ToArray().ShouldBe(["Arg1", "Arg2"]);
+        settings.ReportPath.ShouldBe("report.json");
     }
 
     [Fact]
@@ -65,6 +67,7 @@ public class SettingsTests
         settings.CodeSources.ShouldBeEmpty();
         settings.NuGetSources.ToArray().ShouldBe(["Src1", "Src2"]);
         settings.ScriptArguments.ToArray().ShouldBe(["Arg1", "Arg2"]);
+        settings.ReportPath.ShouldBeEmpty();
     }
 
     [Fact]
@@ -80,6 +83,7 @@ public class SettingsTests
         settings.VerbosityLevel.ShouldBe(VerbosityLevel.Quiet);
         settings.InteractionMode.ShouldBe(InteractionMode.Interactive);
         settings.CodeSources.ToArray().ShouldBe([_consoleCodeSource]);
+        settings.ReportPath.ShouldBeEmpty();
     }
 
     private Settings CreateInstance(RunningMode runningMode) =>

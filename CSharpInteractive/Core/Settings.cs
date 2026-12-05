@@ -28,6 +28,7 @@ internal class Settings(
     private IReadOnlyList<string> _scriptArguments = ImmutableArray<string>.Empty;
     private IReadOnlyDictionary<string, string> _scriptProperties = new Dictionary<string, string>();
     private IEnumerable<string> _nuGetSources = [];
+    private string _reportPath = string.Empty;
 
     public VerbosityLevel VerbosityLevel
     {
@@ -101,6 +102,15 @@ internal class Settings(
         }
     }
 
+    public string ReportPath
+    {
+        get
+        {
+            EnsureLoaded();
+            return _reportPath;
+        }
+    }
+
     private void EnsureLoaded()
     {
         lock (_lockObject)
@@ -133,6 +143,8 @@ internal class Settings(
             _showHelpAndExit = args.Any(i => i.ArgumentType == CommandLineArgumentType.Help);
             _showVersionAndExit = args.Any(i => i.ArgumentType == CommandLineArgumentType.Version);
             _nuGetSources = args.Where(i => i.ArgumentType == CommandLineArgumentType.NuGetSource).Select(i => i.Value);
+            var reportArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Report);
+            _reportPath = reportArgument.ArgumentType == CommandLineArgumentType.Report ? reportArgument.Value : string.Empty;
             if (runningMode == RunningMode.Application
                 || args.Any(i => i.ArgumentType == CommandLineArgumentType.ScriptFile)
                 || args.Any(i => i.ArgumentType == CommandLineArgumentType.Help))

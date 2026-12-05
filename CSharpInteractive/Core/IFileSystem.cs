@@ -16,5 +16,9 @@ internal interface IFileSystem
 
     void WriteAllLines(string file, IEnumerable<string> lines);
 
+    void WriteAllText(string file, string text);
+
+    void CreateDirectory(string path);
+
     IStreamReader OpenReader(string file);
 }
