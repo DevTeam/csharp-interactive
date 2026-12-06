@@ -41,4 +41,19 @@ public class BuildResultTests
             yield return new TestResult(state, $"Test_{state}_{i}").WithSuiteName("aaa");
         }
     }
+
+    [Fact]
+    public void ShouldProvideOutputOfCommandLine()
+    {
+        // Given
+        var output = new CommandOutput(["Out"], ["Err"], 1, 2);
+        _commandLineResult.SetupGet(i => i.Output).Returns(output);
+        var result = new BuildResult(_commandLineResult.Object);
+
+        // When
+        var actual = result.Output;
+
+        // Then
+        actual.ShouldBeSameAs(output);
+    }
 }

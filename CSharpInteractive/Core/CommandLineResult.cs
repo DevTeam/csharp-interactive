@@ -9,7 +9,8 @@ internal record CommandLineResult(
     ProcessState State,
     long ElapsedMilliseconds,
     int? ExitCode = null,
-    Exception? Error = null)
+    Exception? Error = null,
+    CommandOutput? Output = null)
     : ICommandLineResult, ISuccessDeterminant
 {
     public override string ToString()
@@ -47,6 +48,8 @@ internal record CommandLineResult(
 
         return sb.ToString();
     }
+
+    CommandOutput ICommandLineResult.Output => Output ?? CommandOutput.Empty;
 
     public bool? IsSuccess =>
         ExitCode == 0

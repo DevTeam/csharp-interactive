@@ -10,4 +10,5 @@ internal record ProcessResult(
     long ElapsedMilliseconds,
     Text[] Description,
     int? ExitCode = null,
-    Exception? Error = null);
+    Exception? Error = null,
+    CommandOutput? Output = null);

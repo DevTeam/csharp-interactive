@@ -13,7 +13,8 @@ public class CommandLineRunnerTests
     public CommandLineRunnerTests()
     {
         var processInfo = new ProcessInfo(_startInfo.Object, Mock.Of<IProcessMonitor>(), 1);
-        _processResult = new ProcessResult(processInfo, ProcessState.Finished, 12, [], 33);
+        var output = new CommandOutput(["Out1"], ["Err1"]);
+        _processResult = new ProcessResult(processInfo, ProcessState.Finished, 12, [], 33, null, output);
     }
 
     [Fact]
@@ -30,6 +31,7 @@ public class CommandLineRunnerTests
 
         // Then
         result.ExitCode.ShouldBe(33);
+        result.Output.ShouldBe(_processResult.Output);
         _processResultHandler.Verify(i => i.Handle<Output>(_processResult, Handler));
         _statisticsRegistry.Verify(i => i.Register(new CommandLineInfo(result, _processResult)));
     }
@@ -50,6 +52,7 @@ public class CommandLineRunnerTests
 
         // Then
         result.ExitCode.ShouldBe(33);
+        result.Output.ShouldBe(_processResult.Output);
         _processResultHandler.Verify(i => i.Handle<Output>(_processResult, Handler));
         _statisticsRegistry.Verify(i => i.Register(new CommandLineInfo(result, _processResult)));
     }

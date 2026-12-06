@@ -71,7 +71,7 @@ internal class ProcessRunner(Func<IProcessManager> processManagerFactory) : IPro
             {
                 Stopwatch.Stop();
                 {
-                    processResult = Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.FailedToStart, null, error);
+                    processResult = Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.FailedToStart, null, error, ProcessManager.CollectOutput());
                     return false;
                 }
             }
@@ -86,12 +86,12 @@ internal class ProcessRunner(Func<IProcessManager> processManagerFactory) : IPro
             if (finished)
             {
                 Stopwatch.Stop();
-                return Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.Finished, ProcessManager.ExitCode, error);
+                return Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.Finished, ProcessManager.ExitCode, error, ProcessManager.CollectOutput());
             }
 
             ProcessManager.Kill();
             Stopwatch.Stop();
-            return Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.Canceled);
+            return Monitor.Finished(processInfo, Stopwatch.ElapsedMilliseconds, ProcessState.Canceled, null, null, ProcessManager.CollectOutput());
         }
     }
 }

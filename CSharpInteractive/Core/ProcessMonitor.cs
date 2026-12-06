@@ -40,14 +40,15 @@ internal class ProcessMonitor(
         }
     }
 
-    public ProcessResult Finished(ProcessInfo processInfo, long elapsedMilliseconds, ProcessState state, int? exitCode = null, Exception? error = null) =>
+    public ProcessResult Finished(ProcessInfo processInfo, long elapsedMilliseconds, ProcessState state, int? exitCode = null, Exception? error = null, CommandOutput? output = null) =>
         new(
             processInfo,
             state,
             elapsedMilliseconds,
             GetFooter(processInfo.StartInfo, exitCode, elapsedMilliseconds, state).ToArray(),
             exitCode,
-            error);
+            error,
+            output);
 
     private IEnumerable<Text> GetFooter(IStartInfo startInfo, int? exitCode, long elapsedMilliseconds, ProcessState? state)
     {

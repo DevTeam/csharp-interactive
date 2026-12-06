@@ -34,6 +34,8 @@ internal record BuildResult(
 
     public Exception? Error => CommandLineResult.Error;
 
+    public CommandOutput Output => CommandLineResult.Output;
+
     public BuildStatistics Summary
     {
         get

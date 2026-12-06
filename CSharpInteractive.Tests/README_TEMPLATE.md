@@ -25,6 +25,7 @@
   - [Running a command line](#running-a-command-line)
   - [Running a command line asynchronously](#running-a-command-line-asynchronously)
   - [Running and analyzing an output](#running-and-analyzing-an-output)
+  - [Reading the output of a command line from its result](#reading-the-output-of-a-command-line-from-its-result)
   - [Running asynchronously in parallel](#running-asynchronously-in-parallel)
   - [Cancellation of asynchronous run](#cancellation-of-asynchronous-run)
   - [Running with timeout](#running-with-timeout)
@@ -384,6 +385,23 @@ var result = new CommandLine("cmd", "/c", "SET")
     .Run(output => lines.Add(output.Line)).EnsureSuccess();
 
 lines.ShouldContain("MyEnv=MyVal");
+```
+
+### Reading the output of a command line from its result
+
+``` CSharp
+using HostApi;
+
+// The result keeps the end of both streams, so no handler is needed to read them.
+var result = new CommandLine("cmd", "/c", "echo Hello")
+    .Run().EnsureSuccess();
+
+result.Output.StdOut.ShouldContain("Hello");
+result.Output.StdErr.ShouldBeEmpty();
+
+// A result that has dropped the oldest lines counts them, so a cut output is never
+// mistaken for a short one.
+result.Output.DroppedStdOutLines.ShouldBe(0);
 ```
 
 ### Running asynchronously in parallel

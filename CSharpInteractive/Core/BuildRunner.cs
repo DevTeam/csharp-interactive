@@ -36,7 +36,7 @@ internal class BuildRunner(
         var processResult = processRunner.Run(processInfo, timeout);
         processResultHandler.Handle(processResult, handler);
         var buildResult = buildContext.Create(
-            new CommandLineResult(startInfoDescription, startInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error));
+            new CommandLineResult(startInfoDescription, startInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error, processResult.Output));
         var commandLineInfo = new CommandLineInfo(buildResult, processResult);
         statisticsRegistry.Register(commandLineInfo);
         return buildResult;
@@ -53,7 +53,7 @@ internal class BuildRunner(
         var processResult = await processRunner.RunAsync(processInfo, cancellationToken);
         processResultHandler.Handle(processResult, handler);
         var buildResult = buildContext.Create(
-            new CommandLineResult(startInfoDescription, startInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error));
+            new CommandLineResult(startInfoDescription, startInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error, processResult.Output));
         var commandLineInfo = new CommandLineInfo(buildResult, processResult);
         statisticsRegistry.Register(commandLineInfo);
         return buildResult;

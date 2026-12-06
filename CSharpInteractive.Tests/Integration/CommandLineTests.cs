@@ -71,6 +71,38 @@ public class CommandLineTests
     public Task ShouldRunAsyncUsingCancellationToken() =>
         ShouldStopChildProcess(cancel: true);
 
+    [Fact]
+    public void ShouldCollectOutputWithoutHandler()
+    {
+        // Given
+        // A command line that is run for its result alone must not need a handler to read what it has printed.
+        var command = DotNetScript.Create("Console.WriteLine(\"Hello\");", "Console.Error.WriteLine(\"Oops\");");
+
+        // When
+        var result = GetService<ICommandLineRunner>().Run(command);
+
+        // Then
+        result.ExitCode.ShouldBe(0);
+        result.Output.StdOut.ShouldContain("Hello");
+        result.Output.StdErr.ShouldContain("Oops");
+        result.Output.DroppedStdOutLines.ShouldBe(0);
+        result.Output.DroppedStdErrLines.ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task ShouldCollectOutputOfBuild()
+    {
+        // Given
+        var command = DotNetScript.Create("WriteLine(\"Hello\");");
+
+        // When
+        var result = await GetService<IBuildRunner>().BuildAsync(command);
+
+        // Then
+        result.ExitCode.ShouldBe(0);
+        result.Output.StdOut.ShouldContain("Hello");
+    }
+
     private static async Task ShouldStopChildProcess(bool cancel)
     {
         const string childPidPrefix = "CHILD_PID=";

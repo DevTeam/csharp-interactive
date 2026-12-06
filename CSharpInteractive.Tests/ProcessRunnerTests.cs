@@ -240,6 +240,30 @@ public sealed class ProcessRunnerTests : IDisposable
         _monitor.Verify(i => i.Finished(It.Is<ProcessInfo>(j => j.StartInfo == _startInfo.Object), It.IsAny<long>(), ProcessState.Canceled, null, null));
     }
 
+    [Fact]
+    public void ShouldProvideCollectedOutput()
+    {
+        // Given
+        var timeout = TimeSpan.Zero;
+        var output = new CommandOutput(["Out"], ["Err"]);
+        var processRun = new ProcessInfo(_startInfo.Object, _monitor.Object, 1, Handler);
+        Exception? exception;
+        _processManager.Setup(i => i.Start(_startInfo.Object, out exception)).Returns(true);
+        _processManager.Setup(i => i.WaitForExit(TimeSpan.Zero)).Returns(true);
+        _processManager.SetupGet(i => i.ExitCode).Returns(0);
+        _processManager.SetupGet(i => i.Id).Returns(99);
+        _processManager.Setup(i => i.CollectOutput()).Returns(output);
+        _monitor.Setup(i => i.Finished(It.Is<ProcessInfo>(j => j.StartInfo == _startInfo.Object), It.IsAny<long>(), ProcessState.Finished, 0, null, output)).Returns(_processResult);
+        var instance = CreateInstance();
+
+        // When
+        var result = instance.Run(processRun, timeout);
+
+        // Then
+        result.ShouldBe(_processResult);
+        _processManager.Verify(i => i.CollectOutput());
+    }
+
     private void Handler(Output output) => _output.Add(output);
 
     private ProcessRunner CreateInstance() =>

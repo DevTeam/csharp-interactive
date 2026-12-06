@@ -21,5 +21,10 @@ internal interface IProcessManager : IDisposable
 
     Task WaitForExitAsync(CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Waits for the end of the redirected streams and returns the collected output.
+    /// </summary>
+    CommandOutput CollectOutput();
+
     bool Kill();
 }

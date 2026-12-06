@@ -33,4 +33,14 @@ public interface ICommandLineResult
     /// Exception when the process was executed or empty if it was not.
     /// </summary>
     Exception? Error { get; }
+
+    /// <summary>
+    /// The output of the process, which keeps the end of each standard stream.
+    /// </summary>
+    /// <remarks>
+    /// The output is collected whether or not a handler is passed to the runner, so a command line that is run for
+    /// its result alone does not need a handler to read what it has printed.
+    /// </remarks>
+    /// <seealso cref="CommandOutput"/>
+    CommandOutput Output { get; }
 }

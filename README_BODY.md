@@ -97,6 +97,20 @@ Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
 The host writes its own messages and the output of child processes to `stdOut` and `stdErr` through one serialized channel, so a line from a child process never splits a line of the host or a TeamCity service message.
 
+### Command output in a result
+
+A result of a command line keeps the output of the process in `Output`, so a command that is run for its result alone does not need a handler to read what it has printed:
+
+```csharp
+var result = new CommandLine("git", "status", "--short").Run();
+if (result.ExitCode != 0)
+{
+    Error(string.Join(Environment.NewLine, result.Output.StdErr));
+}
+```
+
+The same `Output` is available on a build result. It keeps the end of each stream, at most 1000 lines, and counts the lines it has dropped in `DroppedStdOutLines` and `DroppedStdErrLines`, so a long build does not grow the memory of the host and a cut output is never mistaken for a short one. A line reaches the result even when a handler marks it as handled. The output is not a part of the report of `--report`: a child process can print a token or a password.
+
 ### Build log annotations
 
 Under GitHub Actions and Azure DevOps an error or a warning that belongs to a file is also written as a command of the build log, so the service shows it next to the source of a pull request instead of only in the log:

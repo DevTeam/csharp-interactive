@@ -15,9 +15,11 @@ internal class ProcessManager : IProcessManager
     private readonly IStartInfoFactory _startInfoFactory;
     private readonly IExitTracker _exitTracker;
     private readonly IStartInfoDescription _startInfoDescription;
+    private readonly CommandOutputCollector _outputCollector = new();
     private readonly Process _process;
     private int _disposed;
     private volatile bool _stopRequested;
+    private volatile bool _started;
     private IStartInfo? _startInfo;
     private string _description = "The";
 
@@ -77,12 +79,33 @@ internal class ProcessManager : IProcessManager
         _description = _startInfoDescription.GetDescription(_startInfo, Id);
         _process.BeginOutputReadLine();
         _process.BeginErrorReadLine();
+        _started = true;
         error = null;
         return true;
     }
 
     public Task WaitForExitAsync(CancellationToken cancellationToken) =>
         _process.WaitForExitAsync(cancellationToken);
+
+    public CommandOutput CollectOutput()
+    {
+        if (_started && !_stopRequested)
+        {
+            try
+            {
+                // The overload without a timeout waits for the event handlers of the redirected streams as well,
+                // so every line a child process has written before it exited is in the result.
+                // A process that has been stopped is skipped: its descendants can keep the streams open.
+                _process.WaitForExit();
+            }
+            catch (Exception exception)
+            {
+                _log.Trace(() => [new Text($"Cannot wait for the output: {exception.Message}")], _description);
+            }
+        }
+
+        return _outputCollector.Collect();
+    }
 
     public bool WaitForExit(TimeSpan timeout)
     {
@@ -148,6 +171,7 @@ internal class ProcessManager : IProcessManager
 
         var handler = OnOutput;
         var output = new Output(_startInfo!, isError, line, Id);
+        _outputCollector.Add(output);
         if (handler != null)
         {
             _log.Trace(() => [isError ? StdErrPrefix : StdOutPrefix, new Text(line)], _description);
