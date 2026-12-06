@@ -97,6 +97,17 @@ Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
 The host writes its own messages and the output of child processes to `stdOut` and `stdErr` through one serialized channel, so a line from a child process never splits a line of the host or a TeamCity service message.
 
+### Build log annotations
+
+Under GitHub Actions and Azure DevOps an error or a warning that belongs to a file is also written as a command of the build log, so the service shows it next to the source of a pull request instead of only in the log:
+
+| Service | Written line |
+|---|---|
+| GitHub Actions (`GITHUB_ACTIONS=true`) | `::error file=a.cs,line=1,col=5,title=CS0103::text` |
+| Azure DevOps (`TF_BUILD`) | `##vso[task.logissue type=error;sourcepath=a.cs;linenumber=1;columnnumber=5;code=CS0103;]text` |
+
+A warning uses `warning` instead of `error`. The file, the line, the column and the code come from a build message of a child process or from a diagnostic of the compiler, so nothing is parsed back from the text. A message without a file, the output of a child process and every other line keep their usual place in the log, and the exit code does not change. TeamCity, GitLab and a local run are not affected.
+
 ### Run report
 
 Pass `--report <file>` to get the result of a run as JSON instead of parsing the console output. The report is written for a successful run, a failed run and a run stopped by `Ctrl-C` or `Environment.Exit`, and the outcome in it is the same as the exit code of the tool:

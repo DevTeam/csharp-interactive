@@ -71,6 +71,42 @@ public class CISettingsTests
     }
 
     [Theory]
+    [InlineData("true", true)]
+    [InlineData("TRUE", true)]
+    [InlineData(" true ", true)]
+    [InlineData("false", false)]
+    [InlineData("", false)]
+    [InlineData("   ", false)]
+    [InlineData(null, false)]
+    public void ShouldProvideIsGitHubActions(string? value, bool expectedIsUnderGitHubActions)
+    {
+        // Given
+        var settings = CreateInstance();
+        _hostEnvironment.Setup(i => i.GetEnvironmentVariable("GITHUB_ACTIONS")).Returns(value);
+
+        // When
+        var actualIsUnderGitHubActions = settings.CIType;
+
+        // Then
+        actualIsUnderGitHubActions.ShouldBe(expectedIsUnderGitHubActions ? CIType.GitHubActions : CIType.Unknown);
+    }
+
+    [Fact]
+    public void ShouldPreferAzureDevOpsOverGitHubActions()
+    {
+        // Given
+        var settings = CreateInstance();
+        _hostEnvironment.Setup(i => i.GetEnvironmentVariable("TF_BUILD")).Returns("True");
+        _hostEnvironment.Setup(i => i.GetEnvironmentVariable("GITHUB_ACTIONS")).Returns("true");
+
+        // When
+        var actualCIType = settings.CIType;
+
+        // Then
+        actualCIType.ShouldBe(CIType.AzureDevOps);
+    }
+
+    [Theory]
     [InlineData("Abc", "Abc")]
     [InlineData(null, "ROOT")]
     [InlineData("  ", "ROOT")]

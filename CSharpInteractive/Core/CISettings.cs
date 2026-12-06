@@ -11,6 +11,7 @@ internal class CISettings : ICISettings
     private const string TeamCityServiceMessagesPathEnvironmentVariableName = "TEAMCITY_SERVICE_MESSAGES_PATH";
     private const string GitLabPipelineIdVariableName = "CI_PIPELINE_ID";
     private const string AzureDevOpsBuildVariableName = "TF_BUILD";
+    private const string GitHubActionsVariableName = "GITHUB_ACTIONS";
     private const string DefaultFlowId = "ROOT";
     private readonly IHostEnvironment _hostEnvironment;
     private readonly Lazy<bool> _isUnderTeamCity;
@@ -18,6 +19,7 @@ internal class CISettings : ICISettings
     private readonly Lazy<string> _serviceMessagesPath;
     private readonly Lazy<bool> _isUnderGitLab;
     private readonly Lazy<bool> _isUnderAzureDevOps;
+    private readonly Lazy<bool> _isUnderGitHubActions;
 
     public CISettings(
         IHostEnvironment hostEnvironment,
@@ -30,6 +32,11 @@ internal class CISettings : ICISettings
 
         _isUnderGitLab = new Lazy<bool>(() => !string.IsNullOrWhiteSpace(_hostEnvironment.GetEnvironmentVariable(GitLabPipelineIdVariableName)));
         _isUnderAzureDevOps = new Lazy<bool>(() => !string.IsNullOrWhiteSpace(_hostEnvironment.GetEnvironmentVariable(AzureDevOpsBuildVariableName)));
+
+        // GitHub sets GITHUB_ACTIONS to "true" in every step of a workflow. An Azure DevOps pipeline also sets CI,
+        // so the variable of the service itself is checked instead of the generic one that every CI sets.
+        _isUnderGitHubActions = new Lazy<bool>(() =>
+            string.Equals(_hostEnvironment.GetEnvironmentVariable(GitHubActionsVariableName)?.Trim(), "true", StringComparison.OrdinalIgnoreCase));
 
         _flowId = new Lazy<string>(() =>
         {
@@ -62,6 +69,11 @@ internal class CISettings : ICISettings
             if (_isUnderAzureDevOps.Value)
             {
                 return CIType.AzureDevOps;
+            }
+
+            if (_isUnderGitHubActions.Value)
+            {
+                return CIType.GitHubActions;
             }
 
             return CIType.Unknown;

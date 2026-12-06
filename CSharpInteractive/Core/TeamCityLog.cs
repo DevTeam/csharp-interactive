@@ -29,8 +29,14 @@ internal class TeamCityLog<T> : ILog<T>
     public void Error(ErrorId id, params Text[] error) =>
         LogRules<T>.Error(_settings, _outputSink, _statisticsRegistry, id, error);
 
+    public void Error(ErrorId id, SourceLocation location, params Text[] error) =>
+        LogRules<T>.Error(_settings, _outputSink, _statisticsRegistry, id, location, error);
+
     public void Warning(params Text[] warning) =>
         LogRules<T>.Warning(_outputSink, _statisticsRegistry, warning);
+
+    public void Warning(SourceLocation location, params Text[] warning) =>
+        LogRules<T>.Warning(_outputSink, _statisticsRegistry, location, warning);
 
     public void Summary(params Text[] summary) =>
         LogRules<T>.Summary(_outputSink, _statisticsRegistry, summary);

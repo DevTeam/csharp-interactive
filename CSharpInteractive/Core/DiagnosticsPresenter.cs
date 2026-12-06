@@ -31,15 +31,40 @@ internal class DiagnosticsPresenter(ILog<DiagnosticsPresenter> log, IErrorContex
                     break;
 
                 case DiagnosticSeverity.Warning:
-                    log.Warning(prefix, new Text(diagnostic.ToString(), Color.Warning));
+                    log.Warning(GetLocation(diagnostic), prefix, new Text(diagnostic.ToString(), Color.Warning));
                     break;
 
                 case DiagnosticSeverity.Error:
                     var errorId = $"{GetProperty(diagnostic.Id, string.Empty)},{diagnostic.Location.SourceSpan.Start},{diagnostic.Location.SourceSpan.Length}{GetProperty(GetFileName(sourceCommand.Name))}";
-                    log.Error(new ErrorId(errorId), prefix, new Text(diagnostic.ToString(), Color.Error));
+                    log.Error(new ErrorId(errorId), GetLocation(diagnostic), prefix, new Text(diagnostic.ToString(), Color.Error));
                     break;
             }
         }
+    }
+
+    private static SourceLocation GetLocation(Diagnostic diagnostic)
+    {
+        // A diagnostic of a script that has no file, for example a reference to a missing assembly, has no
+        // place to point at, so only its code is kept.
+        if (!diagnostic.Location.IsInSource)
+        {
+            return new SourceLocation(Code: diagnostic.Id);
+        }
+
+        var lineSpan = diagnostic.Location.GetMappedLineSpan();
+        var start = lineSpan.StartLinePosition;
+        var end = lineSpan.EndLinePosition;
+
+        // Roslyn counts lines and columns from zero, while a person and a CI service count them from one.
+        var line = start.Line + 1;
+        var endLine = end.Line + 1;
+        return new SourceLocation(
+            lineSpan.Path,
+            line,
+            start.Character + 1,
+            endLine == line ? null : endLine,
+            end.Character + 1,
+            diagnostic.Id);
     }
 
     private static string GetProperty(string? value, string prefix = ",") =>

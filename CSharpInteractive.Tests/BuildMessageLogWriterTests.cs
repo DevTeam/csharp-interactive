@@ -44,7 +44,7 @@ public class BuildMessageLogWriterTests
         writer.Write(ProcessInfo, new BuildMessage(Output, BuildMessageState.Warning, null, "Abc"));
 
         // Then
-        _log.Verify(i => i.Warning(It.IsAny<Text[]>()));
+        _log.Verify(i => i.Warning(It.IsAny<SourceLocation>(), It.IsAny<Text[]>()));
     }
 
     [Theory]
@@ -59,11 +59,51 @@ public class BuildMessageLogWriterTests
         writer.Write(ProcessInfo, new BuildMessage(Output, state, null, "Abc"));
 
         // Then
-        _log.Verify(i => i.Error(ErrorId.Build, It.IsAny<Text[]>()));
+        _log.Verify(i => i.Error(ErrorId.Build, It.IsAny<SourceLocation>(), It.IsAny<Text[]>()));
+    }
+
+    [Fact]
+    public void ShouldPassTheLocationOfTheMessage()
+    {
+        // Given
+        var writer = CreateInstance();
+        var message = new BuildMessage(
+            Output,
+            BuildMessageState.Warning,
+            null,
+            "Abc",
+            File: "a.cs",
+            Code: "CS0103",
+            ColumnNumber: 2,
+            EndColumnNumber: 3,
+            LineNumber: 4,
+            EndLineNumber: 5);
+
+        // When
+        writer.Write(ProcessInfo, message);
+
+        // Then
+        _log.Verify(i => i.Warning(
+            new SourceLocation("a.cs", 4, 2, 5, 3, "CS0103"),
+            It.IsAny<Text[]>()));
+    }
+
+    [Fact]
+    public void ShouldWriteErrorWithoutLocationWhenTheMessageHasNoFile()
+    {
+        // Given
+        var writer = CreateInstance();
+
+        // When
+        writer.Write(ProcessInfo, new BuildMessage(Output, BuildMessageState.BuildProblem, null, "Abc"));
+
+        // Then
+        _log.Verify(i => i.Error(ErrorId.Build, SourceLocation.None, It.IsAny<Text[]>()));
     }
 
     private BuildMessageLogWriter CreateInstance() =>
         new(_log.Object,
             _stdOut.Object,
-            _stdErr.Object);
+            _stdErr.Object,
+            new OutputSinkFactory(Mock.Of<ICISettings>()));
 }

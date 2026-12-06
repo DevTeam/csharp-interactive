@@ -9,7 +9,9 @@ using HostApi;
 /// </summary>
 /// <remarks>
 /// <list type="bullet">
-/// <item><see cref="Error"/>, <see cref="Warning"/> and <see cref="Summary"/> ignore an empty text and
+/// <item><see cref="Error(ISettings, IOutputSink, IStatisticsRegistry, ErrorId, Text[])"/>,
+/// <see cref="Warning(IOutputSink, IStatisticsRegistry, Text[])"/> and
+/// <see cref="Summary"/> ignore an empty text and
 /// register the rest in the statistics;</item>
 /// <item><see cref="Info"/> writes a line when the verbosity level is at least <see cref="VerbosityLevel.Normal"/>,
 /// so a call without a text prints an empty line;</item>
@@ -18,6 +20,8 @@ using HostApi;
 /// </list>
 /// A message goes to the single <see cref="IOutputSink"/>, which knows the level, the category and whether
 /// the user sees the message at once.
+/// The place of an error or a warning in a source file goes to the sink with the message, so a sink of a continuous
+/// integration service turns it into an annotation instead of parsing the text of the message.
 /// </remarks>
 internal static class LogRules<T>
 {
@@ -27,6 +31,15 @@ internal static class LogRules<T>
         IStatisticsRegistry statisticsRegistry,
         ErrorId id,
         Text[] error)
+        => Error(settings, outputSink, statisticsRegistry, id, SourceLocation.None, error);
+
+    public static void Error(
+        ISettings settings,
+        IOutputSink outputSink,
+        IStatisticsRegistry statisticsRegistry,
+        ErrorId id,
+        SourceLocation location,
+        Text[] error)
     {
         if (error.Length == 0)
         {
@@ -35,12 +48,19 @@ internal static class LogRules<T>
 
         error = error.WithDefaultColor(Color.Error);
         Register(outputSink, statisticsRegistry, StatisticsType.Error, error);
-        outputSink.Write(OutputMessage.Error(id, OutputCategory.Host, error));
+        outputSink.Write(OutputMessage.Error(id, OutputCategory.Host, error, location));
     }
 
     public static void Warning(
         IOutputSink outputSink,
         IStatisticsRegistry statisticsRegistry,
+        Text[] warning)
+        => Warning(outputSink, statisticsRegistry, SourceLocation.None, warning);
+
+    public static void Warning(
+        IOutputSink outputSink,
+        IStatisticsRegistry statisticsRegistry,
+        SourceLocation location,
         Text[] warning)
     {
         if (warning.Length == 0)
@@ -50,7 +70,7 @@ internal static class LogRules<T>
 
         warning = warning.WithDefaultColor(Color.Warning);
         Register(outputSink, statisticsRegistry, StatisticsType.Warning, warning);
-        outputSink.Write(OutputMessage.Warning(OutputCategory.Host, warning));
+        outputSink.Write(OutputMessage.Warning(OutputCategory.Host, warning, location));
     }
 
     public static void Summary(

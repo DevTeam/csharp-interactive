@@ -142,6 +142,8 @@ internal partial class Composition
             .Bind<IOutputDevice>().As(Singleton).To<ConsoleDevice>()
             .Bind<IOutputGate>().As(Singleton).To<OutputGate>()
             .Bind<IColorPolicy>().As(Singleton).To<ColorPolicy>()
+            // The sink of the CI service decorates the console sink, so the log and the build messages share one route.
+            .Bind<IOutputSinkFactory>().As(Singleton).To<OutputSinkFactory>()
             // The summary is the only place a report is written, so both the end of a run and an interruption produce one.
             .Bind<IPresenter<Summary>>(BaseTag).As(PerBlock).To<SummaryPresenter>()
             .Bind<IPresenter<Summary>>().As(PerBlock).To<ReportPresenter>()

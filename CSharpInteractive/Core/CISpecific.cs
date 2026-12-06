@@ -18,6 +18,8 @@ internal class CISpecific<T>(
         CIType.TeamCity => teamcityFactory(),
         CIType.GitLab => ansiFactory(),
         CIType.AzureDevOps => ansiFactory(),
+        // The log viewer of GitHub Actions renders the ANSI escape sequences.
+        CIType.GitHubActions => ansiFactory(),
         _ => defaultFactory()
     };
 }

@@ -152,5 +152,5 @@ public class LogTests
     }
 
     private Log<LogTests> CreateInstance() =>
-        new(_settings.Object, _stdOut.Object, _stdErr.Object, _statisticsRegistry.Object);
+        new(_settings.Object, _stdOut.Object, _stdErr.Object, _statisticsRegistry.Object, new OutputSinkFactory(Mock.Of<ICISettings>()));
 }
