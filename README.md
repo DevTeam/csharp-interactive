@@ -108,6 +108,24 @@ Under GitHub Actions and Azure DevOps an error or a warning that belongs to a fi
 
 A warning uses `warning` instead of `error`. The file, the line, the column and the code come from a build message of a child process or from a diagnostic of the compiler, so nothing is parsed back from the text. A message without a file, the output of a child process and every other line keep their usual place in the log, and the exit code does not change. TeamCity, GitLab and a local run are not affected.
 
+### Summary
+
+A script that runs to its end prints a summary: the failed and ignored tests, the messages that were not shown before, the warnings and errors, the time of the commands and the verdict of the run. The time profile shows which command has taken the run:
+
+```text
+Summary:
+  dotnet test MyLib.Tests.csproj failed
+  2 Warnings
+  Time profile (3 commands, 0:00:09,790 of 0:00:09,843):
+  dotnet build MyLib.csproj       0:00:04,120   42%
+  dotnet test MyLib.Tests.csproj  0:00:03,980   41%  failed
+  dotnet pack                     0:00:01,690   17%
+Time Elapsed 0:00:09,843
+Running FAILED.
+```
+
+A command that has run more than once is one row with the sum of its times and the number of the runs, so the profile answers which work has taken the run, not in what order it has happened. The share is the part of the time of the commands, not of the run: the host also compiles the script, so the two totals in the header differ and both are shown. Only the eight most expensive commands are listed, and the rest is one row with their sum. A long command name is cut, and a command that failed, was canceled or failed to start is marked at the end of its row. An interactive session prints the time of every submission as it finishes instead, and shows no summary.
+
 ### Run report
 
 Pass `--report <file>` to get the result of a run as JSON instead of parsing the console output. The report is written for a successful run, a failed run and a run stopped by `Ctrl-C` or `Environment.Exit`, and the outcome in it is the same as the exit code of the tool:

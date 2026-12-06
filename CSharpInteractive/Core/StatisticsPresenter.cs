@@ -54,7 +54,25 @@ internal class StatisticsPresenter(ILog<StatisticsPresenter> log) : IPresenter<I
             log.Info(new Text($"{errorsCount} Error{ (errorsCount > 1 ? "s" : "") }", Color.Error));
         }
 
-        log.Info(new Text($"Time Elapsed {statistics.TimeElapsed:g}"));
+        // The stopwatch is read once: the total of the profile and the line below it must be the same number.
+        var timeElapsed = statistics.TimeElapsed;
+        Show(CommandTimeProfile.Create(statistics.CommandLines, timeElapsed));
+
+        log.Info(new Text($"Time Elapsed {TimeText.Format(timeElapsed)}"));
+    }
+
+    private void Show(CommandTimeProfile? profile)
+    {
+        if (profile is null)
+        {
+            return;
+        }
+
+        log.Info([Text.Tab, profile.Header]);
+        foreach (var row in profile.Rows)
+        {
+            log.Info([Text.Tab, ..row]);
+        }
     }
 
     private void Show(IEnumerable<TestResult> tests)
