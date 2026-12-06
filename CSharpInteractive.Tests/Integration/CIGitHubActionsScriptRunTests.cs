@@ -10,8 +10,10 @@ public class CIGitHubActionsScriptRunTests
 {
     private const int InitialLinesCount = 3;
 
-    private static readonly (string, string)[] GitHubActionsVars = [("GITHUB_ACTIONS", "true")];
-    private static readonly (string, string)[] AzureDevOpsVars = [("TF_BUILD", "True")];
+    // A test starts from the variables that turn every service off and turns on the one it checks, because
+    // a runner of another service would otherwise decide the type first and the test would check nothing.
+    private static readonly (string, string)[] GitHubActionsVars = [..TestTool.DefaultVars, ("GITHUB_ACTIONS", "true")];
+    private static readonly (string, string)[] AzureDevOpsVars = [..TestTool.DefaultVars, ("TF_BUILD", "True")];
 
     [Fact]
     public void ShouldAnnotateCompilationErrorInGitHubActions()

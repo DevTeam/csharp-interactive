@@ -6,10 +6,18 @@ using JetBrains.TeamCity.ServiceMessages;
 
 internal static class TestTool
 {
+    /// <summary>
+    /// The variables that turn off the detection of a continuous integration service, so a test does not depend on
+    /// the service that runs it: a runner sets its own variable, and the host would annotate a located problem
+    /// instead of writing it to the error stream. An empty value is how <c>CISettings</c> reads "not under it".
+    /// </summary>
     public static readonly (string, string)[] DefaultVars =
     [
         ("TEAMCITY_VERSION", string.Empty),
-        ("TEAMCITY_PROJECT_NAME", string.Empty)
+        ("TEAMCITY_PROJECT_NAME", string.Empty),
+        ("CI_PIPELINE_ID", string.Empty),
+        ("TF_BUILD", string.Empty),
+        ("GITHUB_ACTIONS", string.Empty)
     ];
 
     private static readonly (string, string)[] TeamCityVars =
