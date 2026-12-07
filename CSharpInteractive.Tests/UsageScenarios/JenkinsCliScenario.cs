@@ -39,7 +39,7 @@ public class JenkinsCliScenario(ITestOutputHelper output) : BaseScenario(output)
 
         // Any command and any global option that has no typed command line runs through JenkinsCustom,
         // for example the server URL, which precedes the command name
-        new JenkinsCustom("-s", url!, "who-am-i")
+        new JenkinsCustom("-s", url, "who-am-i")
             .Run().EnsureSuccess();
         // }
     }

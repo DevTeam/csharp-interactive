@@ -1,7 +1,5 @@
 namespace CSharpInteractive.Tests;
 
-using JetBrains.TeamCity.ServiceMessages.Write.Special;
-
 public class LogTests
 {
     private readonly Mock<ISettings> _settings = new();

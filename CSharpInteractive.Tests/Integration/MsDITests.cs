@@ -1,5 +1,6 @@
 // ReSharper disable StringLiteralTypo
 // ReSharper disable RedundantUsingDirective
+// ReSharper disable InconsistentNaming
 
 namespace CSharpInteractive.Tests.Integration;
 

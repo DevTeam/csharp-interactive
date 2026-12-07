@@ -1,3 +1,5 @@
+// ReSharper disable InconsistentNaming
+
 namespace CSharpInteractive.Tests.Integration;
 
 /// <summary>

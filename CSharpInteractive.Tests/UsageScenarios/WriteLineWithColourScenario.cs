@@ -3,7 +3,7 @@
 
 namespace CSharpInteractive.Tests.UsageScenarios;
 
-using static HostApi.Color;
+using static Color;
 
 public class WriteLineWithColourScenario(ITestOutputHelper output) : BaseScenario(output)
 {

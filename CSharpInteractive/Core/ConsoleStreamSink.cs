@@ -2,8 +2,6 @@
 
 namespace CSharpInteractive.Core;
 
-using HostApi;
-
 /// <summary>
 /// Shows raw lines on the standard streams through <see cref="IConsole"/>.
 /// </summary>

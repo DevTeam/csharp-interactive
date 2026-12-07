@@ -53,13 +53,13 @@ public class SafeTeamCityWriterTests
     {
         // Given
         var writer = CreateInstance();
-        using var innerWriteCompleted = new ManualResetEventSlim();
+        Task? innerWrite = null;
         var completedDuringGate = false;
         _writer.Setup(i => i.WriteWarning(It.IsAny<string>())).Callback(() =>
         {
             // No other write from the same gate may happen while the warning is being written.
-            var other = Task.Run(() => _gate.Write(innerWriteCompleted.Set));
-            completedDuringGate = other.Wait(TimeSpan.FromMilliseconds(200));
+            innerWrite = Task.Run(() => _gate.Write(() => { }));
+            completedDuringGate = innerWrite.Wait(TimeSpan.FromMilliseconds(200));
         });
 
         // When
@@ -67,7 +67,7 @@ public class SafeTeamCityWriterTests
 
         // Then
         completedDuringGate.ShouldBeFalse();
-        innerWriteCompleted.Wait(TimeSpan.FromSeconds(5)).ShouldBeTrue();
+        SpinWait.SpinUntil(() => innerWrite?.IsCompleted == true, TimeSpan.FromSeconds(5)).ShouldBeTrue();
         _writer.Verify(i => i.WriteWarning("warn"));
     }
 

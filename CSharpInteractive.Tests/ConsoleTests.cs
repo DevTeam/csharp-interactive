@@ -17,7 +17,7 @@ public class ConsoleTests
         var instance = CreateInstance();
         var lockedDuringHandler = false;
         var probeStarted = 0;
-        using var entered = new ManualResetEventSlim();
+        var handlerRan = false;
         instance.OutputHandler += (_, _) =>
         {
             if (Interlocked.Exchange(ref probeStarted, 1) == 1)
@@ -29,14 +29,14 @@ public class ConsoleTests
             // A concurrent writer must be able to complete while the handler runs.
             var writer = Task.Run(() => instance.WriteToOut((null, "concurrent")));
             lockedDuringHandler = !writer.Wait(TimeSpan.FromSeconds(5));
-            entered.Set();
+            handlerRan = true;
         };
 
         // When
         instance.WriteToOut((null, "first"));
 
         // Then
-        entered.Wait(TimeSpan.FromSeconds(5)).ShouldBeTrue();
+        handlerRan.ShouldBeTrue();
         lockedDuringHandler.ShouldBeFalse();
     }
 
@@ -47,7 +47,7 @@ public class ConsoleTests
         var instance = CreateInstance();
         var lockedDuringHandler = false;
         var probeStarted = 0;
-        using var entered = new ManualResetEventSlim();
+        var handlerRan = false;
         instance.ErrorHandler += (_, _) =>
         {
             if (Interlocked.Exchange(ref probeStarted, 1) == 1)
@@ -57,14 +57,14 @@ public class ConsoleTests
 
             var writer = Task.Run(() => instance.WriteToErr((null, "concurrent")));
             lockedDuringHandler = !writer.Wait(TimeSpan.FromSeconds(5));
-            entered.Set();
+            handlerRan = true;
         };
 
         // When
         instance.WriteToErr((null, "first"));
 
         // Then
-        entered.Wait(TimeSpan.FromSeconds(5)).ShouldBeTrue();
+        handlerRan.ShouldBeTrue();
         lockedDuringHandler.ShouldBeFalse();
     }
 

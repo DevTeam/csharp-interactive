@@ -94,7 +94,7 @@ public class HostServiceTests
         var host = CreateInstance();
 
         // When
-        host.WriteLine<Text>(new Text("Out"), Color.Trace);
+        host.WriteLine(new Text("Out"), Color.Trace);
 
         // Then
         _stdOut.Verify(i => i.WriteLine(It.Is<Text[]>(text => text.Length == 1 && text[0].Value == "Out" && text[0].Color == Color.Trace)));

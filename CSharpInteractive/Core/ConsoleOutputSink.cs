@@ -2,8 +2,6 @@
 
 namespace CSharpInteractive.Core;
 
-using HostApi;
-
 /// <summary>
 /// Shows messages on the standard streams through <see cref="IStdOut"/> and <see cref="IStdErr"/>.
 /// </summary>
