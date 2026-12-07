@@ -86,6 +86,47 @@ public class SettingsTests
         settings.ReportPath.ShouldBeEmpty();
     }
 
+    [Theory]
+    [InlineData("Quiet", VerbosityLevel.Quiet)]
+    [InlineData("normal", VerbosityLevel.Normal)]
+    [InlineData("DIAGNOSTIC", VerbosityLevel.Diagnostic)]
+    [InlineData(" D ", VerbosityLevel.Diagnostic)]
+    [InlineData("q", VerbosityLevel.Quiet)]
+    internal void ShouldTakeVerbosityOfScriptRunFromTheCommandLine(string value, VerbosityLevel expected)
+    {
+        // Given
+        var settings = CreateInstance(RunningMode.Tool);
+
+        // When
+        _environment.Setup(i => i.GetCommandLineArgs()).Returns(["arg0", "script.csx"]);
+        _commandLineParser.Setup(i => i.Parse(It.IsAny<IEnumerable<string>>(), It.IsAny<CommandLineArgumentType>())).Returns(
+        [
+            new CommandLineArgument(CommandLineArgumentType.ScriptFile, "script.csx"),
+            new CommandLineArgument(CommandLineArgumentType.Verbosity, value)
+        ]);
+
+        // Then
+        settings.VerbosityLevel.ShouldBe(expected);
+    }
+
+    [Fact]
+    public void ShouldKeepDefaultVerbosityWhenTheCommandLineValueIsUnknown()
+    {
+        // Given
+        // A misprint in the level must not stop a run, so the default level of the mode applies.
+        var settings = CreateInstance(RunningMode.Tool);
+
+        // When
+        _environment.Setup(i => i.GetCommandLineArgs()).Returns(["arg0", "script.csx"]);
+        _commandLineParser.Setup(i => i.Parse(It.IsAny<IEnumerable<string>>(), It.IsAny<CommandLineArgumentType>())).Returns(
+        [
+            new CommandLineArgument(CommandLineArgumentType.ScriptFile, "script.csx"),
+            new CommandLineArgument(CommandLineArgumentType.Verbosity, "verbose")]);
+
+        // Then
+        settings.VerbosityLevel.ShouldBe(VerbosityLevel.Normal);
+    }
+
     private Settings CreateInstance(RunningMode runningMode) =>
         new(runningMode, _environment.Object, _commandLineParser.Object, _consoleCodeSource, _fileCodeSourceFactory.Object);
 }

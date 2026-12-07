@@ -13,6 +13,11 @@ internal class ExitTracker(
     CancellationTokenSource cancellationTokenSource)
     : IExitTracker
 {
+    /// <summary>
+    /// The exit code of a run interrupted by Ctrl-C, as the shells report it.
+    /// </summary>
+    internal const int InterruptedExitCode = 130;
+
     private volatile bool _isTerminating;
 
     public bool IsTerminating => _isTerminating;
@@ -21,13 +26,20 @@ internal class ExitTracker(
     {
         switch (settings.InteractionMode)
         {
+            // The REPL is ended by ExitManager: it releases the read that waits for a keyboard before the exit.
             case InteractionMode.Interactive:
-                System.Console.CancelKeyPress += ConsoleOnCancelKeyPress;
-                return Disposable.Create(() => System.Console.CancelKeyPress -= ConsoleOnCancelKeyPress);
-
-            default:
                 AppDomain.CurrentDomain.ProcessExit += CurrentDomainOnProcessExit;
                 return Disposable.Create(() => AppDomain.CurrentDomain.ProcessExit -= CurrentDomainOnProcessExit);
+
+            default:
+                System.Console.CancelKeyPress += ConsoleOnCancelKeyPress;
+                AppDomain.CurrentDomain.ProcessExit += CurrentDomainOnProcessExit;
+                return Disposable.Create(
+                    () =>
+                    {
+                        System.Console.CancelKeyPress -= ConsoleOnCancelKeyPress;
+                        AppDomain.CurrentDomain.ProcessExit -= CurrentDomainOnProcessExit;
+                    });
         }
     }
 
@@ -62,8 +74,18 @@ internal class ExitTracker(
     private void CurrentDomainOnProcessExit(object? sender, EventArgs e) =>
         Finish();
 
-    private void ConsoleOnCancelKeyPress(object? sender, ConsoleCancelEventArgs e) =>
-        Exit(0);
+    private void ConsoleOnCancelKeyPress(object? sender, ConsoleCancelEventArgs e)
+    {
+        // Without this the runtime kills the process at once, and a script run loses its report and its summary.
+        e.Cancel = true;
+        Interrupt();
+    }
+
+    /// <summary>
+    /// Stops a run as an interruption by Ctrl-C and reports the outcome before the process exits.
+    /// </summary>
+    internal void Interrupt() =>
+        Exit(InterruptedExitCode);
 
     private void Finish()
     {

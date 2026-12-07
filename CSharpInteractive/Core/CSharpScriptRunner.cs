@@ -14,7 +14,8 @@ internal class CSharpScriptRunner(
     IPresenter<CompilationDiagnostics> diagnosticsPresenter,
     // ReSharper disable once ParameterTypeCanBeEnumerable.Local
     IReadOnlyCollection<IScriptOptionsFactory> scriptOptionsFactories,
-    IExitCodeParser exitCodeParser)
+    IExitCodeParser exitCodeParser,
+    ISettings settings)
     : ICSharpScriptRunner
 {
     private ScriptState<object>? _scriptState;
@@ -47,7 +48,9 @@ internal class CSharpScriptRunner(
             diagnosticsPresenter.Show(new CompilationDiagnostics(sourceCommand, _scriptState.Script.GetCompilation().GetDiagnostics().ToList().AsReadOnly()));
             if (_scriptState.ReturnValue != null)
             {
-                if (success && exitCodeParser.TryParse(_scriptState.ReturnValue, out var exitCode))
+                if (settings.InteractionMode == InteractionMode.NonInteractive
+                    && success
+                    && exitCodeParser.TryParse(_scriptState.ReturnValue, out var exitCode))
                 {
                     return new CommandResult(sourceCommand, success, exitCode);
                 }

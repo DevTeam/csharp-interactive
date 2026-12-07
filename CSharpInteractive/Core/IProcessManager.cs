@@ -15,7 +15,7 @@ internal interface IProcessManager : IDisposable
 
     int ExitCode { get; }
 
-    bool Start(IStartInfo info, out Exception? error);
+    bool Start(IStartInfo info, out Exception? error, string? input = null);
 
     bool WaitForExit(TimeSpan timeout);
 

@@ -49,10 +49,10 @@ internal class ProcessManager : IProcessManager
 
     public int ExitCode => _process.ExitCode;
 
-    public bool Start(IStartInfo info, out Exception? error)
+    public bool Start(IStartInfo info, out Exception? error, string? input = null)
     {
         _startInfo = info;
-        _process.StartInfo = _startInfoFactory.Create(info);
+        _process.StartInfo = _startInfoFactory.Create(info, input);
         try
         {
             if (!_process.Start())
@@ -79,6 +79,11 @@ internal class ProcessManager : IProcessManager
         _description = _startInfoDescription.GetDescription(_startInfo, Id);
         _process.BeginOutputReadLine();
         _process.BeginErrorReadLine();
+        if (input != null)
+        {
+            WriteInput(input);
+        }
+
         _started = true;
         error = null;
         return true;
@@ -159,6 +164,26 @@ internal class ProcessManager : IProcessManager
         }
 
         OnExit?.Invoke();
+    }
+
+    /// <summary>
+    /// Writes the input to the standard input of the started process and closes the stream.
+    /// </summary>
+    /// <remarks>
+    /// A tool that does not read its input can close the stream before the text is written, and a broken pipe
+    /// must not fail the command: the exit code of the tool is what the caller expects to see.
+    /// </remarks>
+    private void WriteInput(string input)
+    {
+        try
+        {
+            _process.StandardInput.Write(input);
+            _process.StandardInput.Close();
+        }
+        catch (Exception exception)
+        {
+            _log.Trace(() => [new Text($"Cannot write the input: {exception.Message}")], _description);
+        }
     }
 
     private void ProcessOutput(DataReceivedEventArgs e, bool isError)

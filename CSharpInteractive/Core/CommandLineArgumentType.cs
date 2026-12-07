@@ -8,5 +8,6 @@ internal enum CommandLineArgumentType
     Help,
     Version,
     NuGetSource,
-    Report
+    Report,
+    Verbosity
 }

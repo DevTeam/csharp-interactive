@@ -145,22 +145,56 @@ internal class Settings(
             _nuGetSources = args.Where(i => i.ArgumentType == CommandLineArgumentType.NuGetSource).Select(i => i.Value);
             var reportArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Report);
             _reportPath = reportArgument.ArgumentType == CommandLineArgumentType.Report ? reportArgument.Value : string.Empty;
+            var verbosityArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Verbosity);
+            var verbosity = verbosityArgument.ArgumentType == CommandLineArgumentType.Verbosity
+                ? ParseVerbosity(verbosityArgument.Value)
+                : null;
             if (runningMode == RunningMode.Application
                 || args.Any(i => i.ArgumentType == CommandLineArgumentType.ScriptFile)
                 || args.Any(i => i.ArgumentType == CommandLineArgumentType.Help))
             {
                 _interactionMode = InteractionMode.NonInteractive;
-                _verbosityLevel = VerbosityLevel.Normal;
+                _verbosityLevel = verbosity ?? VerbosityLevel.Normal;
                 _scriptArguments = [..args.Where(i => i.ArgumentType == CommandLineArgumentType.ScriptArgument).Select(i => i.Value)];
                 _codeSources = args.Where(i => i.ArgumentType == CommandLineArgumentType.ScriptFile).Select(i => fileCodeSourceFactory(i.Value));
             }
             else
             {
                 _interactionMode = InteractionMode.Interactive;
-                _verbosityLevel = VerbosityLevel.Quiet;
+                _verbosityLevel = verbosity ?? VerbosityLevel.Quiet;
                 _codeSources = [consoleCodeSource];
             }
         }
+    }
+
+    /// <summary>
+    /// Converts the value of the <c>--verbosity</c> option to the level of the console output.
+    /// </summary>
+    /// <remarks>
+    /// An unknown value means the default level of the mode instead of a failure: the option is typed by a person,
+    /// and a run that cannot start because of a misprint in the level of its messages loses more than it gains.
+    /// The first letter of the level is accepted as a shorthand, because the REPL names the levels after it.
+    /// </remarks>
+    private static VerbosityLevel? ParseVerbosity(string value)
+    {
+        var text = value.Trim().Trim('"', '\'');
+        if (text.Length == 0)
+        {
+            return null;
+        }
+
+        if (Enum.TryParse<VerbosityLevel>(text, true, out var level))
+        {
+            return level;
+        }
+
+        return char.ToLowerInvariant(text[0]) switch
+        {
+            'q' => VerbosityLevel.Quiet,
+            'n' => VerbosityLevel.Normal,
+            'd' => VerbosityLevel.Diagnostic,
+            _ => null
+        };
     }
 
     VerbosityLevel ISettingSetter<VerbosityLevel>.SetSetting(VerbosityLevel value)

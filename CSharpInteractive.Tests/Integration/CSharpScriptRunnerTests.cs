@@ -143,6 +143,6 @@ public class CSharpScriptRunnerTests
     private CSharpScriptRunner CreateInstance()
     {
         var assembliesScriptOptionsProvider = new AssembliesScriptOptionsProvider(Mock.Of<ILog<AssembliesScriptOptionsProvider>>(), new AssembliesProvider(), CancellationToken.None);
-        return new CSharpScriptRunner(_log.Object, _scriptStatePresenter.Object, _diagnosticsPresenter.Object, [assembliesScriptOptionsProvider], _exitCodeParser.Object);
+        return new CSharpScriptRunner(_log.Object, _scriptStatePresenter.Object, _diagnosticsPresenter.Object, [assembliesScriptOptionsProvider], _exitCodeParser.Object, Mock.Of<ISettings>());
     }
 }

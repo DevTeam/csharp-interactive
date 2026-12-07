@@ -13,10 +13,10 @@ internal class CommandLineRunner(
     ICommandLineStatisticsRegistry statisticsRegistry)
     : ICommandLineRunner
 {
-    public ICommandLineResult Run(ICommandLine commandLine, Action<Output>? handler = null, TimeSpan timeout = default)
+    public ICommandLineResult Run(ICommandLine commandLine, Action<Output>? handler = null, TimeSpan timeout = default, string? input = null)
     {
         ArgumentNullException.ThrowIfNull(commandLine);
-        var processResult = processRunner.Run(new ProcessInfo(commandLine.GetStartInfo(host), monitorFactory(), ProcessInfo.CreateRunId(), handler), timeout);
+        var processResult = processRunner.Run(new ProcessInfo(commandLine.GetStartInfo(host), monitorFactory(), ProcessInfo.CreateRunId(), handler, input), timeout);
         processResultHandler.Handle(processResult, handler);
         var commandLineResult = new CommandLineResult(startInfoDescription, processResult.ProcessInfo.StartInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error, processResult.Output);
         var info = new CommandLineInfo(commandLineResult, processResult);
@@ -24,10 +24,10 @@ internal class CommandLineRunner(
         return commandLineResult;
     }
 
-    public async Task<ICommandLineResult> RunAsync(ICommandLine commandLine, Action<Output>? handler = null, CancellationToken cancellationToken = default)
+    public async Task<ICommandLineResult> RunAsync(ICommandLine commandLine, Action<Output>? handler = null, CancellationToken cancellationToken = default, string? input = null)
     {
         ArgumentNullException.ThrowIfNull(commandLine);
-        var processResult = await processRunner.RunAsync(new ProcessInfo(commandLine.GetStartInfo(host), monitorFactory(), ProcessInfo.CreateRunId(), handler), cancellationToken);
+        var processResult = await processRunner.RunAsync(new ProcessInfo(commandLine.GetStartInfo(host), monitorFactory(), ProcessInfo.CreateRunId(), handler, input), cancellationToken);
         processResultHandler.Handle(processResult, handler);
         var commandLineResult = new CommandLineResult(startInfoDescription, processResult.ProcessInfo.StartInfo, processResult.State, processResult.ElapsedMilliseconds, processResult.ExitCode, processResult.Error, processResult.Output);
         var info = new CommandLineInfo(commandLineResult, processResult);

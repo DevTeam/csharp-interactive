@@ -82,6 +82,7 @@ dotnet csi [options] [--] [script] [script arguments]
 | `--version` | Show the tool version. | `/version` |
 | `--source <source>` | Use a NuGet source URL or UNC path. | `-s`, `/s`, `/source` |
 | `--report <file>` | Write a machine-readable JSON report of the run to the file. | `/report` |
+| `--verbosity <level>` | Set the level of the console output: `Quiet`, `Normal` or `Diagnostic`. | `-l`, `/verbosity`, `/l` |
 | `--property <key=value>` | Set a property exposed through `Props`. | `-p`, `/p`, `/property` |
 | `--property:<key=value>` | Set properties in MSBuild style, for example `-p:key1=val1;key2=val2`. | `-p:`, `/p:`, `/property:` |
 
@@ -89,7 +90,7 @@ dotnet csi [options] [--] [script] [script arguments]
 
 ### Interactive REPL
 
-Run `dotnet csi` without a script path to evaluate C# statements interactively.
+Run `dotnet csi` without a script path to evaluate C# statements interactively. The value of an expression is printed as its result, so `1 + 1` answers `2`; a statement, such as a declaration or a call of a method that returns nothing, stays silent. The end of the standard input ends the session, so a redirected input runs the given lines and exits.
 
 `#help` shows the available REPL commands and key bindings. `#reset` discards the variables and types that the previous submissions defined, so the next ones start from a clean state; a script file can use it too, for example to reuse a name.
 
@@ -110,6 +111,18 @@ if (result.ExitCode != 0)
 ```
 
 The same `Output` is available on a build result. It keeps the end of each stream, at most 1000 lines, and counts the lines it has dropped in `DroppedStdOutLines` and `DroppedStdErrLines`, so a long build does not grow the memory of the host and a cut output is never mistaken for a short one. A line reaches the result even when a handler marks it as handled. The output is not a part of the report of `--report`: a child process can print a token or a password.
+
+### Standard input
+
+Pass the text to the `input` argument of `Run` or `RunAsync` to write it to the standard input of a child process and close the stream, so a tool that reads its input until the end finishes:
+
+```csharp
+new CommandLine("docker", "login", "--username", "me", "--password-stdin")
+    .Run(input: token)
+    .EnsureSuccess();
+```
+
+This is the way to pass a secret to a tool that accepts it on the input instead of in its arguments, because an argument is visible to every process of the machine. Without the `input` value the stream is inherited: a tool that asks for a keyboard sees the terminal rather than a closed stream.
 
 ### Build log annotations
 
@@ -168,7 +181,7 @@ Pass `--report <file>` to get the result of a run as JSON instead of parsing the
 }
 ```
 
-`Run.Success` is `null` for a run that was stopped before its outcome was known. The tests are the distinct tests of every build, so a test reported twice counts once by its worst state — the same rule the console summary uses. The environment variables of a child process are not part of the report, because they may hold a secret. A missing parent directory of the report file is created.
+`Run.Success` is `null` for a run that was stopped before its outcome was known. A run that is stopped by `Ctrl-C` writes the report and the summary and exits with the code `130`, the code a shell reports for an interrupted process, so a build script can tell an interruption from a failure. The tests are the distinct tests of every build, so a test reported twice counts once by its worst state — the same rule the console summary uses. The environment variables of a child process are not part of the report, because they may hold a secret. A missing parent directory of the report file is created.
 
 ### Colors
 

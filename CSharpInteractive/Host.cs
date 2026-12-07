@@ -343,15 +343,17 @@ public static class Components
         /// </summary>
         /// <param name="handler">Event handler for running command line events, optional.</param>
         /// <param name="timeout">Time to wait for command line running to complete, optional. By default, waits for the end of running without limit. If the value is exceeded, the command line process and its children will be cancelled.</param>
+        /// <param name="input">Text to write to the standard input of the process, optional.</param>
         /// <returns>The result of a command line running.</returns>
         /// <seealso cref="RunAsync"/>
         /// <seealso cref="Output"/>
         public ICommandLineResult Run(
             Action<Output>? handler = null,
-            TimeSpan timeout = default)
+            TimeSpan timeout = default,
+            string? input = null)
         {
             ArgumentNullException.ThrowIfNull(commandLine);
-            return Root.CommandLineRunner.Value.Run(commandLine, handler, timeout);
+            return Root.CommandLineRunner.Value.Run(commandLine, handler, timeout, input);
         }
 
         /// <summary>
@@ -364,6 +366,7 @@ public static class Components
         /// </summary>
         /// <param name="handler">Event handler for running command line events, optional.</param>
         /// <param name="cancellationToken">Propagates notification that a running should be canceled, optional.</param>
+        /// <param name="input">Text to write to the standard input of the process, optional.</param>
         /// <returns>The result of an asynchronous command line running.</returns>
         /// <seealso cref="Run"/>
         /// <seealso cref="Task{T}"/>
@@ -371,10 +374,11 @@ public static class Components
         /// <seealso cref="CancellationToken"/>
         public Task<ICommandLineResult> RunAsync(
             Action<Output>? handler = null,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            string? input = null)
         {
             ArgumentNullException.ThrowIfNull(commandLine);
-            return Root.CommandLineRunner.Value.RunAsync(commandLine, handler, cancellationToken);
+            return Root.CommandLineRunner.Value.RunAsync(commandLine, handler, cancellationToken, input);
         }
 
         /// <summary>

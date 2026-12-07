@@ -264,6 +264,25 @@ public sealed class ProcessRunnerTests : IDisposable
         _processManager.Verify(i => i.CollectOutput());
     }
 
+    [Fact]
+    public void ShouldPassInputToProcess()
+    {
+        // Given
+        var processRun = new ProcessInfo(_startInfo.Object, _monitor.Object, 1, Handler, "input");
+        Exception? exception;
+        _processManager.Setup(i => i.Start(_startInfo.Object, out exception, "input")).Returns(true);
+        _processManager.Setup(i => i.WaitForExit(TimeSpan.Zero)).Returns(true);
+        _processManager.SetupGet(i => i.ExitCode).Returns(0);
+        _processManager.SetupGet(i => i.Id).Returns(99);
+        var instance = CreateInstance();
+
+        // When
+        instance.Run(processRun, TimeSpan.Zero);
+
+        // Then
+        _processManager.Verify(i => i.Start(_startInfo.Object, out exception, "input"));
+    }
+
     private void Handler(Output output) => _output.Add(output);
 
     private ProcessRunner CreateInstance() =>

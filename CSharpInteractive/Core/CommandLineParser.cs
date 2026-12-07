@@ -53,6 +53,11 @@ internal class CommandLineParser(
                             argumentType = null;
                             continue;
 
+                        case CommandLineArgumentType.Verbosity:
+                            yield return new CommandLineArgument(CommandLineArgumentType.Verbosity, argument);
+                            argumentType = null;
+                            continue;
+
                         case CommandLineArgumentType.ScriptProperty:
                             foreach (var propertyArgument in CreatePropertyArguments(argument))
                             {
@@ -96,6 +101,13 @@ internal class CommandLineParser(
                         case "--report":
                         case "/report":
                             argumentType = CommandLineArgumentType.Report;
+                            continue;
+
+                        case "--verbosity":
+                        case "/verbosity":
+                        case "-l":
+                        case "/l":
+                            argumentType = CommandLineArgumentType.Verbosity;
                             continue;
 
                         case "--property":

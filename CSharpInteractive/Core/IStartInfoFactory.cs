@@ -5,5 +5,5 @@ using HostApi;
 
 internal interface IStartInfoFactory
 {
-    ProcessStartInfo Create(IStartInfo info);
+    ProcessStartInfo Create(IStartInfo info, string? input = null);
 }

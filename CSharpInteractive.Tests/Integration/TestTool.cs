@@ -26,14 +26,17 @@ internal static class TestTool
         ("TEAMCITY_PROJECT_NAME", "Test")
     ];
 
-    public static IProcessResult Run(in CommandLine commandLine)
+    public static IProcessResult Run(in CommandLine commandLine) =>
+        Run(commandLine, null);
+
+    public static IProcessResult Run(in CommandLine commandLine, string? input)
     {
         var events = new List<Output>();
         var result = Composition.Shared.Root.CommandLineRunner.Value.Run(commandLine, output =>
         {
             output.Handled = true;
             events.Add(output);
-        });
+        }, input: input);
         return new ProcessResult(result.ExitCode!.Value, events);
     }
 

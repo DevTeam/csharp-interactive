@@ -59,6 +59,8 @@ internal class ProcessRunner(Func<IProcessManager> processManagerFactory) : IPro
 
         private Action<Output>? Handler => processInfo.Handler;
 
+        private string? Input => processInfo.Input;
+
         public bool TryStart([MaybeNullWhen(true)] out ProcessResult processResult)
         {
             if (Handler != null)
@@ -67,7 +69,7 @@ internal class ProcessRunner(Func<IProcessManager> processManagerFactory) : IPro
             }
 
             Stopwatch.Start();
-            if (!ProcessManager.Start(StartInfo, out var error))
+            if (!ProcessManager.Start(StartInfo, out var error, Input))
             {
                 Stopwatch.Stop();
                 {

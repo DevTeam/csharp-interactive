@@ -103,6 +103,21 @@ public class CommandLineTests
         result.Output.StdOut.ShouldContain("Hello");
     }
 
+    [Fact]
+    public void ShouldWriteInputToTheStandardInputOfTheProcess()
+    {
+        // Given
+        // A tool like `docker login --password-stdin` reads its secret from the input instead of the arguments.
+        var command = DotNetScript.Create("WriteLine(System.Console.In.ReadToEnd());");
+
+        // When
+        var result = GetService<ICommandLineRunner>().Run(command, input: "Hello");
+
+        // Then
+        result.ExitCode.ShouldBe(0);
+        result.Output.StdOut.ShouldContain("Hello");
+    }
+
     private static async Task ShouldStopChildProcess(bool cancel)
     {
         const string childPidPrefix = "CHILD_PID=";

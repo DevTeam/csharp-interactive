@@ -89,6 +89,23 @@ public class StartInfoFactoryTests
         startInfo.StandardOutputEncoding.ShouldBeOfType<AutoDetectEncoding>();
     }
 
+    [Fact]
+    public void ShouldRedirectInputOnlyWhenItIsGiven()
+    {
+        // Given
+        // A tool that asks for a keyboard must keep the inherited streams, so the input is redirected only for the input that is written.
+        var instance = CreateInstance();
+
+        // When
+        var inherited = instance.Create(new CommandLine("WhoAmI"));
+        var redirected = instance.Create(new CommandLine("WhoAmI"), "text");
+
+        // Then
+        inherited.RedirectStandardInput.ShouldBeFalse();
+        redirected.RedirectStandardInput.ShouldBeTrue();
+        redirected.StandardInputEncoding.ShouldNotBeNull();
+    }
+
     private StartInfoFactory CreateInstance() =>
         new(Mock.Of<ILog<StartInfoFactory>>(),
             _environment.Object,

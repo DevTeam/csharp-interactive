@@ -171,6 +171,36 @@ public class CommandLineParserTests
             }
         },
 
+        // verbosity
+        new object[]
+        {
+            new[] {"--verbosity", "Diagnostic"},
+            CommandLineArgumentType.ScriptFile,
+            new[] {new CommandLineArgument(CommandLineArgumentType.Verbosity, "Diagnostic")}
+        },
+
+        new object[]
+        {
+            new[] {"/Verbosity", "Quiet", "scriptFile"},
+            CommandLineArgumentType.ScriptFile,
+            new[]
+            {
+                new CommandLineArgument(CommandLineArgumentType.Verbosity, "Quiet"),
+                new CommandLineArgument(CommandLineArgumentType.ScriptFile, "scriptFile")
+            }
+        },
+
+        new object[]
+        {
+            new[] {"-l", "Normal", "/l", "Diagnostic"},
+            CommandLineArgumentType.ScriptFile,
+            new[]
+            {
+                new CommandLineArgument(CommandLineArgumentType.Verbosity, "Normal"),
+                new CommandLineArgument(CommandLineArgumentType.Verbosity, "Diagnostic")
+            }
+        },
+
         // Script
         new object[]
         {
