@@ -21,6 +21,7 @@ internal class AddNuGetReferenceCommandRunner(
             return new CommandResult(command, false);
         }
 
+        referenceRegistry.TrackReference($"nuget:{addPackageReferenceCommand.PackageId}{(addPackageReferenceCommand.VersionRange is null ? string.Empty : $", {addPackageReferenceCommand.VersionRange}")}");
         var success = true;
         foreach (var assembly in assemblies)
         {

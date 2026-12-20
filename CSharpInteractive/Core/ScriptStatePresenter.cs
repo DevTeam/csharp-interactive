@@ -31,7 +31,7 @@ internal class ScriptStatePresenter(
                         group variable by variable.Name
                         into gr
                         select gr.Last())
-                    .Select(GetVariablyTrace));
+                    .Select(VariableFormatter.Format));
 
                 var props = GetTrace(
                     "Properties",
@@ -66,26 +66,4 @@ internal class ScriptStatePresenter(
     private static IEnumerable<Text> GetTrace(string name, IEnumerable<string> items) =>
         new[] {new Text($"{name}:")}.Concat(items.Select(i => new[] {Text.NewLine, new Text($"{Tab}{i}")}).SelectMany(i => i));
 
-    private static string GetVariablyTrace(ScriptVariable variable)
-    {
-        try
-        {
-            var sb = new StringBuilder(Tab);
-            if (variable.IsReadOnly)
-            {
-                sb.Append("readonly ");
-            }
-
-            sb.Append(variable.Type.Name);
-            sb.Append(' ');
-            sb.Append(variable.Name);
-            sb.Append(" = ");
-            sb.Append(variable.Value);
-            return sb.ToString();
-        }
-        catch
-        {
-            return variable.ToString() ?? "null";
-        }
-    }
 }

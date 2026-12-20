@@ -9,6 +9,7 @@ internal class ScriptContentReplacer(
     INuGetReferenceResolver nuGetReferenceResolver,
     ICommandFactory<ICodeSource> commandFactory,
     IRuntimeExplorer runtimeExplorer,
+    IProjectReferenceResolver projectReferenceResolver,
     ICommandsRunner commandsRunner,
     IFileSystem fileSystem,
     IUniqueNameGenerator uniqueNameGenerator,
@@ -56,6 +57,28 @@ internal class ScriptContentReplacer(
 
                         break;
 
+                    case AddReferenceCommand referenceCommand:
+                        // A local assembly is resolved by Roslyn itself, so the original directive is kept.
+                        // A project has no metadata until it is built, so it is replaced with its assembly.
+                        if (!referenceCommand.Path.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase))
+                        {
+                            break;
+                        }
+
+                        repl = true;
+                        var projectPath = referenceCommand.Path;
+                        if (!Path.IsPathRooted(projectPath))
+                        {
+                            projectPath = Path.Combine(environment.GetPath(SpecialFolder.Working), projectPath);
+                        }
+
+                        if (projectReferenceResolver.TryResolve(projectPath, out var assemblyPath))
+                        {
+                            yield return $"#r \"{assemblyPath}\"";
+                        }
+
+                        break;
+
                     case ScriptCommand:
                     case CodeCommand:
                         break;
@@ -87,5 +110,4 @@ internal class ScriptContentReplacer(
         // ReSharper disable once ReturnValueOfPureMethodIsNotUsed
         commandsRunner.Run(commandsToRun).ToArray();
     }
-
 }

@@ -11,7 +11,7 @@ public class ConsoleSourceTests
         try
         {
             System.Console.SetIn(new StringReader("first" + System.Environment.NewLine));
-            using var source = new ConsoleSource(CancellationToken.None);
+            using var source = CreateInstance();
             using var enumerator = source.GetEnumerator();
             var lines = new List<string?>();
 
@@ -39,7 +39,7 @@ public class ConsoleSourceTests
         try
         {
             System.Console.SetIn(new StringReader(string.Empty));
-            using var source = new ConsoleSource(CancellationToken.None);
+            using var source = CreateInstance();
             using var enumerator = source.GetEnumerator();
             var lines = new List<string?>();
 
@@ -57,4 +57,29 @@ public class ConsoleSourceTests
             System.Console.SetIn(prevIn);
         }
     }
+
+    [Fact]
+    public void ShouldReadWithHistoryAndStoreTheLineWhenInteractive()
+    {
+        // Given
+        var history = new Mock<IHistoryStore>();
+        var input = new Mock<IConsoleInput>();
+        input.SetupGet(i => i.IsInteractive).Returns(true);
+        input.Setup(i => i.ReadLine(It.IsAny<IReadOnlyList<string>>(), It.IsAny<CancellationToken>())).Returns("1 + 1");
+        using var source = new ConsoleSource(CancellationToken.None, history.Object, input.Object);
+        using var enumerator = source.GetEnumerator();
+
+        // When
+        // The first step ends the initial empty group and the next one reads the line.
+        enumerator.MoveNext().ShouldBeTrue();
+        enumerator.Current.ShouldBeNull();
+        enumerator.MoveNext().ShouldBeTrue();
+
+        // Then
+        enumerator.Current.ShouldBe("1 + 1");
+        history.Verify(i => i.Add("1 + 1"));
+    }
+
+    private static ConsoleSource CreateInstance() =>
+        new(CancellationToken.None, Mock.Of<IHistoryStore>(), Mock.Of<IConsoleInput>());
 }

@@ -16,4 +16,5 @@ internal readonly record struct ErrorId(string Id)
     public static readonly ErrorId Build = new("CSI008");
     public static readonly ErrorId Process = new("CSI009");
     public static readonly ErrorId Report = new("CSI010");
+    public static readonly ErrorId Reference = new("CSI011");
 }

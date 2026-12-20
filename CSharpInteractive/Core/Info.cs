@@ -44,7 +44,9 @@ internal class Info(
             Text.Tab, new("Ctrl-C       ", Color.Header), new("Exit the REPL."), Text.NewLine,
             new("REPL commands:", Color.Header), Text.NewLine,
             Text.Tab, new("#help        ", Color.Header), new("Display help on available commands and key bindings."), Text.NewLine,
-            Text.Tab, new("#reset       ", Color.Header), new("Discard all variables and types that were defined by the previous submissions."), Text.NewLine
+            Text.Tab, new("#reset       ", Color.Header), new("Discard all variables and types that were defined by the previous submissions."), Text.NewLine,
+            Text.Tab, new("#vars        ", Color.Header), new("Show variables and properties defined by the previous submissions."), Text.NewLine,
+            Text.Tab, new("#refs        ", Color.Header), new("Show references added with #r."), Text.NewLine
         };
 
         var settingLines =
@@ -63,7 +65,7 @@ internal class Info(
 
         lines.AddRange([
             new Text("Script directives:", Color.Header), Text.NewLine,
-            Text.Tab, new Text("#r           ", Color.Header), new Text("Add a reference to a NuGet package or specified assembly and all its dependencies, e.g., "), new Text("#r \"nuget:MyPackage, 1.2.3\"", Color.Highlighted), new Text(" or "), new Text("#r \"nuget:MyPackage\"", Color.Highlighted), new Text(" or "), new Text("#r \"MyLib.dll\"", Color.Highlighted), new Text("."), Text.NewLine,
+            Text.Tab, new Text("#r           ", Color.Header), new Text("Add a reference to a NuGet package, assembly or project and all its dependencies, e.g., "), new Text("#r \"nuget:MyPackage, 1.2.3\"", Color.Highlighted), new Text(" or "), new Text("#r \"nuget:MyPackage\"", Color.Highlighted), new Text(" or "), new Text("#r \"MyLib.dll\"", Color.Highlighted), new Text(" or "), new Text("#r \"MyLib.csproj\"", Color.Highlighted), new Text("."), Text.NewLine,
             Text.Tab, new Text("#load        ", Color.Header), new Text("Load specified script file and execute it, e.g. "), new Text("#load \"script-file.csx\"", Color.Highlighted), new Text(".")
         ]);
 

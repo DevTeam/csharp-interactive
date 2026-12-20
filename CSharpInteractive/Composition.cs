@@ -76,23 +76,29 @@ internal partial class Composition
             .Transient(() => (WarningLevel)ScriptOptions.Default.WarningLevel)
             .Transient(() => ScriptOptions.Default.CheckOverflow ? CheckOverflow.On : CheckOverflow.Off)
             .Transient(() => ScriptOptions.Default.AllowUnsafe ? AllowUnsafe.On : AllowUnsafe.Off)
+            .Transient(() => PrintTime.Off)
 
             .Transient<LineCodeSource>("LineCodeTag")
-            .Transient<ConfigurableScriptOptionsFactory, HelpCommandFactory, HelpCommandRunner, ResetCommandFactory>(Unique)
+            .Transient<ConfigurableScriptOptionsFactory, HelpCommandFactory, HelpCommandRunner, ResetCommandFactory
+                , VarsCommandFactory, VarsCommandRunner, RefsCommandFactory, RefsCommandRunner>(Unique)
             .Transient<ScriptCommandFactory, SourceResolver, MetadataResolver, AssembliesProvider, ScriptSubmissionAnalyzer>()
 
             .PerBlock<TextReplacer, RuntimeExplorer, ExitCodeParser, StringService, DiagnosticsPresenter, ScriptStatePresenter>()
 
             .Bind(Unique).Bind<IReferenceRegistry>().As(Singleton).To<ReferencesScriptOptionsFactory>()
+            .Bind<IProjectReferenceResolver>().As(Singleton).To<ProjectReferenceResolver>()
+            .Bind<IScriptStateHolder>().As(Singleton).To<ScriptStateHolder>()
             .Singleton<InteractiveRunner>(InteractiveTag)
             .Singleton<ScriptRunner>(NonInteractiveTag)
             .Singleton<ExitManager, Debugger, CSharpScriptCommandRunner, SettingCommandFactory<VerbosityLevel>
                 , SettingCommandRunner<VerbosityLevel>, AddNuGetReferenceCommandFactory, AddNuGetReferenceCommandRunner
+                , AddReferenceCommandFactory, AddReferenceCommandRunner
                 , AssembliesScriptOptionsProvider, SourceFileScriptOptionsFactory, MetadataResolverOptionsFactory, ImportsOptionsFactory>(Unique)
             .Singleton<SettingCommandFactory<LanguageVersion>, SettingCommandRunner<LanguageVersion>, SettingCommandFactory<OptimizationLevel>
                 , SettingCommandRunner<OptimizationLevel>, SettingCommandFactory<WarningLevel>, SettingCommandRunner<WarningLevel>
                 , SettingCommandFactory<CheckOverflow>, SettingCommandRunner<CheckOverflow>, SettingCommandFactory<AllowUnsafe>
-                , SettingCommandRunner<AllowUnsafe>, SettingCommandFactory<NuGetRestoreSetting>, SettingCommandRunner<NuGetRestoreSetting>>(Unique)
+                , SettingCommandRunner<AllowUnsafe>, SettingCommandFactory<NuGetRestoreSetting>, SettingCommandRunner<NuGetRestoreSetting>
+                , SettingCommandFactory<PrintTime>, SettingCommandRunner<PrintTime>>(Unique)
             .Singleton<CommandSource, Setting<TTE>, CommandsRunner, CodeSourceCommandFactory, CSharpScriptRunner, NuGetReferenceResolver, ScriptContentReplacer>()
 #endif
 #if APPLICATION
@@ -131,7 +137,8 @@ internal partial class Composition
             .PerBlock<CustomMessagesProcessor>(CustomTag)
             .PerBlock<DefaultBuildMessagesProcessor, ProcessRunner>(BaseTag)
             .PerBlock<LanguageVersionSettingDescription, OptimizationLevelSettingDescription, WarningLevelSettingDescription
-                , CheckOverflowSettingDescription, AllowUnsafeSettingDescription, NuGetRestoreSettingDescription>(Unique)
+                , CheckOverflowSettingDescription, AllowUnsafeSettingDescription, NuGetRestoreSettingDescription
+                , PrintTimeSettingDescription>(Unique)
             .PerBlock<StartInfoDescription, HostEnvironment, ColorTheme, TeamCityLineFormatter, FileSystem, MSBuildArgumentsTool
                 , CommandLineParser, TracePresenter, StatisticsPresenter, NuGetRestoreService, NuGetLogger
                 , UniqueNameGenerator, NuGetAssetsReader, Cleaner, TextToColorStrings, FileExplorer, Utf8Encoding
@@ -140,6 +147,8 @@ internal partial class Composition
             .Singleton(() => new CancellationTokenSource())
             // One gate for every write to the standard streams and one color policy for the whole host.
             .Bind<IOutputDevice>().As(Singleton).To<ConsoleDevice>()
+            .Bind<IHistoryStore>().As(Singleton).To<HistoryStore>()
+            .Bind<IConsoleInput>().As(Singleton).To<ConsoleLineEditor>()
             .Bind<IOutputGate>().As(Singleton).To<OutputGate>()
             .Bind<IColorPolicy>().As(Singleton).To<ColorPolicy>()
             // The sink of the CI service decorates the console sink, so the log and the build messages share one route.

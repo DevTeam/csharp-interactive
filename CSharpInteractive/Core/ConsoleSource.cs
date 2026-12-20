@@ -11,9 +11,15 @@ using System.Collections;
 /// The end of the input is the end of the REPL: a closed input has no next line, so <see cref="MoveNext"/> returns
 /// <see langword="false"/> instead of repeating an empty line, and the host finishes instead of writing endless
 /// prompts.
+/// On an interactive terminal the line is edited with the history of the previous submissions, so the up and down
+/// arrows work and the history survives a restart. A redirected input is read as plain text, so a pipeline or a test
+/// does not depend on a terminal.
 /// </remarks>
 [ExcludeFromCodeCoverage]
-internal class ConsoleSource(CancellationToken cancellationToken) : ICodeSource, IEnumerator<string?>
+internal class ConsoleSource(
+    CancellationToken cancellationToken,
+    IHistoryStore historyStore,
+    IConsoleInput consoleInput) : ICodeSource, IEnumerator<string?>
 {
     public string Name => "Console";
 
@@ -57,6 +63,17 @@ internal class ConsoleSource(CancellationToken cancellationToken) : ICodeSource,
     {
         try
         {
+            if (consoleInput.IsInteractive)
+            {
+                var interactiveLine = consoleInput.ReadLine(historyStore.Lines, cancellationToken);
+                if (interactiveLine != null)
+                {
+                    historyStore.Add(interactiveLine);
+                }
+
+                return interactiveLine;
+            }
+
             // A read of a redirected stream does not observe a cancellation, so it is a separate task:
             // Ctrl-C cancels the wait and the host does not stay blocked on a keyboard that nobody presses.
             return Task.Run(() => System.Console.In.ReadLine(), cancellationToken).GetAwaiter().GetResult();

@@ -15,10 +15,16 @@ internal class CSharpScriptRunner(
     // ReSharper disable once ParameterTypeCanBeEnumerable.Local
     IReadOnlyCollection<IScriptOptionsFactory> scriptOptionsFactories,
     IExitCodeParser exitCodeParser,
-    ISettings settings)
-    : ICSharpScriptRunner
+    ISettings settings,
+    IScriptStateHolder scriptStateHolder,
+    ISettingGetter<PrintTime> printTime,
+    IStdOut stdOut) : ICSharpScriptRunner
 {
-    private ScriptState<object>? _scriptState;
+    private ScriptState<object>? ScriptState
+    {
+        get => scriptStateHolder.State;
+        set => scriptStateHolder.State = value;
+    }
 
     public CommandResult Run(ICommand sourceCommand, string script)
     {
@@ -29,8 +35,8 @@ internal class CSharpScriptRunner(
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            _scriptState =
-                (_scriptState ?? CSharpScript.RunAsync(string.Empty, options).Result)
+            ScriptState =
+                (ScriptState ?? CSharpScript.RunAsync(string.Empty, options).Result)
                 .ContinueWithAsync(
                     script,
                     options,
@@ -45,17 +51,21 @@ internal class CSharpScriptRunner(
 
             stopwatch.Stop();
             log.Trace(() => [new Text($"Time Elapsed {stopwatch.Elapsed:g}")]);
-            diagnosticsPresenter.Show(new CompilationDiagnostics(sourceCommand, _scriptState.Script.GetCompilation().GetDiagnostics().ToList().AsReadOnly()));
-            if (_scriptState.ReturnValue != null)
+            if (printTime.GetSetting() == PrintTime.On)
+            {
+                stdOut.WriteLine(new Text($"Time Elapsed {TimeText.Format(stopwatch.Elapsed)}", Color.Details));
+            }
+            diagnosticsPresenter.Show(new CompilationDiagnostics(sourceCommand, ScriptState.Script.GetCompilation().GetDiagnostics().ToList().AsReadOnly()));
+            if (ScriptState.ReturnValue != null)
             {
                 if (settings.InteractionMode == InteractionMode.NonInteractive
                     && success
-                    && exitCodeParser.TryParse(_scriptState.ReturnValue, out var exitCode))
+                    && exitCodeParser.TryParse(ScriptState.ReturnValue, out var exitCode))
                 {
                     return new CommandResult(sourceCommand, success, exitCode);
                 }
 
-                log.Trace(() => [new Text("The return value is \""), new Text(_scriptState.ReturnValue.ToString() ?? "empty"), new Text("\".")]);
+                log.Trace(() => [new Text("The return value is \""), new Text(ScriptState.ReturnValue.ToString() ?? "empty"), new Text("\".")]);
             }
             else
             {
@@ -69,9 +79,9 @@ internal class CSharpScriptRunner(
         }
         finally
         {
-            if (_scriptState != null)
+            if (ScriptState != null)
             {
-                scriptStatePresenter.Show(_scriptState);
+                scriptStatePresenter.Show(ScriptState);
             }
         }
 
@@ -81,6 +91,6 @@ internal class CSharpScriptRunner(
     public void Reset()
     {
         log.Trace(() => [new Text("Reset state.")]);
-        _scriptState = null;
+        ScriptState = null;
     }
 }

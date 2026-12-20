@@ -91,7 +91,9 @@ dotnet csi [options] [--] [script] [script arguments]
 
 Run `dotnet csi` without a script path to evaluate C# statements interactively.
 
-`#help` shows the available REPL commands and key bindings. `#reset` discards the variables and types that the previous submissions defined, so the next ones start from a clean state; a script file can use it too, for example to reuse a name.
+`#help` shows the available REPL commands and key bindings. `#reset` discards the variables and types that the previous submissions defined, so the next ones start from a clean state; a script file can use it too, for example to reuse a name. `#vars` lists the variables and properties of the current session, `#refs` lists the references added with `#r`, and `#time On` prints the time of every submission.
+
+An interactive session keeps its command history between runs, so the Up and Down arrows walk through the submissions of previous sessions as well. The history is stored in `%LOCALAPPDATA%\dotnet-csi\history.txt` on Windows and `~/.local/share/dotnet-csi/history.txt` elsewhere; a redirected input is read as plain text and leaves no history.
 
 ## Output
 

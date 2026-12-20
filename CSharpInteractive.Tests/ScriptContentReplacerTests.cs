@@ -9,6 +9,7 @@ public class ScriptContentReplacerTests
     private readonly Mock<INuGetReferenceResolver> _nuGetReferenceResolver = new();
     private readonly Mock<ICommandFactory<ICodeSource>> _commandFactory = new();
     private readonly Mock<IRuntimeExplorer> _runtimeExplorer = new();
+    private readonly Mock<IProjectReferenceResolver> _projectReferenceResolver = new();
     private readonly Mock<ICommandsRunner> _commandsRunner = new();
     private readonly Mock<IFileSystem> _fileSystem = new();
     private readonly Mock<IUniqueNameGenerator> _uniqueNameGenerator = new();
@@ -58,11 +59,49 @@ public class ScriptContentReplacerTests
         _commandsRunner.Verify(i => i.Run(It.Is<IEnumerable<ICommand>>(commands => commands.SequenceEqual(new[] {HelpCommand.Shared, HelpCommand.Shared, HelpCommand.Shared, HelpCommand.Shared}))));
     }
 
+    [Fact]
+    public void ShouldReplaceProjectReferenceWithItsAssembly()
+    {
+        // Given
+        var replacer = CreateInstance();
+        _environment.Setup(i => i.GetPath(SpecialFolder.Temp)).Returns("Tmp");
+        _environment.Setup(i => i.GetPath(SpecialFolder.Working)).Returns("wd");
+        var projectSource = Mock.Of<ICodeSource>();
+        _codeSourceFactory.Setup(i => i("#r \"MyLib.csproj\"")).Returns(projectSource);
+        _commandFactory.Setup(i => i.Create(projectSource)).Returns([new AddReferenceCommand("MyLib.csproj")]);
+        var assemblyPath = Path.Combine("wd", "bin", "MyLib.dll");
+        _projectReferenceResolver.Setup(i => i.TryResolve(Path.Combine("wd", "MyLib.csproj"), out assemblyPath)).Returns(true);
+
+        // When
+        var replacedScript = replacer.Replace(["#r \"MyLib.csproj\""]).ToArray();
+
+        // Then
+        replacedScript.ShouldBe([$"#r \"{assemblyPath}\""]);
+    }
+
+    [Fact]
+    public void ShouldKeepLocalAssemblyDirectiveForRoslyn()
+    {
+        // Given
+        var replacer = CreateInstance();
+        var assemblySource = Mock.Of<ICodeSource>();
+        _codeSourceFactory.Setup(i => i("#r \"MyLib.dll\"")).Returns(assemblySource);
+        _commandFactory.Setup(i => i.Create(assemblySource)).Returns([new AddReferenceCommand("MyLib.dll")]);
+
+        // When
+        var replacedScript = replacer.Replace(["#r \"MyLib.dll\""]).ToArray();
+
+        // Then
+        replacedScript.ShouldBe(["#r \"MyLib.dll\""]);
+        _commandsRunner.Verify(i => i.Run(It.Is<IEnumerable<ICommand>>(commands => !commands.Any())));
+    }
+
     private ScriptContentReplacer CreateInstance() =>
         new(
             _nuGetReferenceResolver.Object,
             _commandFactory.Object,
             _runtimeExplorer.Object,
+            _projectReferenceResolver.Object,
             _commandsRunner.Object,
             _fileSystem.Object,
             _uniqueNameGenerator.Object,
