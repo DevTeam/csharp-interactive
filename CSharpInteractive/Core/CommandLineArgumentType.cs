@@ -9,5 +9,6 @@ internal enum CommandLineArgumentType
     Version,
     NuGetSource,
     Report,
+    Log,
     Verbosity
 }

@@ -88,24 +88,36 @@ internal static class LogRules<T>
         outputSink.Write(new OutputMessage(OutputLevel.Summary, OutputCategory.Host, summary));
     }
 
-    public static void Info(ISettings settings, IOutputSink outputSink, Text[] message)
+    public static void Info(ISettings settings, IOutputSink outputSink, IFullLog fullLog, Text[] message)
     {
+        var outputMessage = OutputMessage.Info(OutputCategory.Host, message.WithDefaultColor(Color.Default), StandardStream.Out);
         if (settings.VerbosityLevel < VerbosityLevel.Normal)
         {
+            if (fullLog.IsEnabled)
+            {
+                fullLog.Write(outputMessage);
+            }
+
             return;
         }
 
-        outputSink.Write(OutputMessage.Info(OutputCategory.Host, message.WithDefaultColor(Color.Default), StandardStream.Out));
+        outputSink.Write(outputMessage);
     }
 
-    public static void Trace(ISettings settings, IOutputSink outputSink, Func<Text[]> traceMessagesFactory, string origin)
+    public static void Trace(ISettings settings, IOutputSink outputSink, IFullLog fullLog, Func<Text[]> traceMessagesFactory, string origin)
     {
+        origin = string.IsNullOrWhiteSpace(origin) ? typeof(T).Name : origin.Trim();
         if (settings.VerbosityLevel < VerbosityLevel.Diagnostic)
         {
+            if (fullLog.IsEnabled)
+            {
+                var trace = (new Text($"{origin,-40}") + traceMessagesFactory()).WithDefaultColor(Color.Trace);
+                fullLog.Write(new OutputMessage(OutputLevel.Trace, OutputCategory.Host, trace));
+            }
+
             return;
         }
 
-        origin = string.IsNullOrWhiteSpace(origin) ? typeof(T).Name : origin.Trim();
         var text = (new Text($"{origin,-40}") + traceMessagesFactory()).WithDefaultColor(Color.Trace);
         outputSink.Write(new OutputMessage(OutputLevel.Trace, OutputCategory.Host, text));
     }

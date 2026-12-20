@@ -82,6 +82,7 @@ dotnet csi [options] [--] [script] [script arguments]
 | `--version` | Show the tool version. | `/version` |
 | `--source <source>` | Use a NuGet source URL or UNC path. | `-s`, `/s`, `/source` |
 | `--report <file>` | Write a machine-readable JSON report of the run to the file. | `/report` |
+| `--log <file>` | Write the full plain-text log of the run, including trace messages, to the file. | `/log` |
 | `--verbosity <level>` | Set the level of the console output: `Quiet`, `Normal` or `Diagnostic`. | `-l`, `/verbosity`, `/l` |
 | `--property <key=value>` | Set a property exposed through `Props`. | `-p`, `/p`, `/property` |
 | `--property:<key=value>` | Set properties in MSBuild style, for example `-p:key1=val1;key2=val2`. | `-p:`, `/p:`, `/property:` |
@@ -154,6 +155,10 @@ Running FAILED.
 ```
 
 A command that has run more than once is one row with the sum of its times and the number of the runs, so the profile answers which work has taken the run, not in what order it has happened. The share is the part of the time of the commands, not of the run: the host also compiles the script, so the two totals in the header differ and both are shown. Only the eight most expensive commands are listed, and the rest is one row with their sum. A long command name is cut, and a command that failed, was canceled or failed to start is marked at the end of its row. An interactive session prints the time of every submission as it finishes instead, and shows no summary.
+
+### Full log file
+
+Pass `--log <file>` to write the full plain-text log of a run to a file, including the output of the host, the script and its child processes, and the trace messages that the console hides at the current verbosity level. The log is written as the run goes, so an interrupted run keeps the part it has produced; it has no ANSI color sequences and works on a terminal or in a redirected stream. A failure to write the file never fails the run.
 
 ### Run report
 

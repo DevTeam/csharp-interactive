@@ -53,6 +53,11 @@ internal class CommandLineParser(
                             argumentType = null;
                             continue;
 
+                        case CommandLineArgumentType.Log:
+                            yield return new CommandLineArgument(CommandLineArgumentType.Log, argument);
+                            argumentType = null;
+                            continue;
+
                         case CommandLineArgumentType.Verbosity:
                             yield return new CommandLineArgument(CommandLineArgumentType.Verbosity, argument);
                             argumentType = null;
@@ -101,6 +106,11 @@ internal class CommandLineParser(
                         case "--report":
                         case "/report":
                             argumentType = CommandLineArgumentType.Report;
+                            continue;
+
+                        case "--log":
+                        case "/log":
+                            argumentType = CommandLineArgumentType.Log;
                             continue;
 
                         case "--verbosity":

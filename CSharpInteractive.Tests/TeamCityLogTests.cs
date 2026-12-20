@@ -9,6 +9,7 @@ public class TeamCityLogTests
     private readonly Mock<ITeamCityWriter> _teamCityWriter;
     private readonly Text[] _text = [new("line1"), new("line2", Color.Details)];
     private readonly Mock<IStatisticsRegistry> _statisticsRegistry;
+    private readonly Mock<IFullLog> _fullLog = new();
 
     public TeamCityLogTests()
     {
@@ -114,5 +115,6 @@ public class TeamCityLogTests
             _settings.Object,
             _teamCityWriter.Object,
             _lineFormatter.Object,
-            _statisticsRegistry.Object);
+            _statisticsRegistry.Object,
+            _fullLog.Object);
 }

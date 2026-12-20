@@ -94,6 +94,8 @@ public class HistoryStoreTests
         { }
 
         public IStreamReader OpenReader(string file) => throw new NotSupportedException();
+
+        public TextWriter OpenWriter(string file) => throw new NotSupportedException();
     }
 
     private class ThrowingFileSystem : IFileSystem
@@ -117,5 +119,7 @@ public class HistoryStoreTests
         public void CreateDirectory(string path) => throw new IOException();
 
         public IStreamReader OpenReader(string file) => throw new IOException();
+
+        public TextWriter OpenWriter(string file) => throw new IOException();
     }
 }

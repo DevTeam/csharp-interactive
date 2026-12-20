@@ -29,6 +29,7 @@ internal class Settings(
     private IReadOnlyDictionary<string, string> _scriptProperties = new Dictionary<string, string>();
     private IEnumerable<string> _nuGetSources = [];
     private string _reportPath = string.Empty;
+    private string _logPath = string.Empty;
 
     public VerbosityLevel VerbosityLevel
     {
@@ -111,6 +112,15 @@ internal class Settings(
         }
     }
 
+    public string LogPath
+    {
+        get
+        {
+            EnsureLoaded();
+            return _logPath;
+        }
+    }
+
     private void EnsureLoaded()
     {
         lock (_lockObject)
@@ -145,6 +155,8 @@ internal class Settings(
             _nuGetSources = args.Where(i => i.ArgumentType == CommandLineArgumentType.NuGetSource).Select(i => i.Value);
             var reportArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Report);
             _reportPath = reportArgument.ArgumentType == CommandLineArgumentType.Report ? reportArgument.Value : string.Empty;
+            var logArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Log);
+            _logPath = logArgument.ArgumentType == CommandLineArgumentType.Log ? logArgument.Value : string.Empty;
             var verbosityArgument = args.LastOrDefault(i => i.ArgumentType == CommandLineArgumentType.Verbosity);
             var verbosity = verbosityArgument.ArgumentType == CommandLineArgumentType.Verbosity
                 ? ParseVerbosity(verbosityArgument.Value)

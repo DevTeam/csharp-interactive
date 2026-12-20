@@ -21,4 +21,6 @@ internal interface IFileSystem
     void CreateDirectory(string path);
 
     IStreamReader OpenReader(string file);
+
+    TextWriter OpenWriter(string file);
 }

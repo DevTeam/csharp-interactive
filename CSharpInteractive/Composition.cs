@@ -149,6 +149,7 @@ internal partial class Composition
             .Bind<IOutputDevice>().As(Singleton).To<ConsoleDevice>()
             .Bind<IHistoryStore>().As(Singleton).To<HistoryStore>()
             .Bind<IConsoleInput>().As(Singleton).To<ConsoleLineEditor>()
+            .Bind<IFullLog>().As(Singleton).To<FullLog>()
             .Bind<IOutputGate>().As(Singleton).To<OutputGate>()
             .Bind<IColorPolicy>().As(Singleton).To<ColorPolicy>()
             // The sink of the CI service decorates the console sink, so the log and the build messages share one route.

@@ -6,6 +6,7 @@ public class LogTests
     private readonly Mock<IStdOut> _stdOut = new();
     private readonly Mock<IStdErr> _stdErr = new();
     private readonly Mock<IStatisticsRegistry> _statisticsRegistry = new();
+    private readonly Mock<IFullLog> _fullLog = new();
 
     public LogTests()
     {
@@ -108,6 +109,41 @@ public class LogTests
     }
 
     [Fact]
+    public void ShouldWriteSuppressedInfoToFullLog()
+    {
+        // Given
+        _settings.SetupGet(i => i.VerbosityLevel).Returns(VerbosityLevel.Quiet);
+        _fullLog.SetupGet(i => i.IsEnabled).Returns(true);
+        var log = CreateInstance();
+
+        // When
+        log.Info(new Text("info"));
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.IsAny<Text[]>()), Times.Never);
+        _fullLog.Verify(i => i.Write(It.Is<OutputMessage>(message =>
+            message.Level == OutputLevel.Info
+            && message.Text.ToSimpleString() == "info")));
+    }
+
+    [Fact]
+    public void ShouldWriteSuppressedTraceToFullLog()
+    {
+        // Given
+        _fullLog.SetupGet(i => i.IsEnabled).Returns(true);
+        var log = CreateInstance();
+
+        // When
+        log.Trace(() => [new Text("trace")]);
+
+        // Then
+        _stdOut.Verify(i => i.WriteLine(It.IsAny<Text[]>()), Times.Never);
+        _fullLog.Verify(i => i.Write(It.Is<OutputMessage>(message =>
+            message.Level == OutputLevel.Trace
+            && message.Text.ToSimpleString().Contains("trace", StringComparison.Ordinal))));
+    }
+
+    [Fact]
     public void ShouldWriteEmptyInfoLine()
     {
         // Given
@@ -150,5 +186,5 @@ public class LogTests
     }
 
     private Log<LogTests> CreateInstance() =>
-        new(_settings.Object, _stdOut.Object, _stdErr.Object, _statisticsRegistry.Object, new OutputSinkFactory(Mock.Of<ICISettings>()));
+        new(_settings.Object, _stdOut.Object, _stdErr.Object, _statisticsRegistry.Object, new OutputSinkFactory(Mock.Of<ICISettings>()), _fullLog.Object);
 }

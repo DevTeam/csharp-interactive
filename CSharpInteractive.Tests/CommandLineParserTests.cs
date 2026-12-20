@@ -157,6 +157,25 @@ public class CommandLineParserTests
             }
         },
 
+        // log
+        new object[]
+        {
+            new[] {"--log", "build.log"},
+            CommandLineArgumentType.ScriptFile,
+            new[] {new CommandLineArgument(CommandLineArgumentType.Log, "build.log")}
+        },
+
+        new object[]
+        {
+            new[] {"/Log", "build.log", "scriptFile"},
+            CommandLineArgumentType.ScriptFile,
+            new[]
+            {
+                new CommandLineArgument(CommandLineArgumentType.Log, "build.log"),
+                new CommandLineArgument(CommandLineArgumentType.ScriptFile, "scriptFile")
+            }
+        },
+
         // not @file when starting from @@
         new object[]
         {

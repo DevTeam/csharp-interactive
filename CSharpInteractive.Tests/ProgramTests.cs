@@ -15,6 +15,7 @@ public class ProgramTests
     private readonly Mock<IActive> _active;
     private readonly Mock<IDisposable> _activationToken;
     private readonly Mock<IStatistics> _statistics;
+    private readonly Mock<IFullLog> _fullLog;
 
     public ProgramTests()
     {
@@ -31,6 +32,8 @@ public class ProgramTests
         _active.Setup(i => i.Activate()).Returns(_activationToken.Object);
         _statistics = new Mock<IStatistics>();
         _statistics.SetupGet(i => i.Items).Returns([]);
+        _fullLog = new Mock<IFullLog>();
+        _fullLog.Setup(i => i.Activate()).Returns(Mock.Of<IDisposable>());
     }
 
     [Fact]
@@ -122,5 +125,6 @@ public class ProgramTests
             _settings.Object,
             _exitTracker.Object,
             () => _runner.Object,
-            _statistics.Object);
+            _statistics.Object,
+            _fullLog.Object);
 }

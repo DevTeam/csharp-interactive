@@ -28,7 +28,8 @@ public class SettingsTests
             new CommandLineArgument(CommandLineArgumentType.ScriptArgument, "Arg1"),
             new CommandLineArgument(CommandLineArgumentType.NuGetSource, "Src2"),
             new CommandLineArgument(CommandLineArgumentType.ScriptArgument, "Arg2"),
-            new CommandLineArgument(CommandLineArgumentType.Report, "report.json")
+            new CommandLineArgument(CommandLineArgumentType.Report, "report.json"),
+            new CommandLineArgument(CommandLineArgumentType.Log, "build.log")
         ]);
 
         // Then
@@ -39,6 +40,7 @@ public class SettingsTests
         settings.NuGetSources.ToArray().ShouldBe(["Src1", "Src2"]);
         settings.ScriptArguments.ToArray().ShouldBe(["Arg1", "Arg2"]);
         settings.ReportPath.ShouldBe("report.json");
+        settings.LogPath.ShouldBe("build.log");
     }
 
     [Fact]
@@ -68,6 +70,7 @@ public class SettingsTests
         settings.NuGetSources.ToArray().ShouldBe(["Src1", "Src2"]);
         settings.ScriptArguments.ToArray().ShouldBe(["Arg1", "Arg2"]);
         settings.ReportPath.ShouldBeEmpty();
+        settings.LogPath.ShouldBeEmpty();
     }
 
     [Fact]
@@ -84,6 +87,7 @@ public class SettingsTests
         settings.InteractionMode.ShouldBe(InteractionMode.Interactive);
         settings.CodeSources.ToArray().ShouldBe([_consoleCodeSource]);
         settings.ReportPath.ShouldBeEmpty();
+        settings.LogPath.ShouldBeEmpty();
     }
 
     [Theory]

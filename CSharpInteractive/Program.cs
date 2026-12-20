@@ -27,6 +27,7 @@ public class Program
     private readonly IExitTracker _exitTracker;
     private readonly Func<IScriptRunner> _runner;
     private readonly IStatistics _statistics;
+    private readonly IFullLog _fullLog;
 
     internal Program(
         ILog<Program> log,
@@ -35,7 +36,8 @@ public class Program
         ISettings settings,
         IExitTracker exitTracker,
         Func<IScriptRunner> runner,
-        IStatistics statistics)
+        IStatistics statistics,
+        IFullLog fullLog)
     {
         _log = log;
         _activeObjects = activeObjects;
@@ -44,11 +46,13 @@ public class Program
         _exitTracker = exitTracker;
         _runner = runner;
         _statistics = statistics;
+        _fullLog = fullLog;
     }
 
     // ReSharper disable once MemberCanBePrivate.Global
     internal int Run()
     {
+        using var fullLogScope = _fullLog.Activate();
         if (_settings.ShowVersionAndExit)
         {
             _info.ShowVersion();

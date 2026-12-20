@@ -14,16 +14,19 @@ internal class TeamCityLog<T> : ILog<T>
     private readonly ISettings _settings;
     private readonly IOutputSink _outputSink;
     private readonly IStatisticsRegistry _statisticsRegistry;
+    private readonly IFullLog _fullLog;
 
     public TeamCityLog(
         ISettings settings,
         ITeamCityWriter teamCityWriter,
         ITeamCityLineFormatter lineFormatter,
-        IStatisticsRegistry statisticsRegistry)
+        IStatisticsRegistry statisticsRegistry,
+        IFullLog fullLog)
     {
         _settings = settings;
         _outputSink = new TeamCityOutputSink(teamCityWriter, lineFormatter);
         _statisticsRegistry = statisticsRegistry;
+        _fullLog = fullLog;
     }
 
     public void Error(ErrorId id, params Text[] error) =>
@@ -42,8 +45,8 @@ internal class TeamCityLog<T> : ILog<T>
         LogRules<T>.Summary(_outputSink, _statisticsRegistry, summary);
 
     public void Info(params Text[] message) =>
-        LogRules<T>.Info(_settings, _outputSink, message);
+        LogRules<T>.Info(_settings, _outputSink, _fullLog, message);
 
     public void Trace(Func<Text[]> traceMessagesFactory, string origin = "") =>
-        LogRules<T>.Trace(_settings, _outputSink, traceMessagesFactory, origin);
+        LogRules<T>.Trace(_settings, _outputSink, _fullLog, traceMessagesFactory, origin);
 }
