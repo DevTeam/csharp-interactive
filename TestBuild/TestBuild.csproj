@@ -21,8 +21,8 @@
         <Using Include="System.Threading"/>
         <Using Include="System.Threading.Tasks"/>
         <Using Include="Host" Static="True"/>
-        <PackageReference Include="System.CommandLine" Version="3.0.0" />
-        <PackageReference Include="Pure.DI" Version="2.5.10">
+        <PackageReference Include="System.CommandLine" Version="3.0.1" />
+        <PackageReference Include="Pure.DI" Version="2.5.11">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>

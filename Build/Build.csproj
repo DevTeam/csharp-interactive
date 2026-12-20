@@ -16,8 +16,8 @@
         <FrameworkReference Include="Microsoft.AspNetCore.App"/>
         <ProjectReference Include="..\CSharpInteractive.HostApi\CSharpInteractive.HostApi.csproj"/>
         <ProjectReference Include="..\CSharpInteractive\CSharpInteractive.csproj"/>
-        <PackageReference Include="Pure.DI" Version="2.5.10" PrivateAssets="all" />
-        <PackageReference Include="System.CommandLine" Version="3.0.0" />
+        <PackageReference Include="Pure.DI" Version="2.5.11" PrivateAssets="all" />
+        <PackageReference Include="System.CommandLine" Version="3.0.1" />
         <PackageReference Include="TeamCity.DotNet.Integration" Version="1.0.35" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
         <Using Include="System"/>
         <Using Include="System.Collections.Generic"/>
