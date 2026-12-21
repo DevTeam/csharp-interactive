@@ -5,7 +5,8 @@
         <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
         <IsPackable>true</IsPackable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <DefineConstants>$(DefineConstants);APPLICATION</DefineConstants>
+        <DefineConstants>$(DefineConstants);APPLICATION;IMMUTYPE_API_SUPPRESSION</DefineConstants>
+        <ImmutypeAPI>True</ImmutypeAPI>
         <ProjectOutputPath>$(configuration)/$(MSBuildThisFileName)</ProjectOutputPath>
         <OutputPath>bin/$(ProjectOutputPath)</OutputPath>
         <IntermediateOutputPath>obj/$(MSBuildThisFileName)/</IntermediateOutputPath>
@@ -27,7 +28,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Immutype" Version="1.1.0">
+        <PackageReference Include="Immutype" Version="1.2.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>

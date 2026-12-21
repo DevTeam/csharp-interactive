@@ -9,7 +9,8 @@
         <IsPackable>true</IsPackable>
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>CSharpInteractive</RootNamespace>
-        <DefineConstants>$(DefineConstants);TOOL</DefineConstants>
+        <DefineConstants>$(DefineConstants);TOOL;IMMUTYPE_API_SUPPRESSION</DefineConstants>
+        <ImmutypeAPI>True</ImmutypeAPI>
         <ProjectOutputPath>$(configuration)/$(MSBuildThisFileName)</ProjectOutputPath>
         <OutputPath>bin/$(ProjectOutputPath)</OutputPath>
         <IntermediateOutputPath>obj/$(MSBuildThisFileName)/</IntermediateOutputPath>
@@ -35,7 +36,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Immutype" Version="1.1.0">
+        <PackageReference Include="Immutype" Version="1.2.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
