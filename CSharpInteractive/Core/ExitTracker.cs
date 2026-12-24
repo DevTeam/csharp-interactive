@@ -84,7 +84,7 @@ internal class ExitTracker(
     /// <summary>
     /// Stops a run as an interruption by Ctrl-C and reports the outcome before the process exits.
     /// </summary>
-    internal void Interrupt() =>
+    public void Interrupt() =>
         Exit(InterruptedExitCode);
 
     private void Finish()

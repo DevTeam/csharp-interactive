@@ -29,13 +29,6 @@ internal sealed class PackTarget(BuildSettings settings) : ITarget<PackageInfo[]
             }
         }
 
-        (await new MSBuild()
-            .WithProject(Path.Combine(settings.SolutionDirectory, "CSharpInteractive", "CSharpInteractive.Tool.csproj"))
-            .WithRestore(true)
-            .WithTarget("Rebuild;GetDependencyTargetPaths")
-            .WithProps(settings.BuildProperties)
-            .BuildAsync(cancellationToken: cancellationToken)).EnsureSuccess();
-
         var templateJson = Path.Combine("CSharpInteractive.Templates", "content", "ConsoleApplication-CSharp", ".template.config", "template.json");
         var content = await File.ReadAllBytesAsync(templateJson, cancellationToken);
         try

@@ -34,7 +34,7 @@
         </PackageReference>
         <PackageReference Include="TeamCity.ServiceMessages" Version="4.1.1"/>
         <ProjectReference Include="..\CSharpInteractive.HostApi\CSharpInteractive.HostApi.csproj" PrivateAssets="all" GeneratePathProperty="true" IncludeAssets="All"/>
-        <PackageReference Include="TeamCity.DotNet.Integration" Version="1.0.35" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
+        <PackageReference Include="TeamCity.DotNet.Integration" Version="$(TeamCityDotNetIntegrationVersion)" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
         <InternalsVisibleTo Include="CSharpInteractive.Tests"/>
         <InternalsVisibleTo Include="DynamicProxyGenAssembly2"/>
     </ItemGroup>
@@ -73,22 +73,6 @@
         <PackageReference Include="NuGet.ProjectModel" Version="7.9.0"/>
     </ItemGroup>
 
-    <PropertyGroup>
-        <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
-    </PropertyGroup>
-
-    <Target Name="GetDependencyTargetPaths">
-        <ItemGroup>
-            <MSBuildLoggerFiles Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*"/>
-            <VSTestLoggerFiles Include="$(MSBuildProjectDirectory)\bin\vstest\*.*"/>
-        </ItemGroup>
-
-        <Copy SourceFiles="@(MSBuildLoggerFiles)" DestinationFolder="$(OutDir)\msbuild"/>
-        <Copy SourceFiles="@(VSTestLoggerFiles)" DestinationFolder="$(OutDir)\vstest"/>
-        <Copy SourceFiles="@(MSBuildLoggerFiles)" DestinationFolder="$(MSBuildProjectDirectory)\bin\msbuild"/>
-        <Copy SourceFiles="@(VSTestLoggerFiles)" DestinationFolder="$(MSBuildProjectDirectory)\bin\vstest"/>
-    </Target>
-
     <Target DependsOnTargets="ResolveReferences" Name="CopyProjectReferencesToPackage">
         <ItemGroup>
             <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference'))"/>
@@ -101,18 +85,6 @@
             <Pack>true</Pack>
             <Visible>false</Visible>
         </Content>
-
-        <None Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*">
-            <PackagePath>build\any\msbuild</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </None>
-
-        <None Include="$(MSBuildProjectDirectory)\bin\vstest\*.*">
-            <PackagePath>build\any\vstest</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </None>
 
         <Content Include="CSharpInteractive.props">
             <PackagePath>build</PackagePath>

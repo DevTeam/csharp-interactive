@@ -6,9 +6,7 @@ namespace CSharpInteractive.Core;
 [ExcludeFromCodeCoverage]
 internal class ExitManager(
     ISettings settings,
-    IExitTracker exitTracker,
-    // ReSharper disable once SuggestBaseTypeForParameterInConstructor
-    CancellationTokenSource cancellationTokenSource) : IActive
+    IExitTracker exitTracker) : IActive
 {
     public IDisposable Activate()
     {
@@ -32,7 +30,9 @@ internal class ExitManager(
 
     private void ConsoleOnCancelKeyPress(object? sender, ConsoleCancelEventArgs e)
     {
-        cancellationTokenSource.Dispose();
-        exitTracker.Exit(0);
+        // Without this the runtime kills the process at once, and the REPL loses its report and its summary.
+        // The token is not disposed: the interruption cancels it, and the caller owns it.
+        e.Cancel = true;
+        exitTracker.Interrupt();
     }
 }

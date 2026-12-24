@@ -11,6 +11,7 @@
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/DevTeam/csharp-interactive</RepositoryUrl>
         <ImmutypeAPI>False</ImmutypeAPI>
+        <TeamCityDotNetIntegrationVersion>1.0.35</TeamCityDotNetIntegrationVersion>
         <NoWarn>NETSDK1215</NoWarn>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     </PropertyGroup>

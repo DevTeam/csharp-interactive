@@ -42,7 +42,7 @@
         </PackageReference>
         <PackageReference Include="TeamCity.ServiceMessages" Version="4.1.1"/>
         <ProjectReference Include="..\CSharpInteractive.HostApi\CSharpInteractive.HostApi.csproj" PrivateAssets="all"/>
-        <PackageReference Include="TeamCity.DotNet.Integration" Version="1.0.35" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
+        <PackageReference Include="TeamCity.DotNet.Integration" Version="$(TeamCityDotNetIntegrationVersion)" PrivateAssets="all" GeneratePathProperty="true" ExcludeAssets="All" IncludeAssets="none" />
         <InternalsVisibleTo Include="CSharpInteractive.Tests"/>
         <InternalsVisibleTo Include="DynamicProxyGenAssembly2"/>
     </ItemGroup>
@@ -81,76 +81,12 @@
         <PackageReference Include="NuGet.ProjectModel" Version="7.9.0"/>
     </ItemGroup>
 
-    <PropertyGroup>
-        <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
-    </PropertyGroup>
-
-    <Target Name="GetDependencyTargetPaths">
-        <ItemGroup>
-            <MSBuildLoggerFiles Include="$(PKGTeamCity_Dotnet_Integration)\build\_common\msbuild15\*.*"/>
-            <VSTestLoggerFiles Include="$(PKGTeamCity_Dotnet_Integration)\build\_common\vstest15\*.*"/>
-        </ItemGroup>
-
-        <Copy SourceFiles="@(MSBuildLoggerFiles)" DestinationFolder="$(OutDir)\msbuild"/>
-        <Copy SourceFiles="@(VSTestLoggerFiles)" DestinationFolder="$(OutDir)\vstest"/>
-        <Copy SourceFiles="@(MSBuildLoggerFiles)" DestinationFolder="$(MSBuildProjectDirectory)\bin\msbuild"/>
-        <Copy SourceFiles="@(VSTestLoggerFiles)" DestinationFolder="$(MSBuildProjectDirectory)\bin\vstest"/>
-    </Target>
-
     <ItemGroup>
         <None Include="$(MSBuildProjectDirectory)\..\icon.png">
             <PackagePath>_common</PackagePath>
             <Pack>true</Pack>
             <Visible>false</Visible>
         </None>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*" Visible="false">
-            <PackagePath>tools\net8.0\any\msbuild</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\vstest\*.*" Visible="false">
-            <PackagePath>tools\net8.0\any\vstest</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*" Visible="false">
-            <PackagePath>tools\net9.0\any\msbuild</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\vstest\*.*" Visible="false">
-            <PackagePath>tools\net9.0\any\vstest</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*" Visible="false">
-            <PackagePath>tools\net10.0\any\msbuild</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\vstest\*.*" Visible="false">
-            <PackagePath>tools\net10.0\any\vstest</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\msbuild\*.*" Visible="false">
-            <PackagePath>tools\net11.0\any\msbuild</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
-
-        <Content Include="$(MSBuildProjectDirectory)\bin\vstest\*.*" Visible="false">
-            <PackagePath>tools\net11.0\any\vstest</PackagePath>
-            <Pack>true</Pack>
-            <Visible>false</Visible>
-        </Content>
 
         <Compile Remove="CSharpInteractiveHostInitializer.cs"/>
     </ItemGroup>

@@ -1,0 +1,55 @@
+<Project>
+    <!--
+        The TeamCity logger assemblies are taken from the NuGet package itself, so a build and a package do not depend
+        on the files a previous build of another project left in the bin directory.
+        An inner build of a multi-targeted project knows the path of the package from the property the restore
+        generates, while the outer build that collects the files of a package does not, so the path falls back to the
+        restored package root. Both values are available when this file is evaluated.
+    -->
+    <PropertyGroup>
+        <TeamCityIntegrationPackage Condition="'$(PKGTeamCity_DotNet_Integration)' != ''">$(PKGTeamCity_DotNet_Integration)</TeamCityIntegrationPackage>
+        <TeamCityIntegrationPackage Condition="'$(TeamCityIntegrationPackage)' == ''">$([System.IO.Path]::Combine('$(NuGetPackageRoot)', 'teamcity.dotnet.integration', '$(TeamCityDotNetIntegrationVersion)'))</TeamCityIntegrationPackage>
+        <GetTargetPathDependsOn>$(GetTargetPathDependsOn);GetDependencyTargetPaths</GetTargetPathDependsOn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <MSBuildLoggerFiles Include="$(TeamCityIntegrationPackage)/build/_common/msbuild15/*.*"/>
+        <VSTestLoggerFiles Include="$(TeamCityIntegrationPackage)/build/_common/vstest15/*.*"/>
+    </ItemGroup>
+
+    <!-- The loggers are copied next to the build output, where the host expects them. -->
+    <Target Name="GetDependencyTargetPaths">
+        <Error Condition="'@(MSBuildLoggerFiles)' == ''" Text="The TeamCity MSBuild logger files were not found in '$(TeamCityIntegrationPackage)'."/>
+        <Error Condition="'@(VSTestLoggerFiles)' == ''" Text="The TeamCity VSTest logger files were not found in '$(TeamCityIntegrationPackage)'."/>
+        <Copy SourceFiles="@(MSBuildLoggerFiles)" DestinationFolder="$(OutDir)msbuild" SkipUnchangedFiles="true"/>
+        <Copy SourceFiles="@(VSTestLoggerFiles)" DestinationFolder="$(OutDir)vstest" SkipUnchangedFiles="true"/>
+    </Target>
+
+    <!-- The library puts the loggers next to its build targets for every application that uses it. -->
+    <ItemGroup Condition="'$(IsPackable)' == 'true' AND '$(PackAsTool)' != 'true'">
+        <None Include="@(MSBuildLoggerFiles)" Pack="true" Visible="false">
+            <PackagePath>build/any/msbuild</PackagePath>
+        </None>
+        <None Include="@(VSTestLoggerFiles)" Pack="true" Visible="false">
+            <PackagePath>build/any/vstest</PackagePath>
+        </None>
+    </ItemGroup>
+
+    <!-- The tool puts the loggers next to every framework it ships, so the paths are built per framework. -->
+    <PropertyGroup Condition="'$(IsPackable)' == 'true' AND '$(PackAsTool)' == 'true'">
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddTeamCityLoggersToToolPackage</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+
+    <Target Name="AddTeamCityLoggersToToolPackage">
+        <Error Condition="'@(MSBuildLoggerFiles)' == ''" Text="The TeamCity MSBuild logger files were not found in '$(TeamCityIntegrationPackage)'."/>
+        <Error Condition="'@(VSTestLoggerFiles)' == ''" Text="The TeamCity VSTest logger files were not found in '$(TeamCityIntegrationPackage)'."/>
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="@(MSBuildLoggerFiles)">
+                <PackagePath>tools/$(TargetFramework)/any/msbuild</PackagePath>
+            </TfmSpecificPackageFile>
+            <TfmSpecificPackageFile Include="@(VSTestLoggerFiles)">
+                <PackagePath>tools/$(TargetFramework)/any/vstest</PackagePath>
+            </TfmSpecificPackageFile>
+        </ItemGroup>
+    </Target>
+</Project>
