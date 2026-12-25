@@ -5829,7 +5829,7 @@ public partial record <#= name #>(
         var shortNameArgs = string.Concat(words.Select(i => $", \"{i}\"".ToString()));
 #>
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : <#= args.Any(i => i.PropertyName == "Path") ? "global::System.IO.Path" : "Path" #>.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("<#= description #>", ShortName<#= shortNameArgs #>);
 }
 <#
     }

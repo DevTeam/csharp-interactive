@@ -84,7 +84,7 @@ public partial record Cargo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any cargo command.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any cargo command.", ShortName);
 }
 
 /// <summary>
@@ -241,7 +241,7 @@ public partial record CargoAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add dependencies to a Cargo.toml manifest file", ShortName, "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add dependencies to a Cargo.toml manifest file", ShortName, "add");
 }
 
 /// <summary>
@@ -422,7 +422,7 @@ public partial record CargoBench(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute all benchmarks of a local package", ShortName, "bench");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute all benchmarks of a local package", ShortName, "bench");
 }
 
 /// <summary>
@@ -600,7 +600,7 @@ public partial record CargoBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a local package and all of its dependencies", ShortName, "build");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a local package and all of its dependencies", ShortName, "build");
 }
 
 /// <summary>
@@ -775,7 +775,7 @@ public partial record CargoCheck(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a local package and all of its dependencies for errors", ShortName, "check");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a local package and all of its dependencies for errors", ShortName, "check");
 }
 
 /// <summary>
@@ -890,7 +890,7 @@ public partial record CargoClean(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove artifacts that cargo has generated in the past", ShortName, "clean");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove artifacts that cargo has generated in the past", ShortName, "clean");
 }
 
 /// <summary>
@@ -979,7 +979,7 @@ public partial record CargoConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect configuration values", ShortName, "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Inspect configuration values", ShortName, "config");
 }
 
 /// <summary>
@@ -1148,7 +1148,7 @@ public partial record CargoDoc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a package's documentation", ShortName, "doc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a package's documentation", ShortName, "doc");
 }
 
 /// <summary>
@@ -1240,7 +1240,7 @@ public partial record CargoFetch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetch dependencies of a package from the network", ShortName, "fetch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fetch dependencies of a package from the network", ShortName, "fetch");
 }
 
 /// <summary>
@@ -1427,7 +1427,7 @@ public partial record CargoFix(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Automatically fix lint warnings reported by rustc", ShortName, "fix");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Automatically fix lint warnings reported by rustc", ShortName, "fix");
 }
 
 /// <summary>
@@ -1521,7 +1521,7 @@ public partial record CargoGenerateLockfile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate the lockfile for a package", ShortName, "generate-lockfile");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate the lockfile for a package", ShortName, "generate-lockfile");
 }
 
 /// <summary>
@@ -1616,7 +1616,7 @@ public partial record CargoInfo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display information about a package", ShortName, "info");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display information about a package", ShortName, "info");
 }
 
 /// <summary>
@@ -1725,7 +1725,7 @@ public partial record CargoInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new cargo package in an existing directory", ShortName, "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new cargo package in an existing directory", ShortName, "init");
 }
 
 /// <summary>
@@ -1897,7 +1897,7 @@ public partial record CargoInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a Rust binary", ShortName, "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a Rust binary", ShortName, "install");
 }
 
 /// <summary>
@@ -1994,7 +1994,7 @@ public partial record CargoLocateProject(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a JSON representation of a Cargo.toml file's location", ShortName, "locate-project");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a JSON representation of a Cargo.toml file's location", ShortName, "locate-project");
 }
 
 /// <summary>
@@ -2089,7 +2089,7 @@ public partial record CargoLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log in to a registry.", ShortName, "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log in to a registry.", ShortName, "login");
 }
 
 /// <summary>
@@ -2178,7 +2178,7 @@ public partial record CargoLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an API token from the registry locally", ShortName, "logout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an API token from the registry locally", ShortName, "logout");
 }
 
 /// <summary>
@@ -2287,7 +2287,7 @@ public partial record CargoMetadata(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Output the resolved dependencies of a package, the concrete used versions including overrides, in", ShortName, "metadata");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Output the resolved dependencies of a package, the concrete used versions including overrides, in", ShortName, "metadata");
 }
 
 /// <summary>
@@ -2396,7 +2396,7 @@ public partial record CargoNew(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new cargo package at &lt;path&gt;", ShortName, "new");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new cargo package at &lt;path&gt;", ShortName, "new");
 }
 
 /// <summary>
@@ -2500,7 +2500,7 @@ public partial record CargoOwner(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the owners of a crate on the registry", ShortName, "owner");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the owners of a crate on the registry", ShortName, "owner");
 }
 
 /// <summary>
@@ -2642,7 +2642,7 @@ public partial record CargoPackage(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assemble the local package into a distributable tarball", ShortName, "package");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assemble the local package into a distributable tarball", ShortName, "package");
 }
 
 /// <summary>
@@ -2737,7 +2737,7 @@ public partial record CargoPkgid(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a fully qualified package specification", ShortName, "pkgid");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a fully qualified package specification", ShortName, "pkgid");
 }
 
 /// <summary>
@@ -2873,7 +2873,7 @@ public partial record CargoPublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a package to the registry", ShortName, "publish");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a package to the registry", ShortName, "publish");
 }
 
 /// <summary>
@@ -2982,7 +2982,7 @@ public partial record CargoRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove dependencies from a Cargo.toml manifest file", ShortName, "remove");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove dependencies from a Cargo.toml manifest file", ShortName, "remove");
 }
 
 /// <summary>
@@ -3071,7 +3071,7 @@ public partial record CargoReport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate and display various kinds of reports", ShortName, "report");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate and display various kinds of reports", ShortName, "report");
 }
 
 /// <summary>
@@ -3216,7 +3216,7 @@ public partial record CargoRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a binary or example of the local package", ShortName, "run");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a binary or example of the local package", ShortName, "run");
 }
 
 /// <summary>
@@ -3394,7 +3394,7 @@ public partial record CargoRustc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a package, and pass extra options to the compiler", ShortName, "rustc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a package, and pass extra options to the compiler", ShortName, "rustc");
 }
 
 /// <summary>
@@ -3569,7 +3569,7 @@ public partial record CargoRustdoc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a package's documentation, using specified custom flags.", ShortName, "rustdoc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Build a package's documentation, using specified custom flags.", ShortName, "rustdoc");
 }
 
 /// <summary>
@@ -3667,7 +3667,7 @@ public partial record CargoSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search packages in the registry. Default registry is crates.io", ShortName, "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search packages in the registry. Default registry is crates.io", ShortName, "search");
 }
 
 /// <summary>
@@ -3857,7 +3857,7 @@ public partial record CargoTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute all unit and integration tests and build examples of a local package", ShortName, "test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Execute all unit and integration tests and build examples of a local package", ShortName, "test");
 }
 
 /// <summary>
@@ -3996,7 +3996,7 @@ public partial record CargoTree(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display a tree visualization of a dependency graph", ShortName, "tree");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display a tree visualization of a dependency graph", ShortName, "tree");
 }
 
 /// <summary>
@@ -4094,7 +4094,7 @@ public partial record CargoUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a Rust binary", ShortName, "uninstall");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a Rust binary", ShortName, "uninstall");
 }
 
 /// <summary>
@@ -4203,7 +4203,7 @@ public partial record CargoUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update dependencies as recorded in the local lock file", ShortName, "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update dependencies as recorded in the local lock file", ShortName, "update");
 }
 
 /// <summary>
@@ -4309,7 +4309,7 @@ public partial record CargoVendor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Vendor all dependencies for a project locally", ShortName, "vendor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Vendor all dependencies for a project locally", ShortName, "vendor");
 }
 
 /// <summary>
@@ -4395,7 +4395,7 @@ public partial record CargoVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show version information", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show version information", ShortName, "version");
 }
 
 /// <summary>
@@ -4498,7 +4498,7 @@ public partial record CargoYank(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a pushed crate from the index", ShortName, "yank");
+    public override string ToString() => (ExecutablePath == string.Empty ? "cargo" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a pushed crate from the index", ShortName, "yank");
 }
 
 /// <summary>
@@ -4642,5 +4642,5 @@ public partial record Rustc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "rustc" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a Rust crate with the rustc compiler.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "rustc" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile a Rust crate with the rustc compiler.", ShortName);
 }

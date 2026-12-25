@@ -55,7 +55,7 @@ public partial record GitLab(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any GitLab CLI command.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any GitLab CLI command.", ShortName);
 }
 
 /// <summary>
@@ -111,7 +111,7 @@ public partial record GitLabAlias(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, list, and delete aliases.", ShortName, "alias");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, list, and delete aliases.", ShortName, "alias");
 }
 
 /// <summary>
@@ -171,7 +171,7 @@ public partial record GitLabAliasDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an alias.", ShortName, "alias", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an alias.", ShortName, "alias", "delete");
 }
 
 /// <summary>
@@ -228,7 +228,7 @@ public partial record GitLabAliasList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List aliases.", ShortName, "alias", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List aliases.", ShortName, "alias", "list");
 }
 
 /// <summary>
@@ -296,7 +296,7 @@ public partial record GitLabAliasSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set an alias for a longer command.", ShortName, "alias", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set an alias for a longer command.", ShortName, "alias", "set");
 }
 
 /// <summary>
@@ -394,7 +394,7 @@ public partial record GitLabApi(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make an authenticated request to the GitLab API.", ShortName, "api");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make an authenticated request to the GitLab API.", ShortName, "api");
 }
 
 /// <summary>
@@ -450,7 +450,7 @@ public partial record GitLabArtifactRegistry(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry");
 }
 
 /// <summary>
@@ -519,7 +519,7 @@ public partial record GitLabArtifactRegistryGetToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a short-lived access token for the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "get-token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a short-lived access token for the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "get-token");
 }
 
 /// <summary>
@@ -611,7 +611,7 @@ public partial record GitLabArtifactRegistryLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate a package manager against the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate a package manager against the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "login");
 }
 
 /// <summary>
@@ -677,7 +677,7 @@ public partial record GitLabArtifactRegistryStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check your access to the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check your access to the GitLab Artifact Registry. (EXPERIMENTAL)", ShortName, "artifact-registry", "status");
 }
 
 /// <summary>
@@ -734,7 +734,7 @@ public partial record GitLabAttestation(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage software attestations. (EXPERIMENTAL)", ShortName, "attestation");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage software attestations. (EXPERIMENTAL)", ShortName, "attestation");
 }
 
 /// <summary>
@@ -797,7 +797,7 @@ public partial record GitLabAttestationVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify the provenance of a specific artifact or file. (EXPERIMENTAL)", ShortName, "attestation", "verify");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify the provenance of a specific artifact or file. (EXPERIMENTAL)", ShortName, "attestation", "verify");
 }
 
 /// <summary>
@@ -854,7 +854,7 @@ public partial record GitLabAuth(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage authentication for glab.", ShortName, "auth");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage authentication for glab.", ShortName, "auth");
 }
 
 /// <summary>
@@ -911,7 +911,7 @@ public partial record GitLabAuthConfigureDocker(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Register glab as a Docker credential helper.", ShortName, "auth", "configure-docker");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Register glab as a Docker credential helper.", ShortName, "auth", "configure-docker");
 }
 
 /// <summary>
@@ -968,7 +968,7 @@ public partial record GitLabAuthDockerHelper(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("A Docker credential helper for GitLab container and artifact registries.", ShortName, "auth", "docker-helper");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("A Docker credential helper for GitLab container and artifact registries.", ShortName, "auth", "docker-helper");
 }
 
 /// <summary>
@@ -1034,7 +1034,7 @@ public partial record GitLabAuthDpopGen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a DPoP (demonstrating-proof-of-possession) proof JWT. (EXPERIMENTAL)", ShortName, "auth", "dpop-gen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a DPoP (demonstrating-proof-of-possession) proof JWT. (EXPERIMENTAL)", ShortName, "auth", "dpop-gen");
 }
 
 /// <summary>
@@ -1132,7 +1132,7 @@ public partial record GitLabAuthLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with a GitLab instance.", ShortName, "auth", "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Authenticate with a GitLab instance.", ShortName, "auth", "login");
 }
 
 /// <summary>
@@ -1192,7 +1192,7 @@ public partial record GitLabAuthLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log out from a GitLab instance.", ShortName, "auth", "logout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log out from a GitLab instance.", ShortName, "auth", "logout");
 }
 
 /// <summary>
@@ -1266,7 +1266,7 @@ public partial record GitLabAuthStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View authentication status.", ShortName, "auth", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View authentication status.", ShortName, "auth", "status");
 }
 
 /// <summary>
@@ -1322,7 +1322,7 @@ public partial record GitLabChangelog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate changelogs from your project's commit history.", ShortName, "changelog");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate changelogs from your project's commit history.", ShortName, "changelog");
 }
 
 /// <summary>
@@ -1394,7 +1394,7 @@ public partial record GitLabChangelogGenerate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a changelog for the current project.", ShortName, "changelog", "generate");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a changelog for the current project.", ShortName, "changelog", "generate");
 }
 
 /// <summary>
@@ -1451,7 +1451,7 @@ public partial record GitLabCheckUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check for the latest glab version.", ShortName, "check-update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check for the latest glab version.", ShortName, "check-update");
 }
 
 /// <summary>
@@ -1514,7 +1514,7 @@ public partial record GitLabCi(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD pipelines and jobs.", ShortName, "ci");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD pipelines and jobs.", ShortName, "ci");
 }
 
 /// <summary>
@@ -1583,7 +1583,7 @@ public partial record GitLabCiArtifact(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab ci artifact command.", ShortName, "ci", "artifact");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab ci artifact command.", ShortName, "ci", "artifact");
 }
 
 /// <summary>
@@ -1642,7 +1642,7 @@ public partial record GitLabCiCancel(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a running pipeline or job.", ShortName, "ci", "cancel");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel a running pipeline or job.", ShortName, "ci", "cancel");
 }
 
 /// <summary>
@@ -1701,7 +1701,7 @@ public partial record GitLabCiConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View and inspect GitLab CI/CD configuration.", ShortName, "ci", "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View and inspect GitLab CI/CD configuration.", ShortName, "ci", "config");
 }
 
 /// <summary>
@@ -1787,7 +1787,7 @@ public partial record GitLabCiDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete CI/CD pipelines.", ShortName, "ci", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete CI/CD pipelines.", ShortName, "ci", "delete");
 }
 
 /// <summary>
@@ -1873,7 +1873,7 @@ public partial record GitLabCiGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get the details of a CI/CD pipeline.", ShortName, "ci", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get the details of a CI/CD pipeline.", ShortName, "ci", "get");
 }
 
 /// <summary>
@@ -1944,7 +1944,7 @@ public partial record GitLabCiLint(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check if your `.gitlab-ci.yml` file is valid.", ShortName, "ci", "lint");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check if your `.gitlab-ci.yml` file is valid.", ShortName, "ci", "lint");
 }
 
 /// <summary>
@@ -2054,7 +2054,7 @@ public partial record GitLabCiList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List CI/CD pipelines.", ShortName, "ci", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List CI/CD pipelines.", ShortName, "ci", "list");
 }
 
 /// <summary>
@@ -2123,7 +2123,7 @@ public partial record GitLabCiRetry(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retry a CI/CD job.", ShortName, "ci", "retry");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retry a CI/CD job.", ShortName, "ci", "retry");
 }
 
 /// <summary>
@@ -2209,7 +2209,7 @@ public partial record GitLabCiRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new CI/CD pipeline.", ShortName, "ci", "run");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new CI/CD pipeline.", ShortName, "ci", "run");
 }
 
 /// <summary>
@@ -2281,7 +2281,7 @@ public partial record GitLabCiRunTrig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a CI/CD pipeline trigger.", ShortName, "ci", "run-trig");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a CI/CD pipeline trigger.", ShortName, "ci", "run-trig");
 }
 
 /// <summary>
@@ -2361,7 +2361,7 @@ public partial record GitLabCiStatus(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View CI/CD pipeline status.", ShortName, "ci", "status");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View CI/CD pipeline status.", ShortName, "ci", "status");
 }
 
 /// <summary>
@@ -2433,7 +2433,7 @@ public partial record GitLabCiTrace(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trace a CI/CD job log in real time.", ShortName, "ci", "trace");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trace a CI/CD job log in real time.", ShortName, "ci", "trace");
 }
 
 /// <summary>
@@ -2502,7 +2502,7 @@ public partial record GitLabCiTrigger(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trigger a manual CI/CD job.", ShortName, "ci", "trigger");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trigger a manual CI/CD job.", ShortName, "ci", "trigger");
 }
 
 /// <summary>
@@ -2576,7 +2576,7 @@ public partial record GitLabCiView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View, run, retry, and cancel CI/CD pipeline jobs.", ShortName, "ci", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View, run, retry, and cancel CI/CD pipeline jobs.", ShortName, "ci", "view");
 }
 
 /// <summary>
@@ -2635,7 +2635,7 @@ public partial record GitLabCluster(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab Agents for Kubernetes and their clusters.", ShortName, "cluster");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab Agents for Kubernetes and their clusters.", ShortName, "cluster");
 }
 
 /// <summary>
@@ -2694,7 +2694,7 @@ public partial record GitLabClusterAgent(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab Agents for Kubernetes.", ShortName, "cluster", "agent");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab Agents for Kubernetes.", ShortName, "cluster", "agent");
 }
 
 /// <summary>
@@ -2810,7 +2810,7 @@ public partial record GitLabClusterGraph(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Query the Kubernetes object graph using the GitLab Agent for Kubernetes. (EXPERIMENTAL)", ShortName, "cluster", "graph");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Query the Kubernetes object graph using the GitLab Agent for Kubernetes. (EXPERIMENTAL)", ShortName, "cluster", "graph");
 }
 
 /// <summary>
@@ -2875,7 +2875,7 @@ public partial record GitLabCompletion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate shell completion scripts.", ShortName, "completion");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate shell completion scripts.", ShortName, "completion");
 }
 
 /// <summary>
@@ -2936,7 +2936,7 @@ public partial record GitLabConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage glab settings.", ShortName, "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage glab settings.", ShortName, "config");
 }
 
 /// <summary>
@@ -2998,7 +2998,7 @@ public partial record GitLabConfigEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Opens the glab configuration file.", ShortName, "config", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Opens the glab configuration file.", ShortName, "config", "edit");
 }
 
 /// <summary>
@@ -3066,7 +3066,7 @@ public partial record GitLabConfigGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Prints the value of a given configuration key.", ShortName, "config", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Prints the value of a given configuration key.", ShortName, "config", "get");
 }
 
 /// <summary>
@@ -3128,7 +3128,7 @@ public partial record GitLabConfigPath(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the location of the global configuration file.", ShortName, "config", "path");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the location of the global configuration file.", ShortName, "config", "path");
 }
 
 /// <summary>
@@ -3199,7 +3199,7 @@ public partial record GitLabConfigSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates configuration with the value of a given key.", ShortName, "config", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates configuration with the value of a given key.", ShortName, "config", "set");
 }
 
 /// <summary>
@@ -3259,7 +3259,7 @@ public partial record GitLabContainerRegistry(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab container registries.", ShortName, "container-registry");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab container registries.", ShortName, "container-registry");
 }
 
 /// <summary>
@@ -3318,7 +3318,7 @@ public partial record GitLabContainerRegistryRepository(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage container registry repositories.", ShortName, "container-registry", "repository");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage container registry repositories.", ShortName, "container-registry", "repository");
 }
 
 /// <summary>
@@ -3377,7 +3377,7 @@ public partial record GitLabContainerRegistryTag(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage container registry tags.", ShortName, "container-registry", "tag");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage container registry tags.", ShortName, "container-registry", "tag");
 }
 
 /// <summary>
@@ -3433,7 +3433,7 @@ public partial record GitLabDependencyFirewall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure and monitor GitLab Dependency Firewall for local package managers. (BETA)", ShortName, "dependency-firewall");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure and monitor GitLab Dependency Firewall for local package managers. (BETA)", ShortName, "dependency-firewall");
 }
 
 /// <summary>
@@ -3490,7 +3490,7 @@ public partial record GitLabDependencyFirewallBundle(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Bundler through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "bundle");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Bundler through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "bundle");
 }
 
 /// <summary>
@@ -3547,7 +3547,7 @@ public partial record GitLabDependencyFirewallCargo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Cargo through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "cargo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Cargo through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "cargo");
 }
 
 /// <summary>
@@ -3604,7 +3604,7 @@ public partial record GitLabDependencyFirewallCiSummary(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize Dependency Firewall activity from the CI log. (BETA)", ShortName, "dependency-firewall", "ci-summary");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Summarize Dependency Firewall activity from the CI log. (BETA)", ShortName, "dependency-firewall", "ci-summary");
 }
 
 /// <summary>
@@ -3661,7 +3661,7 @@ public partial record GitLabDependencyFirewallGem(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run gem through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "gem");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run gem through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "gem");
 }
 
 /// <summary>
@@ -3718,7 +3718,7 @@ public partial record GitLabDependencyFirewallGo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run go through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "go");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run go through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "go");
 }
 
 /// <summary>
@@ -3775,7 +3775,7 @@ public partial record GitLabDependencyFirewallGradle(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Gradle through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "gradle");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Gradle through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "gradle");
 }
 
 /// <summary>
@@ -3835,7 +3835,7 @@ public partial record GitLabDependencyFirewallJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab dependency-firewall job command.", ShortName, "dependency-firewall", "job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab dependency-firewall job command.", ShortName, "dependency-firewall", "job");
 }
 
 /// <summary>
@@ -3895,7 +3895,7 @@ public partial record GitLabDependencyFirewallMaven(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Maven through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "maven");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Maven through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "maven");
 }
 
 /// <summary>
@@ -3952,7 +3952,7 @@ public partial record GitLabDependencyFirewallNpm(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run npm through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "npm");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run npm through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "npm");
 }
 
 /// <summary>
@@ -4012,7 +4012,7 @@ public partial record GitLabDependencyFirewallPackage(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a package against the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "package");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check a package against the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "package");
 }
 
 /// <summary>
@@ -4069,7 +4069,7 @@ public partial record GitLabDependencyFirewallPip(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Pip through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pip");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Pip through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pip");
 }
 
 /// <summary>
@@ -4126,7 +4126,7 @@ public partial record GitLabDependencyFirewallPipenv(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Pipenv through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pipenv");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Pipenv through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pipenv");
 }
 
 /// <summary>
@@ -4183,7 +4183,7 @@ public partial record GitLabDependencyFirewallPnpm(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run pnpm through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pnpm");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run pnpm through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "pnpm");
 }
 
 /// <summary>
@@ -4240,7 +4240,7 @@ public partial record GitLabDependencyFirewallPoetry(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Poetry through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "poetry");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Poetry through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "poetry");
 }
 
 /// <summary>
@@ -4297,7 +4297,7 @@ public partial record GitLabDependencyFirewallTwine(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Twine through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "twine");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Twine through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "twine");
 }
 
 /// <summary>
@@ -4354,7 +4354,7 @@ public partial record GitLabDependencyFirewallUv(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run uv through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "uv");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run uv through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "uv");
 }
 
 /// <summary>
@@ -4411,7 +4411,7 @@ public partial record GitLabDependencyFirewallYarn(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Yarn through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "yarn");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run Yarn through the GitLab Dependency Firewall. (BETA)", ShortName, "dependency-firewall", "yarn");
 }
 
 /// <summary>
@@ -4470,7 +4470,7 @@ public partial record GitLabDeployKey(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage deploy keys.", ShortName, "deploy-key");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage deploy keys.", ShortName, "deploy-key");
 }
 
 /// <summary>
@@ -4541,7 +4541,7 @@ public partial record GitLabDeployKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a deploy key to a GitLab project.", ShortName, "deploy-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a deploy key to a GitLab project.", ShortName, "deploy-key", "add");
 }
 
 /// <summary>
@@ -4604,7 +4604,7 @@ public partial record GitLabDeployKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single deploy key specified by the ID.", ShortName, "deploy-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single deploy key specified by the ID.", ShortName, "deploy-key", "delete");
 }
 
 /// <summary>
@@ -4673,7 +4673,7 @@ public partial record GitLabDeployKeyGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single deploy key specified by the ID.", ShortName, "deploy-key", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single deploy key specified by the ID.", ShortName, "deploy-key", "get");
 }
 
 /// <summary>
@@ -4750,7 +4750,7 @@ public partial record GitLabDeployKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of deploy keys for the current project.", ShortName, "deploy-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of deploy keys for the current project.", ShortName, "deploy-key", "list");
 }
 
 /// <summary>
@@ -4809,7 +4809,7 @@ public partial record GitLabDeployToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage deploy tokens.", ShortName, "deploy-token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage deploy tokens.", ShortName, "deploy-token");
 }
 
 /// <summary>
@@ -4890,7 +4890,7 @@ public partial record GitLabDeployTokenCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a deploy token.", ShortName, "deploy-token", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a deploy token.", ShortName, "deploy-token", "create");
 }
 
 /// <summary>
@@ -4961,7 +4961,7 @@ public partial record GitLabDeployTokenDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a deploy token.", ShortName, "deploy-token", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a deploy token.", ShortName, "deploy-token", "delete");
 }
 
 /// <summary>
@@ -5033,7 +5033,7 @@ public partial record GitLabDeployTokenGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a deploy token.", ShortName, "deploy-token", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a deploy token.", ShortName, "deploy-token", "get");
 }
 
 /// <summary>
@@ -5110,7 +5110,7 @@ public partial record GitLabDeployTokenList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List deploy tokens.", ShortName, "deploy-token", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List deploy tokens.", ShortName, "deploy-token", "list");
 }
 
 /// <summary>
@@ -5167,7 +5167,7 @@ public partial record GitLabDuo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab Duo.", ShortName, "duo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab Duo.", ShortName, "duo");
 }
 
 /// <summary>
@@ -5235,7 +5235,7 @@ public partial record GitLabDuoCli(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the GitLab Duo CLI.", ShortName, "duo", "cli");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the GitLab Duo CLI.", ShortName, "duo", "cli");
 }
 
 /// <summary>
@@ -5294,7 +5294,7 @@ public partial record GitLabGpgKey(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GPG keys registered with your GitLab account.", ShortName, "gpg-key");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GPG keys registered with your GitLab account.", ShortName, "gpg-key");
 }
 
 /// <summary>
@@ -5354,7 +5354,7 @@ public partial record GitLabGpgKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a GPG key to your GitLab account.", ShortName, "gpg-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a GPG key to your GitLab account.", ShortName, "gpg-key", "add");
 }
 
 /// <summary>
@@ -5417,7 +5417,7 @@ public partial record GitLabGpgKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single GPG key specified by the ID.", ShortName, "gpg-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single GPG key specified by the ID.", ShortName, "gpg-key", "delete");
 }
 
 /// <summary>
@@ -5486,7 +5486,7 @@ public partial record GitLabGpgKeyGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single GPG key specified by the ID.", ShortName, "gpg-key", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single GPG key specified by the ID.", ShortName, "gpg-key", "get");
 }
 
 /// <summary>
@@ -5557,7 +5557,7 @@ public partial record GitLabGpgKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of GPG keys for the currently authenticated user.", ShortName, "gpg-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of GPG keys for the currently authenticated user.", ShortName, "gpg-key", "list");
 }
 
 /// <summary>
@@ -5614,7 +5614,7 @@ public partial record GitLabHelp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab help command.", ShortName, "help");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab help command.", ShortName, "help");
 }
 
 /// <summary>
@@ -5674,7 +5674,7 @@ public partial record GitLabIncident(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab incidents.", ShortName, "incident");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab incidents.", ShortName, "incident");
 }
 
 /// <summary>
@@ -5740,7 +5740,7 @@ public partial record GitLabIncidentClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close an incident.", ShortName, "incident", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close an incident.", ShortName, "incident", "close");
 }
 
 /// <summary>
@@ -5877,7 +5877,7 @@ public partial record GitLabIncidentList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project incidents.", ShortName, "incident", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project incidents.", ShortName, "incident", "list");
 }
 
 /// <summary>
@@ -5951,7 +5951,7 @@ public partial record GitLabIncidentNote(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Comment on an incident in GitLab.", ShortName, "incident", "note");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Comment on an incident in GitLab.", ShortName, "incident", "note");
 }
 
 /// <summary>
@@ -6017,7 +6017,7 @@ public partial record GitLabIncidentReopen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a resolved incident.", ShortName, "incident", "reopen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a resolved incident.", ShortName, "incident", "reopen");
 }
 
 /// <summary>
@@ -6080,7 +6080,7 @@ public partial record GitLabIncidentSubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to an incident.", ShortName, "incident", "subscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to an incident.", ShortName, "incident", "subscribe");
 }
 
 /// <summary>
@@ -6143,7 +6143,7 @@ public partial record GitLabIncidentUnsubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from an incident.", ShortName, "incident", "unsubscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from an incident.", ShortName, "incident", "unsubscribe");
 }
 
 /// <summary>
@@ -6229,7 +6229,7 @@ public partial record GitLabIncidentView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an incident.", ShortName, "incident", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an incident.", ShortName, "incident", "view");
 }
 
 /// <summary>
@@ -6289,7 +6289,7 @@ public partial record GitLabIssue(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab issues.", ShortName, "issue");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab issues.", ShortName, "issue");
 }
 
 /// <summary>
@@ -6348,7 +6348,7 @@ public partial record GitLabIssueBoard(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab issue boards in the given project.", ShortName, "issue", "board");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab issue boards in the given project.", ShortName, "issue", "board");
 }
 
 /// <summary>
@@ -6414,7 +6414,7 @@ public partial record GitLabIssueClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close an issue.", ShortName, "issue", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close an issue.", ShortName, "issue", "close");
 }
 
 /// <summary>
@@ -6539,7 +6539,7 @@ public partial record GitLabIssueCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an issue.", ShortName, "issue", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create an issue.", ShortName, "issue", "create");
 }
 
 /// <summary>
@@ -6602,7 +6602,7 @@ public partial record GitLabIssueDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an issue.", ShortName, "issue", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an issue.", ShortName, "issue", "delete");
 }
 
 /// <summary>
@@ -6745,7 +6745,7 @@ public partial record GitLabIssueList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project issues.", ShortName, "issue", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project issues.", ShortName, "issue", "list");
 }
 
 /// <summary>
@@ -6819,7 +6819,7 @@ public partial record GitLabIssueNote(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Comment on an issue in GitLab.", ShortName, "issue", "note");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Comment on an issue in GitLab.", ShortName, "issue", "note");
 }
 
 /// <summary>
@@ -6885,7 +6885,7 @@ public partial record GitLabIssueReopen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a closed issue.", ShortName, "issue", "reopen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a closed issue.", ShortName, "issue", "reopen");
 }
 
 /// <summary>
@@ -6948,7 +6948,7 @@ public partial record GitLabIssueSubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to an issue.", ShortName, "issue", "subscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to an issue.", ShortName, "issue", "subscribe");
 }
 
 /// <summary>
@@ -7011,7 +7011,7 @@ public partial record GitLabIssueUnsubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from an issue.", ShortName, "issue", "unsubscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from an issue.", ShortName, "issue", "unsubscribe");
 }
 
 /// <summary>
@@ -7133,7 +7133,7 @@ public partial record GitLabIssueUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update issue.", ShortName, "issue", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update issue.", ShortName, "issue", "update");
 }
 
 /// <summary>
@@ -7219,7 +7219,7 @@ public partial record GitLabIssueView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an issue.", ShortName, "issue", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about an issue.", ShortName, "issue", "view");
 }
 
 /// <summary>
@@ -7278,7 +7278,7 @@ public partial record GitLabIteration(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieve iteration information.", ShortName, "iteration");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieve iteration information.", ShortName, "iteration");
 }
 
 /// <summary>
@@ -7353,7 +7353,7 @@ public partial record GitLabIterationList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project iterations.", ShortName, "iteration", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List project iterations.", ShortName, "iteration", "list");
 }
 
 /// <summary>
@@ -7412,7 +7412,7 @@ public partial record GitLabJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD jobs.", ShortName, "job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD jobs.", ShortName, "job");
 }
 
 /// <summary>
@@ -7486,7 +7486,7 @@ public partial record GitLabJobArtifact(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download all artifacts from the most recent pipeline.", ShortName, "job", "artifact");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download all artifacts from the most recent pipeline.", ShortName, "job", "artifact");
 }
 
 /// <summary>
@@ -7545,7 +7545,7 @@ public partial record GitLabLabel(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage project and group labels.", ShortName, "label");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage project and group labels.", ShortName, "label");
 }
 
 /// <summary>
@@ -7617,7 +7617,7 @@ public partial record GitLabLabelCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a label in a project.", ShortName, "label", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a label in a project.", ShortName, "label", "create");
 }
 
 /// <summary>
@@ -7680,7 +7680,7 @@ public partial record GitLabLabelDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a label from a project.", ShortName, "label", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a label from a project.", ShortName, "label", "delete");
 }
 
 /// <summary>
@@ -7755,7 +7755,7 @@ public partial record GitLabLabelEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a label in a project.", ShortName, "label", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a label in a project.", ShortName, "label", "edit");
 }
 
 /// <summary>
@@ -7824,7 +7824,7 @@ public partial record GitLabLabelGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get information about a single label by ID.", ShortName, "label", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get information about a single label by ID.", ShortName, "label", "get");
 }
 
 /// <summary>
@@ -7899,7 +7899,7 @@ public partial record GitLabLabelList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List labels in a project or group.", ShortName, "label", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List labels in a project or group.", ShortName, "label", "list");
 }
 
 /// <summary>
@@ -7958,7 +7958,7 @@ public partial record GitLabMilestone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage group or project milestones.", ShortName, "milestone");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage group or project milestones.", ShortName, "milestone");
 }
 
 /// <summary>
@@ -8036,7 +8036,7 @@ public partial record GitLabMilestoneCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a milestone in a project or group.", ShortName, "milestone", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a milestone in a project or group.", ShortName, "milestone", "create");
 }
 
 /// <summary>
@@ -8105,7 +8105,7 @@ public partial record GitLabMilestoneDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a milestone from a project or group.", ShortName, "milestone", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a milestone from a project or group.", ShortName, "milestone", "delete");
 }
 
 /// <summary>
@@ -8189,7 +8189,7 @@ public partial record GitLabMilestoneEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a milestone in a project or group.", ShortName, "milestone", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit a milestone in a project or group.", ShortName, "milestone", "edit");
 }
 
 /// <summary>
@@ -8264,7 +8264,7 @@ public partial record GitLabMilestoneGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a milestone by ID in a project or group.", ShortName, "milestone", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a milestone by ID in a project or group.", ShortName, "milestone", "get");
 }
 
 /// <summary>
@@ -8362,7 +8362,7 @@ public partial record GitLabMilestoneList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List milestones in a project or group.", ShortName, "milestone", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List milestones in a project or group.", ShortName, "milestone", "list");
 }
 
 /// <summary>
@@ -8433,7 +8433,7 @@ public partial record GitLabMinder(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage AI governance and run the GitLab Endpoint Agent Platform. (EXPERIMENTAL)", ShortName, "minder");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage AI governance and run the GitLab Endpoint Agent Platform. (EXPERIMENTAL)", ShortName, "minder");
 }
 
 /// <summary>
@@ -8493,7 +8493,7 @@ public partial record GitLabMinderAudit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab minder audit command.", ShortName, "minder", "audit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab minder audit command.", ShortName, "minder", "audit");
 }
 
 /// <summary>
@@ -8550,7 +8550,7 @@ public partial record GitLabMinderDoctor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Diagnose AI governance configuration, authentication, and hook setup. (EXPERIMENTAL)", ShortName, "minder", "doctor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Diagnose AI governance configuration, authentication, and hook setup. (EXPERIMENTAL)", ShortName, "minder", "doctor");
 }
 
 /// <summary>
@@ -8624,7 +8624,7 @@ public partial record GitLabMinderSetup(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure this machine to record AI agent sessions. (EXPERIMENTAL)", ShortName, "minder", "setup");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure this machine to record AI agent sessions. (EXPERIMENTAL)", ShortName, "minder", "setup");
 }
 
 /// <summary>
@@ -8686,7 +8686,7 @@ public partial record GitLabMinderUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the GitLab Endpoint Agent Platform binary to the latest version. (EXPERIMENTAL)", ShortName, "minder", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update the GitLab Endpoint Agent Platform binary to the latest version. (EXPERIMENTAL)", ShortName, "minder", "update");
 }
 
 /// <summary>
@@ -8746,7 +8746,7 @@ public partial record GitLabMr(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, view, and manage merge requests.", ShortName, "mr");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, view, and manage merge requests.", ShortName, "mr");
 }
 
 /// <summary>
@@ -8812,7 +8812,7 @@ public partial record GitLabMrApprove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Approve merge requests.", ShortName, "mr", "approve");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Approve merge requests.", ShortName, "mr", "approve");
 }
 
 /// <summary>
@@ -8884,7 +8884,7 @@ public partial record GitLabMrApprovers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List eligible approvers for merge requests in any state.", ShortName, "mr", "approvers");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List eligible approvers for merge requests in any state.", ShortName, "mr", "approvers");
 }
 
 /// <summary>
@@ -8967,7 +8967,7 @@ public partial record GitLabMrCheckout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check out an open merge request.", ShortName, "mr", "checkout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check out an open merge request.", ShortName, "mr", "checkout");
 }
 
 /// <summary>
@@ -9033,7 +9033,7 @@ public partial record GitLabMrClose(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a merge request.", ShortName, "mr", "close");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Close a merge request.", ShortName, "mr", "close");
 }
 
 /// <summary>
@@ -9182,7 +9182,7 @@ public partial record GitLabMrCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new merge request.", ShortName, "mr", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new merge request.", ShortName, "mr", "create");
 }
 
 /// <summary>
@@ -9248,7 +9248,7 @@ public partial record GitLabMrDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a merge request.", ShortName, "mr", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a merge request.", ShortName, "mr", "delete");
 }
 
 /// <summary>
@@ -9322,7 +9322,7 @@ public partial record GitLabMrDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View changes in a merge request.", ShortName, "mr", "diff");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View changes in a merge request.", ShortName, "mr", "diff");
 }
 
 /// <summary>
@@ -9411,7 +9411,7 @@ public partial record GitLabMrFor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab mr for command.", ShortName, "mr", "for");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab mr for command.", ShortName, "mr", "for");
 }
 
 /// <summary>
@@ -9477,7 +9477,7 @@ public partial record GitLabMrIssues(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get issues that close when a merge request is merged.", ShortName, "mr", "issues");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get issues that close when a merge request is merged.", ShortName, "mr", "issues");
 }
 
 /// <summary>
@@ -9617,7 +9617,7 @@ public partial record GitLabMrList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List merge requests.", ShortName, "mr", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List merge requests.", ShortName, "mr", "list");
 }
 
 /// <summary>
@@ -9709,7 +9709,7 @@ public partial record GitLabMrMerge(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Merge or accept a merge request.", ShortName, "mr", "merge");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Merge or accept a merge request.", ShortName, "mr", "merge");
 }
 
 /// <summary>
@@ -9775,7 +9775,7 @@ public partial record GitLabMrNote(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage comments and discussions on a merge request.", ShortName, "mr", "note");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage comments and discussions on a merge request.", ShortName, "mr", "note");
 }
 
 /// <summary>
@@ -9846,7 +9846,7 @@ public partial record GitLabMrRebase(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebase the source branch of a merge request against its target branch.", ShortName, "mr", "rebase");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebase the source branch of a merge request against its target branch.", ShortName, "mr", "rebase");
 }
 
 /// <summary>
@@ -9912,7 +9912,7 @@ public partial record GitLabMrReopen(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a merge request.", ShortName, "mr", "reopen");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reopen a merge request.", ShortName, "mr", "reopen");
 }
 
 /// <summary>
@@ -9978,7 +9978,7 @@ public partial record GitLabMrRevoke(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revoke approval on a merge request.", ShortName, "mr", "revoke");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revoke approval on a merge request.", ShortName, "mr", "revoke");
 }
 
 /// <summary>
@@ -10044,7 +10044,7 @@ public partial record GitLabMrSubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to a merge request.", ShortName, "mr", "subscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Subscribe to a merge request.", ShortName, "mr", "subscribe");
 }
 
 /// <summary>
@@ -10110,7 +10110,7 @@ public partial record GitLabMrTodo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a to-do item to a merge request.", ShortName, "mr", "todo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a to-do item to a merge request.", ShortName, "mr", "todo");
 }
 
 /// <summary>
@@ -10176,7 +10176,7 @@ public partial record GitLabMrUnsubscribe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from a merge request.", ShortName, "mr", "unsubscribe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unsubscribe from a merge request.", ShortName, "mr", "unsubscribe");
 }
 
 /// <summary>
@@ -10316,7 +10316,7 @@ public partial record GitLabMrUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a merge request.", ShortName, "mr", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a merge request.", ShortName, "mr", "update");
 }
 
 /// <summary>
@@ -10408,7 +10408,7 @@ public partial record GitLabMrView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a merge request.", ShortName, "mr", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display the title, body, and other information about a merge request.", ShortName, "mr", "view");
 }
 
 /// <summary>
@@ -10467,7 +10467,7 @@ public partial record GitLabOpentofu(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with the OpenTofu or Terraform integration.", ShortName, "opentofu");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with the OpenTofu or Terraform integration.", ShortName, "opentofu");
 }
 
 /// <summary>
@@ -10536,7 +10536,7 @@ public partial record GitLabOpentofuInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize OpenTofu or Terraform.", ShortName, "opentofu", "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize OpenTofu or Terraform.", ShortName, "opentofu", "init");
 }
 
 /// <summary>
@@ -10595,7 +10595,7 @@ public partial record GitLabOpentofuState(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with the OpenTofu or Terraform states.", ShortName, "opentofu", "state");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with the OpenTofu or Terraform states.", ShortName, "opentofu", "state");
 }
 
 /// <summary>
@@ -10654,7 +10654,7 @@ public partial record GitLabPackages(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage packages in the GitLab package registry.", ShortName, "packages");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage packages in the GitLab package registry.", ShortName, "packages");
 }
 
 /// <summary>
@@ -10737,7 +10737,7 @@ public partial record GitLabPackagesDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a package from a project's package registry.", ShortName, "packages", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a package from a project's package registry.", ShortName, "packages", "delete");
 }
 
 /// <summary>
@@ -10823,7 +10823,7 @@ public partial record GitLabPackagesDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download a file from a project's package registry.", ShortName, "packages", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download a file from a project's package registry.", ShortName, "packages", "download");
 }
 
 /// <summary>
@@ -10898,7 +10898,7 @@ public partial record GitLabPackagesList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List packages in a project's package registry.", ShortName, "packages", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List packages in a project's package registry.", ShortName, "packages", "list");
 }
 
 /// <summary>
@@ -10973,7 +10973,7 @@ public partial record GitLabPackagesUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a file to a project's package registry.", ShortName, "packages", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a file to a project's package registry.", ShortName, "packages", "upload");
 }
 
 /// <summary>
@@ -11032,7 +11032,7 @@ public partial record GitLabRelease(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab releases.", ShortName, "release");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab releases.", ShortName, "release");
 }
 
 /// <summary>
@@ -11139,7 +11139,7 @@ public partial record GitLabReleaseCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitLab release, or update an existing one.", ShortName, "release", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitLab release, or update an existing one.", ShortName, "release", "create");
 }
 
 /// <summary>
@@ -11210,7 +11210,7 @@ public partial record GitLabReleaseDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitLab release.", ShortName, "release", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a GitLab release.", ShortName, "release", "delete");
 }
 
 /// <summary>
@@ -11287,7 +11287,7 @@ public partial record GitLabReleaseDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download asset files from a GitLab release.", ShortName, "release", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download asset files from a GitLab release.", ShortName, "release", "download");
 }
 
 /// <summary>
@@ -11359,7 +11359,7 @@ public partial record GitLabReleaseList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List releases in a repository.", ShortName, "release", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List releases in a repository.", ShortName, "release", "list");
 }
 
 /// <summary>
@@ -11436,7 +11436,7 @@ public partial record GitLabReleaseUpload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload release asset files or links to a GitLab release.", ShortName, "release", "upload");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload release asset files or links to a GitLab release.", ShortName, "release", "upload");
 }
 
 /// <summary>
@@ -11510,7 +11510,7 @@ public partial record GitLabReleaseView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitLab release.", ShortName, "release", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View information about a GitLab release.", ShortName, "release", "view");
 }
 
 /// <summary>
@@ -11570,7 +11570,7 @@ public partial record GitLabRepo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo command.", ShortName, "repo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo command.", ShortName, "repo");
 }
 
 /// <summary>
@@ -11639,7 +11639,7 @@ public partial record GitLabRepoArchive(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get an archive of the repository.", ShortName, "repo", "archive");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get an archive of the repository.", ShortName, "repo", "archive");
 }
 
 /// <summary>
@@ -11758,7 +11758,7 @@ public partial record GitLabRepoClone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitLab repository or project.", ShortName, "repo", "clone");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clone a GitLab repository or project.", ShortName, "repo", "clone");
 }
 
 /// <summary>
@@ -11836,7 +11836,7 @@ public partial record GitLabRepoContributors(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get repository contributors list.", ShortName, "repo", "contributors");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get repository contributors list.", ShortName, "repo", "contributors");
 }
 
 /// <summary>
@@ -11928,7 +11928,7 @@ public partial record GitLabRepoCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitLab project/repository.", ShortName, "repo", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new GitLab project/repository.", ShortName, "repo", "create");
 }
 
 /// <summary>
@@ -11996,7 +11996,7 @@ public partial record GitLabRepoDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an existing project on GitLab.", ShortName, "repo", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete an existing project on GitLab.", ShortName, "repo", "delete");
 }
 
 /// <summary>
@@ -12070,7 +12070,7 @@ public partial record GitLabRepoFork(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fork a GitLab repository.", ShortName, "repo", "fork");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Fork a GitLab repository.", ShortName, "repo", "fork");
 }
 
 /// <summary>
@@ -12171,7 +12171,7 @@ public partial record GitLabRepoList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get list of repositories.", ShortName, "repo", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get list of repositories.", ShortName, "repo", "list");
 }
 
 /// <summary>
@@ -12231,7 +12231,7 @@ public partial record GitLabRepoMembers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo members command.", ShortName, "repo", "members");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo members command.", ShortName, "repo", "members");
 }
 
 /// <summary>
@@ -12308,7 +12308,7 @@ public partial record GitLabRepoMirror(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure mirroring on an existing project to sync with a remote repository.", ShortName, "repo", "mirror");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure mirroring on an existing project to sync with a remote repository.", ShortName, "repo", "mirror");
 }
 
 /// <summary>
@@ -12379,7 +12379,7 @@ public partial record GitLabRepoPrune(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete local Git branches whose merge request has been merged.", ShortName, "repo", "prune");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete local Git branches whose merge request has been merged.", ShortName, "repo", "prune");
 }
 
 /// <summary>
@@ -12439,7 +12439,7 @@ public partial record GitLabRepoPublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo publish command.", ShortName, "repo", "publish");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo publish command.", ShortName, "repo", "publish");
 }
 
 /// <summary>
@@ -12499,7 +12499,7 @@ public partial record GitLabRepoRemote(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo remote command.", ShortName, "repo", "remote");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab repo remote command.", ShortName, "repo", "remote");
 }
 
 /// <summary>
@@ -12571,7 +12571,7 @@ public partial record GitLabRepoSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for GitLab repositories and projects by name.", ShortName, "repo", "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for GitLab repositories and projects by name.", ShortName, "repo", "search");
 }
 
 /// <summary>
@@ -12636,7 +12636,7 @@ public partial record GitLabRepoTransfer(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transfer a repository to a new namespace.", ShortName, "repo", "transfer");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Transfer a repository to a new namespace.", ShortName, "repo", "transfer");
 }
 
 /// <summary>
@@ -12704,7 +12704,7 @@ public partial record GitLabRepoUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing GitLab project or repository.", ShortName, "repo", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing GitLab project or repository.", ShortName, "repo", "update");
 }
 
 /// <summary>
@@ -12775,7 +12775,7 @@ public partial record GitLabRepoView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a project or repository.", ShortName, "repo", "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View a project or repository.", ShortName, "repo", "view");
 }
 
 /// <summary>
@@ -12835,7 +12835,7 @@ public partial record GitLabRunner(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner command.", ShortName, "runner");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner command.", ShortName, "runner");
 }
 
 /// <summary>
@@ -12898,7 +12898,7 @@ public partial record GitLabRunnerAssign(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assign a runner to a project.", ShortName, "runner", "assign");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Assign a runner to a project.", ShortName, "runner", "assign");
 }
 
 /// <summary>
@@ -12963,7 +12963,7 @@ public partial record GitLabRunnerDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a runner.", ShortName, "runner", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a runner.", ShortName, "runner", "delete");
 }
 
 /// <summary>
@@ -13047,7 +13047,7 @@ public partial record GitLabRunnerJobs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List jobs processed by a runner.", ShortName, "runner", "jobs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List jobs processed by a runner.", ShortName, "runner", "jobs");
 }
 
 /// <summary>
@@ -13127,7 +13127,7 @@ public partial record GitLabRunnerList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runners.", ShortName, "runner", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runners.", ShortName, "runner", "list");
 }
 
 /// <summary>
@@ -13196,7 +13196,7 @@ public partial record GitLabRunnerManagers(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runner managers.", ShortName, "runner", "managers");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runner managers.", ShortName, "runner", "managers");
 }
 
 /// <summary>
@@ -13259,7 +13259,7 @@ public partial record GitLabRunnerUnassign(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unassign a runner from a project.", ShortName, "runner", "unassign");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Unassign a runner from a project.", ShortName, "runner", "unassign");
 }
 
 /// <summary>
@@ -13327,7 +13327,7 @@ public partial record GitLabRunnerUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a runner.", ShortName, "runner", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a runner.", ShortName, "runner", "update");
 }
 
 /// <summary>
@@ -13387,7 +13387,7 @@ public partial record GitLabRunnerController(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller command.", ShortName, "runner-controller");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller command.", ShortName, "runner-controller");
 }
 
 /// <summary>
@@ -13456,7 +13456,7 @@ public partial record GitLabRunnerControllerCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "create");
 }
 
 /// <summary>
@@ -13521,7 +13521,7 @@ public partial record GitLabRunnerControllerDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "delete");
 }
 
 /// <summary>
@@ -13587,7 +13587,7 @@ public partial record GitLabRunnerControllerGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get details of a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get details of a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "get");
 }
 
 /// <summary>
@@ -13656,7 +13656,7 @@ public partial record GitLabRunnerControllerList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runner controllers. (EXPERIMENTAL)", ShortName, "runner-controller", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List runner controllers. (EXPERIMENTAL)", ShortName, "runner-controller", "list");
 }
 
 /// <summary>
@@ -13716,7 +13716,7 @@ public partial record GitLabRunnerControllerScope(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller scope command.", ShortName, "runner-controller", "scope");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller scope command.", ShortName, "runner-controller", "scope");
 }
 
 /// <summary>
@@ -13776,7 +13776,7 @@ public partial record GitLabRunnerControllerToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller token command.", ShortName, "runner-controller", "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab runner-controller token command.", ShortName, "runner-controller", "token");
 }
 
 /// <summary>
@@ -13848,7 +13848,7 @@ public partial record GitLabRunnerControllerUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a runner controller. (EXPERIMENTAL)", ShortName, "runner-controller", "update");
 }
 
 /// <summary>
@@ -13907,7 +13907,7 @@ public partial record GitLabSchedule(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD schedules.", ShortName, "schedule");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Work with GitLab CI/CD schedules.", ShortName, "schedule");
 }
 
 /// <summary>
@@ -13987,7 +13987,7 @@ public partial record GitLabScheduleCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new pipeline schedule.", ShortName, "schedule", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new pipeline schedule.", ShortName, "schedule", "create");
 }
 
 /// <summary>
@@ -14050,7 +14050,7 @@ public partial record GitLabScheduleDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a pipeline schedule by ID.", ShortName, "schedule", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a pipeline schedule by ID.", ShortName, "schedule", "delete");
 }
 
 /// <summary>
@@ -14122,7 +14122,7 @@ public partial record GitLabScheduleList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List pipeline schedules in a project.", ShortName, "schedule", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List pipeline schedules in a project.", ShortName, "schedule", "list");
 }
 
 /// <summary>
@@ -14185,7 +14185,7 @@ public partial record GitLabScheduleRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trigger a pipeline schedule to run immediately.", ShortName, "schedule", "run");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Trigger a pipeline schedule to run immediately.", ShortName, "schedule", "run");
 }
 
 /// <summary>
@@ -14274,7 +14274,7 @@ public partial record GitLabScheduleUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a pipeline schedule.", ShortName, "schedule", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a pipeline schedule.", ShortName, "schedule", "update");
 }
 
 /// <summary>
@@ -14333,7 +14333,7 @@ public partial record GitLabSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for code and resources in a GitLab project. (BETA)", ShortName, "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for code and resources in a GitLab project. (BETA)", ShortName, "search");
 }
 
 /// <summary>
@@ -14411,7 +14411,7 @@ public partial record GitLabSearchSemantic(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search project code using natural language.", ShortName, "search", "semantic");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search project code using natural language.", ShortName, "search", "semantic");
 }
 
 /// <summary>
@@ -14470,7 +14470,7 @@ public partial record GitLabSecurefile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage secure files for a project.", ShortName, "securefile");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage secure files for a project.", ShortName, "securefile");
 }
 
 /// <summary>
@@ -14536,7 +14536,7 @@ public partial record GitLabSecurefileCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a new secure file to a project.", ShortName, "securefile", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Upload a new secure file to a project.", ShortName, "securefile", "create");
 }
 
 /// <summary>
@@ -14628,7 +14628,7 @@ public partial record GitLabSecurefileDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download one or more secure files from a project.", ShortName, "securefile", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download one or more secure files from a project.", ShortName, "securefile", "download");
 }
 
 /// <summary>
@@ -14694,7 +14694,7 @@ public partial record GitLabSecurefileGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get details of a secure file by ID.", ShortName, "securefile", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get details of a secure file by ID.", ShortName, "securefile", "get");
 }
 
 /// <summary>
@@ -14763,7 +14763,7 @@ public partial record GitLabSecurefileList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List secure files in a project.", ShortName, "securefile", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List secure files in a project.", ShortName, "securefile", "list");
 }
 
 /// <summary>
@@ -14843,7 +14843,7 @@ public partial record GitLabSecurefileRemove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a secure file from a project.", ShortName, "securefile", "remove");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a secure file from a project.", ShortName, "securefile", "remove");
 }
 
 /// <summary>
@@ -14914,7 +14914,7 @@ public partial record GitLabSecurefileUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a secure file in a project.", ShortName, "securefile", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a secure file in a project.", ShortName, "securefile", "update");
 }
 
 /// <summary>
@@ -14973,7 +14973,7 @@ public partial record GitLabSecurity(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab security scan profiles for a project. (EXPERIMENTAL)", ShortName, "security");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage GitLab security scan profiles for a project. (EXPERIMENTAL)", ShortName, "security");
 }
 
 /// <summary>
@@ -15032,7 +15032,7 @@ public partial record GitLabSecurityConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure security scan profiles for a project. (EXPERIMENTAL)", ShortName, "security", "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Configure security scan profiles for a project. (EXPERIMENTAL)", ShortName, "security", "config");
 }
 
 /// <summary>
@@ -15091,7 +15091,7 @@ public partial record GitLabServiceAccount(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage service accounts.", ShortName, "service-account");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage service accounts.", ShortName, "service-account");
 }
 
 /// <summary>
@@ -15169,7 +15169,7 @@ public partial record GitLabServiceAccountCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a service account.", ShortName, "service-account", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a service account.", ShortName, "service-account", "create");
 }
 
 /// <summary>
@@ -15240,7 +15240,7 @@ public partial record GitLabServiceAccountDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a service account.", ShortName, "service-account", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a service account.", ShortName, "service-account", "delete");
 }
 
 /// <summary>
@@ -15312,7 +15312,7 @@ public partial record GitLabServiceAccountGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a service account.", ShortName, "service-account", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a service account.", ShortName, "service-account", "get");
 }
 
 /// <summary>
@@ -15381,7 +15381,7 @@ public partial record GitLabServiceAccountList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List service accounts.", ShortName, "service-account", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List service accounts.", ShortName, "service-account", "list");
 }
 
 /// <summary>
@@ -15440,7 +15440,7 @@ public partial record GitLabServiceAccountToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the tokens of a service account.", ShortName, "service-account", "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the tokens of a service account.", ShortName, "service-account", "token");
 }
 
 /// <summary>
@@ -15521,7 +15521,7 @@ public partial record GitLabServiceAccountUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a service account.", ShortName, "service-account", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update a service account.", ShortName, "service-account", "update");
 }
 
 /// <summary>
@@ -15581,7 +15581,7 @@ public partial record GitLabSkills(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab skills command.", ShortName, "skills");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab skills command.", ShortName, "skills");
 }
 
 /// <summary>
@@ -15644,7 +15644,7 @@ public partial record GitLabSkillsGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a bundled agent skill file. (EXPERIMENTAL)", ShortName, "skills", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print a bundled agent skill file. (EXPERIMENTAL)", ShortName, "skills", "get");
 }
 
 /// <summary>
@@ -15712,7 +15712,7 @@ public partial record GitLabSkillsInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install glab's bundled agent skills. (EXPERIMENTAL)", ShortName, "skills", "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : global::System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install glab's bundled agent skills. (EXPERIMENTAL)", ShortName, "skills", "install");
 }
 
 /// <summary>
@@ -15769,7 +15769,7 @@ public partial record GitLabSkillsList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the available bundled agent skills. (EXPERIMENTAL)", ShortName, "skills", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the available bundled agent skills. (EXPERIMENTAL)", ShortName, "skills", "list");
 }
 
 /// <summary>
@@ -15831,7 +15831,7 @@ public partial record GitLabSkillsUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update installed agent skills to the current shipped version. (EXPERIMENTAL)", ShortName, "skills", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update installed agent skills to the current shipped version. (EXPERIMENTAL)", ShortName, "skills", "update");
 }
 
 /// <summary>
@@ -15891,7 +15891,7 @@ public partial record GitLabSnippet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create snippets.", ShortName, "snippet");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create snippets.", ShortName, "snippet");
 }
 
 /// <summary>
@@ -15977,7 +15977,7 @@ public partial record GitLabSnippetCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new snippet.", ShortName, "snippet", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new snippet.", ShortName, "snippet", "create");
 }
 
 /// <summary>
@@ -16036,7 +16036,7 @@ public partial record GitLabSshKey(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage SSH keys registered with your GitLab account.", ShortName, "ssh-key");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage SSH keys registered with your GitLab account.", ShortName, "ssh-key");
 }
 
 /// <summary>
@@ -16110,7 +16110,7 @@ public partial record GitLabSshKeyAdd(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an SSH key to your GitLab account.", ShortName, "ssh-key", "add");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add an SSH key to your GitLab account.", ShortName, "ssh-key", "add");
 }
 
 /// <summary>
@@ -16179,7 +16179,7 @@ public partial record GitLabSshKeyDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single SSH key specified by the ID.", ShortName, "ssh-key", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes a single SSH key specified by the ID.", ShortName, "ssh-key", "delete");
 }
 
 /// <summary>
@@ -16254,7 +16254,7 @@ public partial record GitLabSshKeyGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single SSH key specified by the ID.", ShortName, "ssh-key", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Returns a single SSH key specified by the ID.", ShortName, "ssh-key", "get");
 }
 
 /// <summary>
@@ -16331,7 +16331,7 @@ public partial record GitLabSshKeyList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of SSH keys for the currently authenticated user.", ShortName, "ssh-key", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a list of SSH keys for the currently authenticated user.", ShortName, "ssh-key", "list");
 }
 
 /// <summary>
@@ -16391,7 +16391,7 @@ public partial record GitLabStack(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, manage, and work with stacked diffs. (EXPERIMENTAL)", ShortName, "stack");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create, manage, and work with stacked diffs. (EXPERIMENTAL)", ShortName, "stack");
 }
 
 /// <summary>
@@ -16468,7 +16468,7 @@ public partial record GitLabStackAmend(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your changes to an existing diff. (EXPERIMENTAL)", ShortName, "stack", "amend");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your changes to an existing diff. (EXPERIMENTAL)", ShortName, "stack", "amend");
 }
 
 /// <summary>
@@ -16528,7 +16528,7 @@ public partial record GitLabStackCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new stack. (EXPERIMENTAL)", ShortName, "stack", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new stack. (EXPERIMENTAL)", ShortName, "stack", "create");
 }
 
 /// <summary>
@@ -16596,7 +16596,7 @@ public partial record GitLabStackDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a stack. (EXPERIMENTAL)", ShortName, "stack", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a stack. (EXPERIMENTAL)", ShortName, "stack", "delete");
 }
 
 /// <summary>
@@ -16656,7 +16656,7 @@ public partial record GitLabStackFirst(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the first diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "first");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the first diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "first");
 }
 
 /// <summary>
@@ -16727,7 +16727,7 @@ public partial record GitLabStackInfer(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add diffs to a stack based on a range of commits. (EXPERIMENTAL)", ShortName, "stack", "infer");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add diffs to a stack based on a range of commits. (EXPERIMENTAL)", ShortName, "stack", "infer");
 }
 
 /// <summary>
@@ -16787,7 +16787,7 @@ public partial record GitLabStackLast(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the last diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "last");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the last diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "last");
 }
 
 /// <summary>
@@ -16847,7 +16847,7 @@ public partial record GitLabStackList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all diffs in the stack. (EXPERIMENTAL)", ShortName, "stack", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List all diffs in the stack. (EXPERIMENTAL)", ShortName, "stack", "list");
 }
 
 /// <summary>
@@ -16907,7 +16907,7 @@ public partial record GitLabStackMove(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to a specific diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "move");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to a specific diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "move");
 }
 
 /// <summary>
@@ -16967,7 +16967,7 @@ public partial record GitLabStackNext(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the next diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "next");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the next diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "next");
 }
 
 /// <summary>
@@ -17027,7 +17027,7 @@ public partial record GitLabStackPrev(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the previous diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "prev");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Move to the previous diff in the stack. (EXPERIMENTAL)", ShortName, "stack", "prev");
 }
 
 /// <summary>
@@ -17098,7 +17098,7 @@ public partial record GitLabStackReorder(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reorder a stack of diffs. (EXPERIMENTAL)", ShortName, "stack", "reorder");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reorder a stack of diffs. (EXPERIMENTAL)", ShortName, "stack", "reorder");
 }
 
 /// <summary>
@@ -17172,7 +17172,7 @@ public partial record GitLabStackSave(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your changes as a new diff. (EXPERIMENTAL)", ShortName, "stack", "save");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Save your changes as a new diff. (EXPERIMENTAL)", ShortName, "stack", "save");
 }
 
 /// <summary>
@@ -17232,7 +17232,7 @@ public partial record GitLabStackSwitch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch between stacks. (EXPERIMENTAL)", ShortName, "stack", "switch");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Switch between stacks. (EXPERIMENTAL)", ShortName, "stack", "switch");
 }
 
 /// <summary>
@@ -17318,7 +17318,7 @@ public partial record GitLabStackSync(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Push the stack to GitLab, and create or update its merge requests. (EXPERIMENTAL)", ShortName, "stack", "sync");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Push the stack to GitLab, and create or update its merge requests. (EXPERIMENTAL)", ShortName, "stack", "sync");
 }
 
 /// <summary>
@@ -17378,7 +17378,7 @@ public partial record GitLabTimelog(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab timelog command.", ShortName, "timelog");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab timelog command.", ShortName, "timelog");
 }
 
 /// <summary>
@@ -17456,7 +17456,7 @@ public partial record GitLabTimelogList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List time logged on issues and merge requests.", ShortName, "timelog", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List time logged on issues and merge requests.", ShortName, "timelog", "list");
 }
 
 /// <summary>
@@ -17516,7 +17516,7 @@ public partial record GitLabTodo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab todo command.", ShortName, "todo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab todo command.", ShortName, "todo");
 }
 
 /// <summary>
@@ -17581,7 +17581,7 @@ public partial record GitLabTodoDone(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a to-do item as done.", ShortName, "todo", "done");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark a to-do item as done.", ShortName, "todo", "done");
 }
 
 /// <summary>
@@ -17659,7 +17659,7 @@ public partial record GitLabTodoList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List your to-do items.", ShortName, "todo", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List your to-do items.", ShortName, "todo", "list");
 }
 
 /// <summary>
@@ -17718,7 +17718,7 @@ public partial record GitLabToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage personal, project, or group tokens.", ShortName, "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage personal, project, or group tokens.", ShortName, "token");
 }
 
 /// <summary>
@@ -17808,7 +17808,7 @@ public partial record GitLabTokenCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates user, group, or project access tokens.", ShortName, "token", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates user, group, or project access tokens.", ShortName, "token", "create");
 }
 
 /// <summary>
@@ -17885,7 +17885,7 @@ public partial record GitLabTokenList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List user, group, or project access tokens.", ShortName, "token", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List user, group, or project access tokens.", ShortName, "token", "list");
 }
 
 /// <summary>
@@ -17960,7 +17960,7 @@ public partial record GitLabTokenRevoke(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revoke user, group, or project access tokens.", ShortName, "token", "revoke");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Revoke user, group, or project access tokens.", ShortName, "token", "revoke");
 }
 
 /// <summary>
@@ -18043,7 +18043,7 @@ public partial record GitLabTokenRotate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rotate user, group, or project access tokens.", ShortName, "token", "rotate");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rotate user, group, or project access tokens.", ShortName, "token", "rotate");
 }
 
 /// <summary>
@@ -18103,7 +18103,7 @@ public partial record GitLabUser(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab user command.", ShortName, "user");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab user command.", ShortName, "user");
 }
 
 /// <summary>
@@ -18177,7 +18177,7 @@ public partial record GitLabUserEvents(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View user events.", ShortName, "user", "events");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View user events.", ShortName, "user", "events");
 }
 
 /// <summary>
@@ -18236,7 +18236,7 @@ public partial record GitLabVariable(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage variables for a GitLab project or group.", ShortName, "variable");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage variables for a GitLab project or group.", ShortName, "variable");
 }
 
 /// <summary>
@@ -18305,7 +18305,7 @@ public partial record GitLabVariableDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a variable for a project or group.", ShortName, "variable", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a variable for a project or group.", ShortName, "variable", "delete");
 }
 
 /// <summary>
@@ -18383,7 +18383,7 @@ public partial record GitLabVariableExport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export variables from a project or group.", ShortName, "variable", "export");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Export variables from a project or group.", ShortName, "variable", "export");
 }
 
 /// <summary>
@@ -18463,7 +18463,7 @@ public partial record GitLabVariableGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a variable for a project or group.", ShortName, "variable", "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get a variable for a project or group.", ShortName, "variable", "get");
 }
 
 /// <summary>
@@ -18534,7 +18534,7 @@ public partial record GitLabVariableImport(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import variables from a JSON file or standard input.", ShortName, "variable", "import");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Import variables from a JSON file or standard input.", ShortName, "variable", "import");
 }
 
 /// <summary>
@@ -18614,7 +18614,7 @@ public partial record GitLabVariableList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List variables for a project or group.", ShortName, "variable", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List variables for a project or group.", ShortName, "variable", "list");
 }
 
 /// <summary>
@@ -18709,7 +18709,7 @@ public partial record GitLabVariableSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new variable for a project or group.", ShortName, "variable", "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a new variable for a project or group.", ShortName, "variable", "set");
 }
 
 /// <summary>
@@ -18801,7 +18801,7 @@ public partial record GitLabVariableUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing variable for a project or group.", ShortName, "variable", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update an existing variable for a project or group.", ShortName, "variable", "update");
 }
 
 /// <summary>
@@ -18858,7 +18858,7 @@ public partial record GitLabVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab version command.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab version command.", ShortName, "version");
 }
 
 /// <summary>
@@ -18923,7 +18923,7 @@ public partial record GitLabWhatsnew(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release notes for new versions of glab.", ShortName, "whatsnew");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show release notes for new versions of glab.", ShortName, "whatsnew");
 }
 
 /// <summary>
@@ -18983,7 +18983,7 @@ public partial record GitLabWorkItems(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab work-items command.", ShortName, "work-items");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The glab work-items command.", ShortName, "work-items");
 }
 
 /// <summary>
@@ -19078,7 +19078,7 @@ public partial record GitLabWorkItemsCreate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "create");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "create");
 }
 
 /// <summary>
@@ -19150,7 +19150,7 @@ public partial record GitLabWorkItemsDelete(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a work item in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "delete");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Delete a work item in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "delete");
 }
 
 /// <summary>
@@ -19255,7 +19255,7 @@ public partial record GitLabWorkItemsList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "list");
 }
 
 /// <summary>
@@ -19363,5 +19363,5 @@ public partial record GitLabWorkItemsUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "glab" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update work items in a project or group. (EXPERIMENTAL)", ShortName, "work-items", "update");
 }

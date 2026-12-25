@@ -55,7 +55,7 @@ public partial record Jenkins(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any Jenkins CLI command.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any Jenkins CLI command.", ShortName);
 }
 
 /// <summary>
@@ -117,7 +117,7 @@ public partial record JenkinsAddJobToView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds jobs to view.", ShortName, "add-job-to-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Adds jobs to view.", ShortName, "add-job-to-view");
 }
 
 /// <summary>
@@ -199,7 +199,7 @@ public partial record JenkinsBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds a job, and optionally waits until its completion.", ShortName, "build");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Builds a job, and optionally waits until its completion.", ShortName, "build");
 }
 
 /// <summary>
@@ -255,7 +255,7 @@ public partial record JenkinsCancelQuietDown(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel the effect of the 'quiet-down' command.", ShortName, "cancel-quiet-down");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Cancel the effect of the 'quiet-down' command.", ShortName, "cancel-quiet-down");
 }
 
 /// <summary>
@@ -311,7 +311,7 @@ public partial record JenkinsClearQueue(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clears the build queue.", ShortName, "clear-queue");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clears the build queue.", ShortName, "clear-queue");
 }
 
 /// <summary>
@@ -375,7 +375,7 @@ public partial record JenkinsConnectNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reconnect to a node(s)", ShortName, "connect-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reconnect to a node(s)", ShortName, "connect-node");
 }
 
 /// <summary>
@@ -445,7 +445,7 @@ public partial record JenkinsConsole(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieves console output of a build.", ShortName, "console");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieves console output of a build.", ShortName, "console");
 }
 
 /// <summary>
@@ -507,7 +507,7 @@ public partial record JenkinsCopyJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies a job.", ShortName, "copy-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Copies a job.", ShortName, "copy-job");
 }
 
 /// <summary>
@@ -566,7 +566,7 @@ public partial record JenkinsCreateJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new job by reading stdin as a configuration XML file.", ShortName, "create-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new job by reading stdin as a configuration XML file.", ShortName, "create-job");
 }
 
 /// <summary>
@@ -625,7 +625,7 @@ public partial record JenkinsCreateNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new node by reading stdin as a XML configuration.", ShortName, "create-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new node by reading stdin as a XML configuration.", ShortName, "create-node");
 }
 
 /// <summary>
@@ -684,7 +684,7 @@ public partial record JenkinsCreateView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new view by reading stdin as a XML configuration.", ShortName, "create-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Creates a new view by reading stdin as a XML configuration.", ShortName, "create-view");
 }
 
 /// <summary>
@@ -740,7 +740,7 @@ public partial record JenkinsDeleteBuilds(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes build record(s).", ShortName, "delete-builds");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes build record(s).", ShortName, "delete-builds");
 }
 
 /// <summary>
@@ -799,7 +799,7 @@ public partial record JenkinsDeleteJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes job(s).", ShortName, "delete-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes job(s).", ShortName, "delete-job");
 }
 
 /// <summary>
@@ -858,7 +858,7 @@ public partial record JenkinsDeleteNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes node(s)", ShortName, "delete-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes node(s)", ShortName, "delete-node");
 }
 
 /// <summary>
@@ -917,7 +917,7 @@ public partial record JenkinsDeleteView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes view(s).", ShortName, "delete-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deletes view(s).", ShortName, "delete-view");
 }
 
 /// <summary>
@@ -987,7 +987,7 @@ public partial record JenkinsDisablePlugin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The Jenkins DisablePlugin command.", ShortName, "disable-plugin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The Jenkins DisablePlugin command.", ShortName, "disable-plugin");
 }
 
 /// <summary>
@@ -1049,7 +1049,7 @@ public partial record JenkinsDisconnectNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disconnects from a node.", ShortName, "disconnect-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Disconnects from a node.", ShortName, "disconnect-node");
 }
 
 /// <summary>
@@ -1113,7 +1113,7 @@ public partial record JenkinsEnablePlugin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enables one or more installed plugins transitively.", ShortName, "enable-plugin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Enables one or more installed plugins transitively.", ShortName, "enable-plugin");
 }
 
 /// <summary>
@@ -1172,7 +1172,7 @@ public partial record JenkinsGetJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the job definition XML to stdout.", ShortName, "get-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the job definition XML to stdout.", ShortName, "get-job");
 }
 
 /// <summary>
@@ -1231,7 +1231,7 @@ public partial record JenkinsGetNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the node definition XML to stdout.", ShortName, "get-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the node definition XML to stdout.", ShortName, "get-node");
 }
 
 /// <summary>
@@ -1290,7 +1290,7 @@ public partial record JenkinsGetView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the view definition XML to stdout.", ShortName, "get-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the view definition XML to stdout.", ShortName, "get-view");
 }
 
 /// <summary>
@@ -1352,7 +1352,7 @@ public partial record JenkinsGroovy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes the specified Groovy script.", ShortName, "groovy");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Executes the specified Groovy script.", ShortName, "groovy");
 }
 
 /// <summary>
@@ -1411,7 +1411,7 @@ public partial record JenkinsGroovysh(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs an interactive groovy shell.", ShortName, "groovysh");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Runs an interactive groovy shell.", ShortName, "groovysh");
 }
 
 /// <summary>
@@ -1470,7 +1470,7 @@ public partial record JenkinsHelp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists all the available commands or a detailed description of single command.", ShortName, "help");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists all the available commands or a detailed description of single command.", ShortName, "help");
 }
 
 /// <summary>
@@ -1540,7 +1540,7 @@ public partial record JenkinsInstallPlugin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Installs a plugin either from a file, an URL, or from update center.", ShortName, "install-plugin");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Installs a plugin either from a file, an URL, or from update center.", ShortName, "install-plugin");
 }
 
 /// <summary>
@@ -1599,7 +1599,7 @@ public partial record JenkinsListChanges(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the changelog for the specified build(s).", ShortName, "list-changes");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dumps the changelog for the specified build(s).", ShortName, "list-changes");
 }
 
 /// <summary>
@@ -1658,7 +1658,7 @@ public partial record JenkinsListJobs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists all jobs in a specific view or item group.", ShortName, "list-jobs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lists all jobs in a specific view or item group.", ShortName, "list-jobs");
 }
 
 /// <summary>
@@ -1717,7 +1717,7 @@ public partial record JenkinsListPlugins(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs a list of installed plugins.", ShortName, "list-plugins");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs a list of installed plugins.", ShortName, "list-plugins");
 }
 
 /// <summary>
@@ -1779,7 +1779,7 @@ public partial record JenkinsOfflineNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop using a node for performing builds temporarily, until the next 'online-node' command.", ShortName, "offline-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop using a node for performing builds temporarily, until the next 'online-node' command.", ShortName, "offline-node");
 }
 
 /// <summary>
@@ -1838,7 +1838,7 @@ public partial record JenkinsOnlineNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resume using a node for performing builds, to cancel out the earlier 'offline-node' command.", ShortName, "online-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Resume using a node for performing builds, to cancel out the earlier 'offline-node' command.", ShortName, "online-node");
 }
 
 /// <summary>
@@ -1905,7 +1905,7 @@ public partial record JenkinsQuietDown(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Quiet down Jenkins, in preparation for a restart. Don’t start any builds.", ShortName, "quiet-down");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Quiet down Jenkins, in preparation for a restart. Don’t start any builds.", ShortName, "quiet-down");
 }
 
 /// <summary>
@@ -1961,7 +1961,7 @@ public partial record JenkinsReloadConfiguration(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Discard all the loaded data in memory and reload everything from file system. Useful when you modified config files directly on disk.", ShortName, "reload-configuration");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Discard all the loaded data in memory and reload everything from file system. Useful when you modified config files directly on disk.", ShortName, "reload-configuration");
 }
 
 /// <summary>
@@ -2020,7 +2020,7 @@ public partial record JenkinsReloadJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reload job(s)", ShortName, "reload-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reload job(s)", ShortName, "reload-job");
 }
 
 /// <summary>
@@ -2082,7 +2082,7 @@ public partial record JenkinsRemoveJobFromView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes jobs from view.", ShortName, "remove-job-from-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Removes jobs from view.", ShortName, "remove-job-from-view");
 }
 
 /// <summary>
@@ -2144,7 +2144,7 @@ public partial record JenkinsRunRange(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The Jenkins RunRange command.", ShortName, "run-range");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The Jenkins RunRange command.", ShortName, "run-range");
 }
 
 /// <summary>
@@ -2200,7 +2200,7 @@ public partial record JenkinsSessionId(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs the session ID, which changes every time Jenkins restarts.", ShortName, "session-id");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs the session ID, which changes every time Jenkins restarts.", ShortName, "session-id");
 }
 
 /// <summary>
@@ -2265,7 +2265,7 @@ public partial record JenkinsSetBuildDescription(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sets the description of a build.", ShortName, "set-build-description");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sets the description of a build.", ShortName, "set-build-description");
 }
 
 /// <summary>
@@ -2330,7 +2330,7 @@ public partial record JenkinsSetBuildDisplayName(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sets the displayName of a build.", ShortName, "set-build-display-name");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sets the displayName of a build.", ShortName, "set-build-display-name");
 }
 
 /// <summary>
@@ -2389,7 +2389,7 @@ public partial record JenkinsUpdateJob(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the job definition XML from stdin. The opposite of the get-job command.", ShortName, "update-job");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the job definition XML from stdin. The opposite of the get-job command.", ShortName, "update-job");
 }
 
 /// <summary>
@@ -2448,7 +2448,7 @@ public partial record JenkinsUpdateNode(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the node definition XML from stdin. The opposite of the get-node command.", ShortName, "update-node");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the node definition XML from stdin. The opposite of the get-node command.", ShortName, "update-node");
 }
 
 /// <summary>
@@ -2507,7 +2507,7 @@ public partial record JenkinsUpdateView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the view definition XML from stdin. The opposite of the get-view command.", ShortName, "update-view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Updates the view definition XML from stdin. The opposite of the get-view command.", ShortName, "update-view");
 }
 
 /// <summary>
@@ -2563,7 +2563,7 @@ public partial record JenkinsVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs the current version.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Outputs the current version.", ShortName, "version");
 }
 
 /// <summary>
@@ -2622,7 +2622,7 @@ public partial record JenkinsWaitNodeOffline(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a node to become offline.", ShortName, "wait-node-offline");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a node to become offline.", ShortName, "wait-node-offline");
 }
 
 /// <summary>
@@ -2681,7 +2681,7 @@ public partial record JenkinsWaitNodeOnline(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a node to become online.", ShortName, "wait-node-online");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Wait for a node to become online.", ShortName, "wait-node-online");
 }
 
 /// <summary>
@@ -2737,5 +2737,5 @@ public partial record JenkinsWhoAmI(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reports your credential and permissions.", ShortName, "who-am-i");
+    public override string ToString() => (ExecutablePath == string.Empty ? "jenkins-cli" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reports your credential and permissions.", ShortName, "who-am-i");
 }

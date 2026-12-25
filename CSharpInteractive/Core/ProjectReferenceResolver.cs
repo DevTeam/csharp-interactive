@@ -188,17 +188,17 @@ internal class ProjectReferenceResolver(
 
     private string? GetHostFramework()
     {
-        const string Prefix = ".NETCoreApp,Version=v";
+        const string prefix = ".NETCoreApp,Version=v";
         var moniker = targetFrameworkMoniker.Trim();
-        return moniker.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)
-            ? "net" + moniker[Prefix.Length..]
+        return moniker.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+            ? "net" + moniker[prefix.Length..]
             : null;
     }
 
     private static (int Major, int Minor)? GetVersion(string framework)
     {
-        const string Prefix = "net";
-        if (!framework.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase))
+        const string prefix = "net";
+        if (!framework.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
         {
             return null;
         }
@@ -209,13 +209,13 @@ internal class ProjectReferenceResolver(
     private static bool TryGetVersion(string framework, out (int Major, int Minor) version)
     {
         version = default;
-        const string Prefix = "net";
-        if (!framework.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase))
+        const string prefix = "net";
+        if (!framework.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }
 
-        var text = framework[Prefix.Length..];
+        var text = framework[prefix.Length..];
         var parts = text.Split('.', StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length < 1 || !int.TryParse(parts[0], out var major))
         {

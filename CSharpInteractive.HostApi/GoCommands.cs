@@ -163,7 +163,7 @@ public partial record GoBuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile the packages and their dependencies.", ShortName, "build");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile the packages and their dependencies.", ShortName, "build");
 }
 
 /// <summary>
@@ -248,7 +248,7 @@ public partial record GoClean(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the object files and the cached files.", ShortName, "clean");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove the object files and the cached files.", ShortName, "clean");
 }
 
 /// <summary>
@@ -339,7 +339,7 @@ public partial record GoDoc(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the documentation for a package or a symbol.", ShortName, "doc");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Show the documentation for a package or a symbol.", ShortName, "doc");
 }
 
 /// <summary>
@@ -412,7 +412,7 @@ public partial record GoEnv(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Go environment information.", ShortName, "env");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Go environment information.", ShortName, "env");
 }
 
 /// <summary>
@@ -497,7 +497,7 @@ public partial record GoFix(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply the fixes suggested by the static checkers.", ShortName, "fix");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Apply the fixes suggested by the static checkers.", ShortName, "fix");
 }
 
 /// <summary>
@@ -564,7 +564,7 @@ public partial record GoFmt(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run gofmt on the package sources.", ShortName, "fmt");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run gofmt on the package sources.", ShortName, "fmt");
 }
 
 /// <summary>
@@ -649,7 +649,7 @@ public partial record GoGenerate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate the Go files by processing the source.", ShortName, "generate");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate the Go files by processing the source.", ShortName, "generate");
 }
 
 /// <summary>
@@ -725,7 +725,7 @@ public partial record GoGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the dependencies to the current module and install them.", ShortName, "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the dependencies to the current module and install them.", ShortName, "get");
 }
 
 /// <summary>
@@ -882,7 +882,7 @@ public partial record GoInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile and install the packages and their dependencies.", ShortName, "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile and install the packages and their dependencies.", ShortName, "install");
 }
 
 /// <summary>
@@ -988,7 +988,7 @@ public partial record GoList(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the packages or the modules.", ShortName, "list");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List the packages or the modules.", ShortName, "list");
 }
 
 /// <summary>
@@ -1047,7 +1047,7 @@ public partial record GoMod(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Provide access to the operations on the modules.", ShortName, "mod");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Provide access to the operations on the modules.", ShortName, "mod");
 }
 
 /// <summary>
@@ -1117,7 +1117,7 @@ public partial record GoModDownload(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the modules to the local cache.", ShortName, "mod", "download");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Download the modules to the local cache.", ShortName, "mod", "download");
 }
 
 /// <summary>
@@ -1250,7 +1250,7 @@ public partial record GoModEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit go.mod from the tools or the scripts.", ShortName, "mod", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit go.mod from the tools or the scripts.", ShortName, "mod", "edit");
 }
 
 /// <summary>
@@ -1314,7 +1314,7 @@ public partial record GoModGraph(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the module requirement graph.", ShortName, "mod", "graph");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the module requirement graph.", ShortName, "mod", "graph");
 }
 
 /// <summary>
@@ -1373,7 +1373,7 @@ public partial record GoModInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize a new module in the current directory.", ShortName, "mod", "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize a new module in the current directory.", ShortName, "mod", "init");
 }
 
 /// <summary>
@@ -1449,7 +1449,7 @@ public partial record GoModTidy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the missing modules and remove the unused ones.", ShortName, "mod", "tidy");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the missing modules and remove the unused ones.", ShortName, "mod", "tidy");
 }
 
 /// <summary>
@@ -1516,7 +1516,7 @@ public partial record GoModVendor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a vendored copy of the dependencies.", ShortName, "mod", "vendor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a vendored copy of the dependencies.", ShortName, "mod", "vendor");
 }
 
 /// <summary>
@@ -1572,7 +1572,7 @@ public partial record GoModVerify(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that the dependencies have the expected content.", ShortName, "mod", "verify");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Verify that the dependencies have the expected content.", ShortName, "mod", "verify");
 }
 
 /// <summary>
@@ -1639,7 +1639,7 @@ public partial record GoModWhy(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain why the packages or the modules are needed.", ShortName, "mod", "why");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain why the packages or the modules are needed.", ShortName, "mod", "why");
 }
 
 /// <summary>
@@ -1799,7 +1799,7 @@ public partial record GoRun(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile and run a Go program.", ShortName, "run");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Compile and run a Go program.", ShortName, "run");
 }
 
 /// <summary>
@@ -1858,7 +1858,7 @@ public partial record GoTelemetry(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the telemetry data and the settings.", ShortName, "telemetry");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the telemetry data and the settings.", ShortName, "telemetry");
 }
 
 /// <summary>
@@ -2027,7 +2027,7 @@ public partial record GoTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test the packages.", ShortName, "test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test the packages.", ShortName, "test");
 }
 
 /// <summary>
@@ -2103,7 +2103,7 @@ public partial record GoTool(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the specified go tool.", ShortName, "tool");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run the specified go tool.", ShortName, "tool");
 }
 
 /// <summary>
@@ -2173,7 +2173,7 @@ public partial record GoVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Go version.", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Print the Go version.", ShortName, "version");
 }
 
 /// <summary>
@@ -2267,7 +2267,7 @@ public partial record GoVet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report the likely mistakes in the packages.", ShortName, "vet");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report the likely mistakes in the packages.", ShortName, "vet");
 }
 
 /// <summary>
@@ -2326,7 +2326,7 @@ public partial record GoWork(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Provide access to the operations on the workspaces.", ShortName, "work");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Provide access to the operations on the workspaces.", ShortName, "work");
 }
 
 /// <summary>
@@ -2420,7 +2420,7 @@ public partial record GoWorkEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit go.work from the tools or the scripts.", ShortName, "work", "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit go.work from the tools or the scripts.", ShortName, "work", "edit");
 }
 
 /// <summary>
@@ -2479,7 +2479,7 @@ public partial record GoWorkInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize a workspace file.", ShortName, "work", "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Initialize a workspace file.", ShortName, "work", "init");
 }
 
 /// <summary>
@@ -2535,7 +2535,7 @@ public partial record GoWorkSync(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sync the workspace build list to the modules.", ShortName, "work", "sync");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Sync the workspace build list to the modules.", ShortName, "work", "sync");
 }
 
 /// <summary>
@@ -2599,7 +2599,7 @@ public partial record GoWorkUse(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the modules to the workspace file.", ShortName, "work", "use");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add the modules to the workspace file.", ShortName, "work", "use");
 }
 
 /// <summary>
@@ -2666,5 +2666,5 @@ public partial record GoWorkVendor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "go" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a vendored copy of the workspace dependencies.", ShortName, "work", "vendor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "go" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Make a vendored copy of the workspace dependencies.", ShortName, "work", "vendor");
 }

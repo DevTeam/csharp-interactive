@@ -513,7 +513,7 @@ public partial record Node(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "node" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a Node.js script, a module or a string of code.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "node" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a Node.js script, a module or a string of code.", ShortName);
 }
 
 /// <summary>
@@ -1047,7 +1047,7 @@ public partial record Npm(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any npm command.", ShortName);
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run any npm command.", ShortName);
 }
 
 /// <summary>
@@ -1118,7 +1118,7 @@ public partial record NpmAccess(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set access level on published packages", ShortName, "access");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Set access level on published packages", ShortName, "access");
 }
 
 /// <summary>
@@ -1184,7 +1184,7 @@ public partial record NpmAdduser(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a registry user account", ShortName, "adduser");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Add a registry user account", ShortName, "adduser");
 }
 
 /// <summary>
@@ -1285,7 +1285,7 @@ public partial record NpmAudit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a security audit", ShortName, "audit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a security audit", ShortName, "audit");
 }
 
 /// <summary>
@@ -1365,7 +1365,7 @@ public partial record NpmBugs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report bugs for a package in a web browser", ShortName, "bugs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Report bugs for a package in a web browser", ShortName, "bugs");
 }
 
 /// <summary>
@@ -1428,7 +1428,7 @@ public partial record NpmCache(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manipulates packages cache", ShortName, "cache");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manipulates packages cache", ShortName, "cache");
 }
 
 /// <summary>
@@ -1535,7 +1535,7 @@ public partial record NpmCi(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clean install a project", ShortName, "ci");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Clean install a project", ShortName, "ci");
 }
 
 /// <summary>
@@ -1592,7 +1592,7 @@ public partial record NpmCompletion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Tab Completion for npm", ShortName, "completion");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Tab Completion for npm", ShortName, "completion");
 }
 
 /// <summary>
@@ -1669,7 +1669,7 @@ public partial record NpmConfig(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the npm configuration files", ShortName, "config");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage the npm configuration files", ShortName, "config");
 }
 
 /// <summary>
@@ -1776,7 +1776,7 @@ public partial record NpmDedupe(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reduce duplication in the package tree", ShortName, "dedupe");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Reduce duplication in the package tree", ShortName, "dedupe");
 }
 
 /// <summary>
@@ -1845,7 +1845,7 @@ public partial record NpmDeprecate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deprecate a version of a package", ShortName, "deprecate");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Deprecate a version of a package", ShortName, "deprecate");
 }
 
 /// <summary>
@@ -1946,7 +1946,7 @@ public partial record NpmDiff(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The registry diff command", ShortName, "diff");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("The registry diff command", ShortName, "diff");
 }
 
 /// <summary>
@@ -2017,7 +2017,7 @@ public partial record NpmDistTag(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Modify package distribution tags", ShortName, "dist-tag");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Modify package distribution tags", ShortName, "dist-tag");
 }
 
 /// <summary>
@@ -2097,7 +2097,7 @@ public partial record NpmDocs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open documentation for a package in a web browser", ShortName, "docs");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open documentation for a package in a web browser", ShortName, "docs");
 }
 
 /// <summary>
@@ -2157,7 +2157,7 @@ public partial record NpmDoctor(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the health of your npm environment", ShortName, "doctor");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check the health of your npm environment", ShortName, "doctor");
 }
 
 /// <summary>
@@ -2220,7 +2220,7 @@ public partial record NpmEdit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit an installed package", ShortName, "edit");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Edit an installed package", ShortName, "edit");
 }
 
 /// <summary>
@@ -2297,7 +2297,7 @@ public partial record NpmExec(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a command from a local or remote npm package", ShortName, "exec");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run a command from a local or remote npm package", ShortName, "exec");
 }
 
 /// <summary>
@@ -2365,7 +2365,7 @@ public partial record NpmExplain(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain installed packages", ShortName, "explain");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Explain installed packages", ShortName, "explain");
 }
 
 /// <summary>
@@ -2434,7 +2434,7 @@ public partial record NpmExplore(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Browse an installed package", ShortName, "explore");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Browse an installed package", ShortName, "explore");
 }
 
 /// <summary>
@@ -2538,7 +2538,7 @@ public partial record NpmFindDupes(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find duplication in the package tree", ShortName, "find-dupes");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Find duplication in the package tree", ShortName, "find-dupes");
 }
 
 /// <summary>
@@ -2618,7 +2618,7 @@ public partial record NpmFund(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieve funding information", ShortName, "fund");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Retrieve funding information", ShortName, "fund");
 }
 
 /// <summary>
@@ -2680,7 +2680,7 @@ public partial record NpmGet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("get", ShortName, "get");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("get", ShortName, "get");
 }
 
 /// <summary>
@@ -2743,7 +2743,7 @@ public partial record NpmHelp(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get help on npm", ShortName, "help");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Get help on npm", ShortName, "help");
 }
 
 /// <summary>
@@ -2808,7 +2808,7 @@ public partial record NpmHelpSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search npm help documentation", ShortName, "help-search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search npm help documentation", ShortName, "help-search");
 }
 
 /// <summary>
@@ -2874,7 +2874,7 @@ public partial record NpmHook(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage registry hooks", ShortName, "hook");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage registry hooks", ShortName, "hook");
 }
 
 /// <summary>
@@ -2972,7 +2972,7 @@ public partial record NpmInit(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a package.json file", ShortName, "init");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a package.json file", ShortName, "init");
 }
 
 /// <summary>
@@ -3127,7 +3127,7 @@ public partial record NpmInstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a package", ShortName, "install");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a package", ShortName, "install");
 }
 
 /// <summary>
@@ -3237,7 +3237,7 @@ public partial record NpmInstallCiTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a project with a clean slate and run tests", ShortName, "install-ci-test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install a project with a clean slate and run tests", ShortName, "install-ci-test");
 }
 
 /// <summary>
@@ -3392,7 +3392,7 @@ public partial record NpmInstallTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install package(s) and run tests", ShortName, "install-test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Install package(s) and run tests", ShortName, "install-test");
 }
 
 /// <summary>
@@ -3529,7 +3529,7 @@ public partial record NpmLink(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Symlink a package folder", ShortName, "link");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Symlink a package folder", ShortName, "link");
 }
 
 /// <summary>
@@ -3636,7 +3636,7 @@ public partial record NpmLl(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("ll", ShortName, "ll");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("ll", ShortName, "ll");
 }
 
 /// <summary>
@@ -3702,7 +3702,7 @@ public partial record NpmLogin(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Login to a registry user account", ShortName, "login");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Login to a registry user account", ShortName, "login");
 }
 
 /// <summary>
@@ -3765,7 +3765,7 @@ public partial record NpmLogout(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log out of the registry", ShortName, "logout");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Log out of the registry", ShortName, "logout");
 }
 
 /// <summary>
@@ -3872,7 +3872,7 @@ public partial record NpmLs(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed packages", ShortName, "ls");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("List installed packages", ShortName, "ls");
 }
 
 /// <summary>
@@ -3946,7 +3946,7 @@ public partial record NpmOrg(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage orgs", ShortName, "org");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage orgs", ShortName, "org");
 }
 
 /// <summary>
@@ -4026,7 +4026,7 @@ public partial record NpmOutdated(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check for outdated packages", ShortName, "outdated");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Check for outdated packages", ShortName, "outdated");
 }
 
 /// <summary>
@@ -4100,7 +4100,7 @@ public partial record NpmOwner(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage package owners", ShortName, "owner");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage package owners", ShortName, "owner");
 }
 
 /// <summary>
@@ -4180,7 +4180,7 @@ public partial record NpmPack(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a tarball from a package", ShortName, "pack");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Create a tarball from a package", ShortName, "pack");
 }
 
 /// <summary>
@@ -4240,7 +4240,7 @@ public partial record NpmPing(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Ping npm registry", ShortName, "ping");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Ping npm registry", ShortName, "ping");
 }
 
 /// <summary>
@@ -4314,7 +4314,7 @@ public partial record NpmPkg(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manages your package.json", ShortName, "pkg");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manages your package.json", ShortName, "pkg");
 }
 
 /// <summary>
@@ -4376,7 +4376,7 @@ public partial record NpmPrefix(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display prefix", ShortName, "prefix");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display prefix", ShortName, "prefix");
 }
 
 /// <summary>
@@ -4450,7 +4450,7 @@ public partial record NpmProfile(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change settings on your registry profile", ShortName, "profile");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Change settings on your registry profile", ShortName, "profile");
 }
 
 /// <summary>
@@ -4542,7 +4542,7 @@ public partial record NpmPrune(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove extraneous packages", ShortName, "prune");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove extraneous packages", ShortName, "prune");
 }
 
 /// <summary>
@@ -4631,7 +4631,7 @@ public partial record NpmPublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publish a package", ShortName, "publish");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Publish a package", ShortName, "publish");
 }
 
 /// <summary>
@@ -4714,7 +4714,7 @@ public partial record NpmQuery(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dependency selector query", ShortName, "query");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Dependency selector query", ShortName, "query");
 }
 
 /// <summary>
@@ -4800,7 +4800,7 @@ public partial record NpmRebuild(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebuild a package", ShortName, "rebuild");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Rebuild a package", ShortName, "rebuild");
 }
 
 /// <summary>
@@ -4880,7 +4880,7 @@ public partial record NpmRepo(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open package repository page in the browser", ShortName, "repo");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Open package repository page in the browser", ShortName, "repo");
 }
 
 /// <summary>
@@ -4951,7 +4951,7 @@ public partial record NpmRestart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restart a package", ShortName, "restart");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Restart a package", ShortName, "restart");
 }
 
 /// <summary>
@@ -5040,7 +5040,7 @@ public partial record NpmRunScript(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run arbitrary package scripts", ShortName, "run-script");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Run arbitrary package scripts", ShortName, "run-script");
 }
 
 /// <summary>
@@ -5117,7 +5117,7 @@ public partial record NpmSbom(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a Software Bill of Materials (SBOM)", ShortName, "sbom");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Generate a Software Bill of Materials (SBOM)", ShortName, "sbom");
 }
 
 /// <summary>
@@ -5215,7 +5215,7 @@ public partial record NpmSearch(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for packages", ShortName, "search");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Search for packages", ShortName, "search");
 }
 
 /// <summary>
@@ -5280,7 +5280,7 @@ public partial record NpmSet(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("set", ShortName, "set");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("set", ShortName, "set");
 }
 
 /// <summary>
@@ -5337,7 +5337,7 @@ public partial record NpmShrinkwrap(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock down dependency versions for publication", ShortName, "shrinkwrap");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Lock down dependency versions for publication", ShortName, "shrinkwrap");
 }
 
 /// <summary>
@@ -5408,7 +5408,7 @@ public partial record NpmStar(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark your favorite packages", ShortName, "star");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Mark your favorite packages", ShortName, "star");
 }
 
 /// <summary>
@@ -5471,7 +5471,7 @@ public partial record NpmStars(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View packages marked as favorites", ShortName, "stars");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View packages marked as favorites", ShortName, "stars");
 }
 
 /// <summary>
@@ -5542,7 +5542,7 @@ public partial record NpmStart(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a package", ShortName, "start");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Start a package", ShortName, "start");
 }
 
 /// <summary>
@@ -5613,7 +5613,7 @@ public partial record NpmStop(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop a package", ShortName, "stop");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Stop a package", ShortName, "stop");
 }
 
 /// <summary>
@@ -5687,7 +5687,7 @@ public partial record NpmTeam(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage organization teams and team memberships", ShortName, "team");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage organization teams and team memberships", ShortName, "team");
 }
 
 /// <summary>
@@ -5758,7 +5758,7 @@ public partial record NpmTest(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test a package", ShortName, "test");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Test a package", ShortName, "test");
 }
 
 /// <summary>
@@ -5832,7 +5832,7 @@ public partial record NpmToken(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage your authentication tokens", ShortName, "token");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Manage your authentication tokens", ShortName, "token");
 }
 
 /// <summary>
@@ -5930,7 +5930,7 @@ public partial record NpmUninstall(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a package", ShortName, "uninstall");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a package", ShortName, "uninstall");
 }
 
 /// <summary>
@@ -6004,7 +6004,7 @@ public partial record NpmUnpublish(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a package from the registry", ShortName, "unpublish");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove a package from the registry", ShortName, "unpublish");
 }
 
 /// <summary>
@@ -6075,7 +6075,7 @@ public partial record NpmUnstar(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an item from your favorite packages", ShortName, "unstar");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Remove an item from your favorite packages", ShortName, "unstar");
 }
 
 /// <summary>
@@ -6212,7 +6212,7 @@ public partial record NpmUpdate(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update packages", ShortName, "update");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Update packages", ShortName, "update");
 }
 
 /// <summary>
@@ -6304,7 +6304,7 @@ public partial record NpmVersion(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Bump a package version", ShortName, "version");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Bump a package version", ShortName, "version");
 }
 
 /// <summary>
@@ -6381,7 +6381,7 @@ public partial record NpmView(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View registry info", ShortName, "view");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("View registry info", ShortName, "view");
 }
 
 /// <summary>
@@ -6441,5 +6441,5 @@ public partial record NpmWhoami(
     }
 
     /// <inheritdoc/>
-    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : System.IO.Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display npm username", ShortName, "whoami");
+    public override string ToString() => (ExecutablePath == string.Empty ? "npm" : Path.GetFileNameWithoutExtension(ExecutablePath)).GetShortName("Display npm username", ShortName, "whoami");
 }

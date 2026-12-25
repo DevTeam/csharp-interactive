@@ -3,12 +3,11 @@ namespace CSharpInteractive.Tests;
 using HostApi;
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
-using Environment = System.Environment;
 
 public class VarsCommandRunnerTests
 {
     private readonly Mock<IScriptStateHolder> _scriptStateHolder = new();
-    private readonly Mock<HostApi.IProperties> _properties = new();
+    private readonly Mock<IProperties> _properties = new();
     private readonly Mock<IStdOut> _stdOut = new();
     private readonly List<string> _out = [];
 

@@ -43,7 +43,7 @@ public class ProjectReferenceResolverTests
     public void ShouldSelectTargetFrameworkOfTheHost()
     {
         // Given
-        var resolver = CreateInstance(".NETCoreApp,Version=v11.0");
+        var resolver = CreateInstance();
         _commandLineRunner
             .SetupSequence(i => i.Run(It.IsAny<ICommandLine>(), It.IsAny<Action<Output>?>(), It.IsAny<TimeSpan>(), It.IsAny<string?>()))
             .Returns(CreateResult("""
