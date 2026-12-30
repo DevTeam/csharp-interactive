@@ -14,6 +14,7 @@
         <TeamCityDotNetIntegrationVersion>1.0.35</TeamCityDotNetIntegrationVersion>
         <NoWarn>NETSDK1215</NoWarn>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <BuildInParallel Condition="$([MSBuild]::IsOSPlatform('Windows'))">false</BuildInParallel>
     </PropertyGroup>
 
     <ItemGroup>
