@@ -54,3 +54,9 @@ jobs:
 
       - name: Build, test and check compatibility
         run: dotnet run --project ./Build -- check
+        env:
+          # One MSBuild worker avoids MSB4166 on the Windows runner.
+          MSBUILDDISABLENODEREUSE: true
+          MSBUILDNOINPROCNODE: 1
+          DOTNET_CLI_MSBUILD_SERVER_ENABLE: true
+          NUMBER_OF_PROCESSORS: 1
