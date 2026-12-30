@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/Samples/">
+    <Project Path="TestBuild/TestBuild.csproj" />
+  </Folder>
+  <Folder Name="/Samples/MySampleLib/">
+    <Project Path="Samples/MySampleLib/Build/Build.csproj" />
+    <Project Path="Samples/MySampleLib/MySampleLib.Tests/MySampleLib.Tests.csproj" />
+    <Project Path="Samples/MySampleLib/MySampleLib/MySampleLib.csproj" />
+  </Folder>
+  <Folder Name="/Samples/Scripts/">
+    <File Path="Samples/Scripts/CommandLine.csx" />
+    <File Path="Samples/Scripts/CommandLineAsync.csx" />
+    <File Path="Samples/Scripts/CompilationError.csx" />
+    <File Path="Samples/Scripts/Docker.csx" />
+    <File Path="Samples/Scripts/hello.csx" />
+    <File Path="Samples/Scripts/Integration.csx" />
+    <File Path="Samples/Scripts/Nuget.csx" />
+    <File Path="Samples/Scripts/RuntimeError.csx" />
+    <File Path="Samples/Scripts/TelegramBot.csx" />
+  </Folder>
+  <Folder Name="/Solution/">
+    <File Path=".github/scripts/Validate-NuGetPackages.ps1" />
+    <File Path=".github/workflows/main.yml" />
+    <File Path=".github/workflows/packages.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="README_BODY.md" />
+    <File Path="README_FOOTER.md" />
+  </Folder>
+  <Project Path="Build/Build.csproj" />
+  <Project Path="CSharpInteractive.HostApi/CSharpInteractive.HostApi.csproj" />
+  <Project Path="CSharpInteractive.Templates/CSharpInteractive.Templates.csproj" />
+  <Project Path="CSharpInteractive.Tests/CSharpInteractive.Tests.csproj" />
+  <Project Path="CSharpInteractive/CSharpInteractive.csproj" />
+  <Project Path="CSharpInteractive/CSharpInteractive.Tool.csproj" />
+</Solution>

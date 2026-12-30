@@ -6,7 +6,7 @@ using static Tools;
 
 internal sealed class BuildSettings
 {
-    public const string SolutionFile = "CSharpInteractive.sln";
+    public const string SolutionFile = "CSharpInteractive.slnx";
     public const string NuGetSource = "https://api.nuget.org/v3/index.json";
 
     private readonly Lazy<NuGetVersion> _packageVersion = new(ResolvePackageVersion);
